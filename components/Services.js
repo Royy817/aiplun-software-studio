@@ -40,7 +40,7 @@ export default function Services() {
         <p className="capability-headline">{service.need}</p>
         <p className="capability-description">{service.description}</p>
         <figure className="studio-service-photo">
-          <Image src={service.photo.src} alt={service.photo.alt} width={1200} height={800} sizes="(max-width: 650px) 85vw, (max-width: 1280px) 43vw, 540px"/>
+          <Image src={service.photo.src} alt={service.photo.alt} width={1536} height={1024} quality={90} sizes="(max-width: 650px) calc(100vw - 88px), (max-width: 1352px) 43vw, 528px"/>
           <figcaption>業務イメージ（AI生成）</figcaption>
         </figure>
         <div className="capability-examples">
