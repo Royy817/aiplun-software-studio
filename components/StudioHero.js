@@ -5,9 +5,9 @@ import {useEffect,useRef,useState} from 'react';
 const tasks = [
  { title: '書類の転記', label: 'DOCUMENT', icon: '▤', x: 122, y: 67, bend: 'C130 156 200 130 250 215', angle: -5 },
  { title: '顧客・案件管理', label: 'CUSTOMER', icon: '▦', x: 378, y: 88, bend: 'C365 157 310 136 250 215', angle: 5 },
- { title: '同じ問い合わせ', label: 'MESSAGE', icon: '↗', x: 122, y: 337, bend: 'C130 274 210 293 250 215', angle: -4 },
- { title: '業務の自動化', label: 'AUTOMATION', icon: '⟳', x: 378, y: 337, bend: 'C366 269 305 302 250 215', angle: 4 },
- { title: 'AIエージェント', label: 'AI AGENT', icon: '✦', x: 250, y: 414, bend: 'C250 350 225 306 250 215', angle: -2 },
+ { title: '同じ問い合わせ', label: 'MESSAGE', icon: '↗', x: 122, y: 326, bend: 'C130 274 210 293 250 215', angle: -4 },
+ { title: '業務の自動化', label: 'AUTOMATION', icon: '⟳', x: 378, y: 326, bend: 'C366 269 305 302 250 215', angle: 4 },
+ { title: 'AIエージェント', label: 'AI AGENT', icon: '✦', x: 250, y: 421, bend: 'C250 350 225 306 250 215', angle: -2 },
 ];
 
 const headline = ['その手間を、', '次の可能性に。'];
