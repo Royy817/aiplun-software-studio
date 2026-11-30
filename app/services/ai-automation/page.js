@@ -23,6 +23,24 @@ const problems = [
   ['改善したいのに、手が回らない。', '入力・転記・確認に追われ、担当者が仕組みづくりに時間を割けない。'],
 ];
 
+const expertise = [
+  {
+    title: '導入する業務と、使う技術を選ぶ',
+    detail: '処理件数・作業時間・例外を確認。定型の転記ならルールで処理し、書式がばらつく書類の読み取りはAIの候補にします。',
+    outcome: '決めること：対象業務・使うツール・導入前の基準',
+  },
+  {
+    title: 'AIに任せる範囲と、担当者の確認を設計する',
+    detail: '代表的な書類と例外を含むサンプルで検証。項目ごとの読み取り結果を確かめ、判定できない項目や差異を確認に回す条件を決めます。',
+    outcome: '決めること：入力できる情報・確認手順・登録条件',
+  },
+  {
+    title: '現場で試し、運用できる形にする',
+    detail: '修正や確認を含めた処理時間と手戻りを導入前と比較。運用担当と例外時の手順を決め、支援範囲に応じて研修・手順書・改善まで進めます。',
+    outcome: '確かめること：処理時間・手戻り・担当者が続けられるか',
+  },
+];
+
 const workflow = [
   ['受け取る', 'メールや紙で届いた請求書を、担当者が回収。', '所定の受信箱に請求書を集める。'],
   ['整理する', '取引先・日付・金額を読み取り、Excelに手入力。', '必要な項目の抽出と、台帳への入力候補づくりを支援。'],
@@ -162,7 +180,7 @@ export default function AIPartnerPage() {
             <p className="ap-kicker">京都・大阪を中心とした中小企業向け</p>
             <TwoLineTitle as="h1" lines={['あなたの会社に、', 'AI専門部門を']} emphasis="AI専門部門"/>
             <p className="ap-hero-lead">転記や集計に追われる時間を、接客や提案に。</p>
-            <p className="ap-hero-description">まずは繰り返しの多い1業務から。AIツールの選定、社員研修、自動化、運用まで、必要な範囲で伴走します。</p>
+            <p className="ap-hero-description">AIPLUNは、業務設計と実装を担うAIの専門チームです。AIで改善できる業務を見極め、ツールの選定、社員研修、システム連携、運用まで支援します。</p>
             <p className="ap-hero-price">AI導入支援、単発 <strong>2万円</strong> から <small>税別</small></p>
             <div className="ap-hero-actions"><ConsultLink/><a className="ap-button ap-outline" href="#pricing">サービス・料金を見る <span aria-hidden="true">↓</span></a></div>
             <p className="ap-hero-meta">初回相談20〜30分 <span aria-hidden="true">/</span> 全国オンライン対応</p>
@@ -175,11 +193,32 @@ export default function AIPartnerPage() {
     <nav className="ap-jump" aria-label="AI導入支援ページ内の移動">
       <div className="ap-wrap">
         <a href="#pricing">サービス・料金</a>
-        <a href="#why-ai">導入メリット</a>
+        <a href="#expertise">専門性・進め方</a>
         <a href="#ai-diagnosis">AI導入診断</a>
         <a className="ap-jump-contact" href="#contact-form">無料相談 <span aria-hidden="true">↗</span></a>
       </div>
     </nav>
+
+    <section className="ap-section" id="expertise">
+      <div className="ap-wrap">
+        <Heading label="AI導入の専門性" title={['業務を見極め、', '使える仕組みを設計する。']}>一つの業務を例に、AIPLUNが導入の判断から運用まで、何を確認し、何を形にするかをご紹介します。</Heading>
+        <div className="ap-expertise">
+          <div className="ap-expertise-example">
+            <p className="ap-kicker">設計例 / 請求書処理</p>
+            <h3>月末の転記を、<br/>確認中心の仕事へ。</h3>
+            <p>請求書から取引先・日付・金額を読み取り、台帳への登録候補を作ります。読めない項目や金額の不一致は担当者に戻し、確認済みのものだけを登録します。</p>
+            <a className="ap-text-link" href="#workflow">導入前後の流れを見る <span aria-hidden="true">↓</span></a>
+          </div>
+          <ol className="ap-expertise-decisions">
+            {expertise.map(({title, detail, outcome}) => <li key={title}>
+              <h3>{title}</h3>
+              <p>{detail}</p>
+              <p className="ap-expertise-outcome">{outcome}</p>
+            </li>)}
+          </ol>
+        </div>
+      </div>
+    </section>
 
     <PartnerImpact/>
 
@@ -190,17 +229,6 @@ export default function AIPartnerPage() {
           <PartnerPhoto scene="consultation" alt="資料を見ながら業務について相談する二人" className="ap-photo-consultation"/>
         </div>
         <ol className="ap-problems">{problems.map(([title, copy], index) => <li key={title} data-reveal="pop"><span aria-hidden="true">0{index + 1}</span><div><h3>{title}</h3><p>{copy}</p></div></li>)}</ol>
-      </div>
-    </section>
-
-    <section className="ap-section">
-      <div className="ap-wrap">
-        <Heading label="AIPLUNの支援範囲" title={['現場で使い続けられる', '形まで。']}>専任のAI担当を置きにくい企業のために、導入の判断から日々の運用まで支援します。</Heading>
-        <div className="ap-promise">
-          <article data-reveal="pop"><h3>減らしたい仕事を決める</h3><p>人手に頼っている作業を洗い出し、負担が大きく、効果を確かめやすい業務を選びます。</p></article>
-          <article data-reveal="pop"><h3>現場で使える形にする</h3><p>ツールの使い方を教え、業務手順に組み込みます。既存ツールで足りない部分は個別開発も可能です。</p></article>
-          <article data-reveal="pop"><h3>負担が減ったか確かめる</h3><p>作業時間や確認の手戻りを測り、社内で続けるための手順と改善点を整理します。</p></article>
-        </div>
       </div>
     </section>
 
@@ -289,10 +317,10 @@ export default function AIPartnerPage() {
 
     <section className="ap-section" id="development-work">
       <div className="ap-wrap">
-        <Heading label="開発実績・支援体制" title={['業務に合わせて、', '開発まで。']}>Aiplun Studioが窓口となり、相談から設計・実装・運用まで対応します。</Heading>
+        <Heading label="開発実績・支援体制" title={['業務に合わせて、', '開発まで。']}>業務を整理するところから、現場で使うシステムの設計・実装まで対応します。</Heading>
         <article className="ap-case" data-reveal="pop">
           <div className="ap-case-image"><Image src="/quest-ai-dashboard.webp" alt="クエストAIの顧客・セミナー管理画面" width={1280} height={800} sizes="(max-width: 760px) 100vw, 60vw"/></div>
-          <div><p className="ap-kicker">自社開発・LINE連携CRM</p><h3>クエストAI</h3><p>セミナー申込み、LINE案内、QR受付、アンケートをまとめた自社開発システムです。</p><a className="ap-text-link" href="/works/quest-ai">開発実績を見る ↗</a><a className="ap-text-link" href="/services/seminar-automation">セミナー運営の自動化を見る ↗</a></div>
+          <div><p className="ap-kicker">自社開発・LINE連携CRM</p><h3>クエストAI</h3><p>セミナー申込み、LINE案内、QR受付、アンケートを一つの運用にまとめた自社開発システムです。複数の工程と外部サービスを、現場で使う仕組みに組み込んだ実例です。</p><a className="ap-text-link" href="/works/quest-ai">開発実績を見る ↗</a><a className="ap-text-link" href="/services/seminar-automation">セミナー運営の自動化を見る ↗</a></div>
         </article>
         <p className="ap-case-more"><a className="ap-text-link" href="/#aiplun-app">自社開発のアイプラアプリを見る ↗</a></p>
       </div>
@@ -325,7 +353,7 @@ export default function AIPartnerPage() {
 
     <section className="ap-section ap-dark" id="contact">
       <div className="ap-wrap ap-contact-layout">
-        <div data-reveal="pop"><p className="ap-kicker">AI CONSULT / 初回20〜30分</p><TwoLineTitle id="ap-contact-heading" lines={['今、時間がかかる仕事を', 'ひとつ教えてください。']}/><p>現在のやり方を伺い、AIで支援できそうな業務と、始める場合の進め方を整理します。</p><p className="ap-contact-note">初回無料 · 京都・大阪を中心に全国オンライン対応</p></div>
+        <div data-reveal="pop"><p className="ap-kicker">AI CONSULT / 初回20〜30分</p><TwoLineTitle id="ap-contact-heading" lines={['今、時間がかかる仕事を', 'ひとつ教えてください。']}/><p>現在のやり方を伺い、AIが役立つ工程、担当者に残す判断、小さく試す方法を一緒に整理します。</p><p className="ap-contact-note">初回無料 · 京都・大阪を中心に全国オンライン対応</p></div>
         <PartnerContact/>
       </div>
     </section>

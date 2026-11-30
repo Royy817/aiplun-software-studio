@@ -135,9 +135,9 @@
 .ap-problems li { display: grid; grid-template-columns: 38px 1fr; gap: 14px; padding-block: 19px; border-top: 1px solid var(--ap-line); }
 .ap-problems li:last-child { border-bottom: 1px solid var(--ap-line); }
 .ap-problems li > span, .ap-steps li > span { color: var(--ap-gold-text); font-size: 13px; font-weight: 700; letter-spacing: .06em; }
-.ap-problems li p, .ap-promise p, .ap-steps p { margin-top: 6px; color: var(--ap-muted); font-size: 15px; }
-.ap-promise, .ap-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
-.ap-promise article, .ap-steps li { padding: 22px 0 0; border-top: 2px solid #b49152; }
+.ap-problems li p, .ap-steps p { margin-top: 6px; color: var(--ap-muted); font-size: 15px; }
+.ap-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.ap-steps li { padding: 22px 0 0; border-top: 2px solid #b49152; }
 .ap-flow { background: #171914; }
 .ap-flow-head, .ap-flow-list li { display: grid; grid-template-columns: minmax(105px, .48fr) repeat(2, minmax(0, 1fr)); gap: 26px; }
 .ap-flow-head { color: #c5bcaa; padding: 10px 0; font-size: 13px; }
@@ -456,4 +456,24 @@
   display: block;
   font-size: min(1em, var(--ap-title-fit));
   white-space: nowrap;
+}
+
+.ap-expertise {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  border-block: 1px solid #cdbc9b;
+}
+.ap-expertise-example {
+  padding: clamp(22px, 4vw, 48px);
+  background: #f4eee2;
+}
+.ap-expertise-example h3 { font-size: clamp(25px, 3vw, 37px); }
+.ap-expertise-example > p:not(.ap-kicker) { margin: 16px 0; color: var(--ap-muted); }
+.ap-expertise-decisions { list-style: none; margin: 0; padding: 0 clamp(18px, 4vw, 48px); }
+.ap-expertise-decisions li { padding-block: 20px; }
+.ap-expertise-decisions li + li { border-top: 1px solid var(--ap-line); }
+.ap-expertise-decisions p { margin: 6px 0 0; color: var(--ap-muted); font-size: 15px; }
+.ap-expertise-decisions .ap-expertise-outcome { color: var(--ap-gold-text); font-weight: 700; font-size: 13px; }
+@media (max-width: 760px) {
+  .ap-expertise { grid-template-columns: minmax(0, 1fr); }
 }
