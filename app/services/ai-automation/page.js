@@ -1,5 +1,7 @@
 import Image from 'next/image';
 import { PartnerCalculator, PartnerDiagnosis, PartnerIndustries, PartnerNetwork } from '../../../components/ai-partner/Interactive';
+import PartnerPlanLink from '../../../components/ai-partner/PartnerPlanLink';
+import { PlanCharts, planComparisonPath } from '../../../components/ai-partner/PlanCharts';
 import PartnerContact from '../../../components/ai-partner/PartnerContact';
 import { estimateImpact, plans } from '../../../lib/ai-partner.mjs';
 import { pageMetadata, siteUrl } from '../../../lib/seo';
@@ -135,27 +137,6 @@ function PartnerPhoto({ scene, alt, className }) {
   </figure>;
 }
 
-function MonthlyFeeChart() {
-  const monthlyPlans = plans.filter(plan => plan.monthlyFees);
-  const scale = Math.max(...monthlyPlans.flatMap(plan => plan.monthlyFees));
-  return <figure className="ap-fee-chart">
-    <figcaption><h3>月額プランの費用比較</h3><p>月額・税別。色の分かれ目はPROの下限です。</p></figcaption>
-    <div className="ap-fee-rows">
-      {monthlyPlans.map(plan => {
-        const [min, max = min] = plan.monthlyFees;
-        return <div className="ap-fee-row" key={plan.id}>
-          <span>{plan.name}</span><strong>{plan.price}</strong>
-          <div className="ap-fee-track" aria-hidden="true">
-            <span style={{width: (min / scale * 100) + '%'}}/>
-            {max > min && <span className="ap-fee-range" style={{width: ((max - min) / scale * 100) + '%'}}/>}
-          </div>
-        </div>;
-      })}
-      <div className="ap-fee-axis" aria-hidden="true"><span>0円</span><span>{scale / 20000}万円</span><span>{scale / 10000}万円</span></div>
-    </div>
-  </figure>;
-}
-
 export default function AIPartnerPage() {
   const schema = {
     '@context': 'https://schema.org',
@@ -269,26 +250,18 @@ export default function AIPartnerPage() {
     <section className="ap-section" id="pricing">
       <div className="ap-wrap">
         <Heading label="サービス・料金" title={['課題に合わせて、', '支援を選ぶ。']}>無料相談、単発の研修、月額支援、90日間の業務改善、専用システムの開発まで。</Heading>
-        <div className="ap-pricing" data-reveal="pop">
-          {plans.map(plan => <details key={plan.id} className={plan.id === 'start' ? 'ap-priority' : undefined}>
-            <summary>
-              <span className="ap-plan-name">{plan.name}</span>
-              <span className="ap-plan-purpose">{plan.purpose}</span>
-              <span className="ap-plan-price"><small>{plan.period}</small> {plan.price}</span>
-              <span className="ap-plan-outcome">{plan.outcome}</span>
-              <span className="ap-plan-more">支援内容を見る <span aria-hidden="true" className="ap-plus"/></span>
-            </summary>
-            <div className="ap-plan-details">
-              <p>{plan.scope}</p>
-              {plan.id === 'partner' ? <ol className="ap-plan-timeline">{plan.details.map(detail => {
-                const [month, task] = detail.split('｜');
-                return <li key={month}><strong>{month}</strong><span>{task}</span></li>;
-              })}</ol> : <ul>{plan.details.map(detail => <li key={detail}>{detail}</li>)}</ul>}
-              <ConsultLink plan={plan.id} className="ap-text-link">{plan.id === 'start' ? 'AI STARTに申し込む' : '無料で相談する'}</ConsultLink>
-            </div>
-          </details>)}
+        <PlanCharts/>
+        <div className="ap-plan-comparison-link">
+          <PartnerPlanLink className="ap-button ap-gold" href={planComparisonPath}>全6プランを詳しく比較する</PartnerPlanLink>
         </div>
-        <MonthlyFeeChart/>
+        <div className="ap-pricing">
+          {plans.map(plan => <PartnerPlanLink href={planComparisonPath + '#' + plan.id} className={plan.id === 'start' ? 'ap-priority' : undefined} key={plan.id}>
+            <span className="ap-plan-name">{plan.name}</span>
+            <span className="ap-plan-purpose">{plan.purpose}</span>
+            <span className="ap-plan-price"><small>{plan.period}</small> {plan.price}</span>
+            <span className="ap-plan-more">支援内容を見る <span aria-hidden="true">↗</span></span>
+          </PartnerPlanLink>)}
+        </div>
         <p className="ap-fineprint">すべて税別です。外部AIツール利用料、追加訪問、大規模な個別開発などは別途お見積もりとなります。記載の対応時間は目安です。詳細な提供条件はご提案時にお伝えします。</p>
       </div>
     </section>
