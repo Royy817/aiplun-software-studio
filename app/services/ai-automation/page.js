@@ -58,7 +58,7 @@ const steps = [
 
 const faqs = [
   ['AIをほとんど使ったことがなくても相談できますか？', 'はい。無料相談で現状をお聞きし、すぐに試せそうな業務を整理します。AI STARTでは、選定・初期設定・自社の業務に合わせた実践研修まで扱います。'],
-  ['AI STARTだけを申し込めますか？', 'はい。単発20,000円（税別）のプランです。原則1部署・5名程度で、AIツール1種類を対象とします。'],
+  ['AI STARTだけを利用できますか？', 'はい。単発20,000円（税別）のプランです。原則1部署・5名程度で、AIツール1種類を対象とします。'],
   ['京都・大阪以外でも相談できますか？', '全国からオンラインでご相談いただけます。訪問を希望される場合は、場所と条件を相談時にお知らせください。'],
   ['今使っているシステムと連携できますか？', '連携先の提供機能や利用条件を確認し、実現可能な方法をご提案します。個別開発は要件に応じてお見積もりします。'],
   ['外部AIツールの利用料は含まれますか？', '外部AIツールの利用料、追加訪問、大規模な個別開発などは別途お見積もりです。対象範囲と費用をご契約前にご案内します。'],
@@ -235,7 +235,7 @@ export default function AIPartnerPage() {
           <TwoLineTitle lines={['まずは、1部署で。', '自社の仕事でAIを試す。']}/>
           <p className="ap-start-price"><small>{start.period}</small> {start.price} <small>税別</small></p>
           <p className="ap-muted">{start.scope}を想定しています。</p>
-          <ConsultLink plan={start.id}>AI STARTに申し込む</ConsultLink>
+          <ConsultLink plan={start.id}>相談する</ConsultLink>
         </div>
         <div className="ap-start-side">
           <PartnerPhoto scene="training" alt="小規模のチームでパソコンを見ながら実践研修を受ける様子" className="ap-photo-training"/>

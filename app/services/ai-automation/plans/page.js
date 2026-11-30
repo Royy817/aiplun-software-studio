@@ -45,7 +45,7 @@ export default function PlanComparisonPage() {
               <p className="ap-plan-purpose">{plan.purpose}</p>
               <p className="ap-plan-price"><small>{plan.period}</small> {plan.price}{plan.fees && <small>（税別）</small>}</p>
               <p>{plan.scope}</p>
-              <PartnerPlanLink className="ap-button ap-gold" href={servicePath + '?plan=' + plan.id + '#contact-form'}>{plan.id === 'start' ? 'AI STARTに申し込む' : plan.id === 'consult' ? '無料で相談する' : plan.name + 'を相談する'}</PartnerPlanLink>
+              <PartnerPlanLink className="ap-button ap-gold" href={servicePath + '?plan=' + plan.id + '#contact-form'}>{plan.id === 'start' ? '相談する' : plan.id === 'consult' ? '無料で相談する' : plan.name + 'を相談する'}</PartnerPlanLink>
             </div>
             <div className="ap-detail-plan-content">
               <p className="ap-detail-outcome">{plan.outcome}</p>
