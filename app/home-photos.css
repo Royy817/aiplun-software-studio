@@ -1,0 +1,27 @@
+.home-page :is(.studio-service-photo, .studio-support-photo) {
+  margin: 0;
+  color: var(--muted);
+}
+.home-page .studio-service-photo { margin-block: 0 20px; }
+.home-page .studio-support-photo { margin-block: 0 clamp(18px, 3vw, 34px); }
+.home-page :is(.studio-service-photo, .studio-support-photo) img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #eef2f7;
+}
+.home-page .studio-service-photo img { aspect-ratio: 16 / 10; }
+.home-page .studio-support-photo img {
+  aspect-ratio: 2.1;
+  object-position: center 52%;
+}
+.home-page :is(.studio-service-photo, .studio-support-photo) figcaption {
+  font-size: 12px;
+  line-height: 1.45;
+  margin-top: 6px;
+}
+@media (max-width: 650px) {
+  .home-page .studio-support-photo img { aspect-ratio: 16 / 10; }
+}
