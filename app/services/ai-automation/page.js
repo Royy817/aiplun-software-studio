@@ -175,10 +175,10 @@ export default function AIPartnerPage() {
         </div>
         <div className="ap-hero-grid">
           <div className="ap-hero-copy" data-reveal="pop">
-            <p className="ap-kicker">京都・大阪を中心とした中小企業向け</p>
+            <p className="ap-kicker">専任のIT担当がいない、中小企業・個人事業の方へ。</p>
             <TwoLineTitle as="h1" lines={['あなたの会社に、', 'AI専門部門を']} emphasis="AI専門部門"/>
             <p className="ap-hero-lead">転記や集計に追われる時間を、接客や提案に。</p>
-            <p className="ap-hero-description">AIPLUNは、業務設計と実装を担うAIの専門チームです。AIで改善できる業務を見極め、ツールの選定、社員研修、システム連携、運用まで支援します。</p>
+            <p className="ap-hero-description">AIPLUNは、お客様の仕事を理解するところから始めるAIの専門チームです。現場の悩みとご予算に合わせ、ツールの選定、研修、システム連携、導入後の運用まで支援します。</p>
             <p className="ap-hero-price">AI導入支援、単発 <strong>2万円</strong> から <small>税別</small></p>
             <div className="ap-hero-actions"><ConsultLink/><a className="ap-button ap-outline" href="#pricing">サービス・料金を見る <span aria-hidden="true">↓</span></a></div>
             <p className="ap-hero-meta">初回相談20〜30分 <span aria-hidden="true">/</span> 全国オンライン対応</p>
@@ -199,7 +199,7 @@ export default function AIPartnerPage() {
 
     <section className="ap-section" id="expertise">
       <div className="ap-wrap">
-        <Heading label="AI導入の専門性" title={['業務を見極め、', '使える仕組みを設計する。']}>一つの業務を例に、AIPLUNが導入の判断から運用まで、何を確認し、何を形にするかをご紹介します。</Heading>
+        <Heading label="AIPLUNの強み｜顧客第一" title={['お客様の目線で考え、', '現場で使える仕組みへ。']}>普段の仕事の流れを伺い、現場で無理なく続けられる方法を一緒に考えます。ご予算に合わせて小さく試し、導入後も、使う方の声と実際の作業時間をもとに改善します。</Heading>
         <div className="ap-expertise">
           <div className="ap-expertise-example">
             <p className="ap-kicker">設計例 / 請求書処理</p>
