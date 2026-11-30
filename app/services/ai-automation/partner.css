@@ -148,6 +148,19 @@
 .ap-flow-list p { color: #d7d1c5; font-size: 15px; }
 .ap-flow-list p:last-child { position: relative; border-left: 2px solid #b99a5e; padding: 10px 12px; background: #c9a15d16; color: #f9ebcb; }
 .ap-flow-list p > span { display: none; }
+.ap-flow-examples { margin-top: 36px; }
+.ap-flow-examples > h3 { margin-bottom: 6px; }
+.ap-flow-examples > p { color: #d7d1c5; font-size: 14px; margin-bottom: 14px; }
+.ap-flow-examples > p:last-child { margin-top: 14px; }
+.ap-flow-examples details { border-top: 1px solid #5a5546; }
+.ap-flow-examples details:last-of-type { border-bottom: 1px solid #5a5546; }
+.ap-flow-examples summary { padding: 14px 4px; min-height: 44px; cursor: pointer; font-weight: 700; }
+.ap-flow-examples summary::marker, .ap-flow-examples dt { color: var(--ap-gold); }
+.ap-flow-examples dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; margin: 0 4px 18px; }
+.ap-flow-examples dt { font-size: 13px; font-weight: 700; }
+.ap-flow-examples dd { margin: 4px 0 0; color: #d7d1c5; font-size: 14px; }
+.ap-start-example { margin-top: 14px; padding-top: 12px; border-top: 1px solid #dcd4c4; font-size: 14px; }
+@media (max-width: 560px) { .ap-flow-examples dl { grid-template-columns: 1fr; } }
 .ap-start { align-items: center; }
 .ap-start-price { font-size: clamp(38px, 5vw, 68px); font-weight: 800; letter-spacing: -.055em; line-height: 1.2; margin: 20px 0 12px; }
 .ap-start-price small { font-size: 14px; color: var(--ap-muted); letter-spacing: 0; }

@@ -49,6 +49,23 @@ const workflow = [
   ['確認する', '原本とExcelを一件ずつ照らし合わせる。', '担当者が原本と照合し、内容を確認してから登録。'],
 ];
 
+const additionalWorkflows = [
+  {
+    title: '問い合わせの返信を早くしたい',
+    input: '問い合わせ文、よくある質問、過去の返信例',
+    automation: '問い合わせに合う回答案を作り、判断が必要な内容は担当者に回します。',
+    review: '担当者が案内内容や約束できる条件を確認してから送信します。',
+    outcome: '返信案と、担当者に回す条件をまとめた運用ルール',
+  },
+  {
+    title: '社内の手順や規程をすぐに探したい',
+    input: '手順書、社内規程、承認済みのFAQ',
+    automation: '質問に関連する記述を探し、参照元と一緒に候補を表示します。',
+    review: '利用者が原文と更新日を確認し、判断が難しい場合は担当部署に確認します。',
+    outcome: '参照元を確認できる検索画面と、検索対象にする資料の一覧',
+  },
+];
+
 const steps = [
   ['無料相談', '20〜30分で、困っている業務と現在のAI活用状況を伺います。'],
   ['支援範囲のご提案', '対象業務、担当範囲、費用、期間を整理してご提案します。'],
@@ -225,6 +242,20 @@ export default function AIPartnerPage() {
           <p><span>導入前</span>{before}</p>
           <p><span>導入後</span>{after}</p>
         </li>)}</ol>
+        <div className="ap-flow-examples">
+          <h3>ほかに相談できる業務</h3>
+          <p>想定する入力資料と、導入後に使うものを業務別にご紹介します。</p>
+          {additionalWorkflows.map(({ title, input, automation, review, outcome }) => <details key={title}>
+            <summary>{title}</summary>
+            <dl>
+              <div><dt>使う資料</dt><dd>{input}</dd></div>
+              <div><dt>仕組みに任せる作業</dt><dd>{automation}</dd></div>
+              <div><dt>人が確認すること</dt><dd>{review}</dd></div>
+              <div><dt>導入後に使うもの</dt><dd>{outcome}</dd></div>
+            </dl>
+          </details>)}
+          <p>導入イメージです。実装範囲は資料の形式・連携先・アクセス権を確認したうえで個別にご提案します。</p>
+        </div>
       </div>
     </section>
 
@@ -242,6 +273,7 @@ export default function AIPartnerPage() {
           <div className="ap-start-content" data-reveal="pop">
             <h3>AI STARTに含まれる内容</h3>
             <ul>{start.details.map(detail => <li key={detail}>{detail}</li>)}</ul>
+            <p className="ap-start-example"><strong>研修の例：</strong>総務の問い合わせ対応を題材に、承認済みのFAQから返信案を作り、送信前の確認手順まで練習します。</p>
           </div>
         </div>
       </div>
