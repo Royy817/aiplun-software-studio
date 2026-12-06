@@ -33,6 +33,28 @@ export function PartnerNetwork() {
   );
 }
 
+function TimeComparison({ label, before, after, unit }) {
+  return <figure className="ap-time-bars">
+    <figcaption>{label}</figcaption>
+    {[['導入前', before], ['導入後', after]].map(([stage, value]) => <div key={stage}>
+      <span>{stage}</span><i aria-hidden="true"><b style={{ width: (100 * value / before) + '%' }}/></i><strong>{value}{unit}</strong>
+    </div>)}
+  </figure>;
+}
+
+function IndustryOutcome({ model }) {
+  const before = model.count * model.before / 60;
+  const after = model.count * model.after / 60;
+  const hours = before - after;
+  return <section className="ap-outcome">
+    <p className="ap-kicker">自社での試算例</p>
+    <h4>月{hours}時間を、{model.reuse}へ。</h4>
+    <TimeComparison label={model.task + 'に使う月間時間'} before={before} after={after} unit="時間"/>
+    <p>月{model.count}件の{model.unit}を想定。1件あたり{model.before}分の作業が、確認・修正を含めて{model.after}分になる場合の試算です。</p>
+    <p><strong>{model.reuse}に1回{model.perAction}分使うと、月{Math.floor(hours * 60 / model.perAction)}回分です。</strong></p>
+  </section>;
+}
+
 export function PartnerIndustries() {
   const [active, setActive] = useState(0);
   const tabs = useRef([]);
@@ -57,6 +79,7 @@ export function PartnerIndustries() {
           <p className="ap-industry-case-label">公開事例 <span>{example.caseStudy.type}</span></p>
           <h3>{example.caseStudy.company}</h3>
           <p>{example.caseStudy.description}</p>
+          {example.caseStudy.comparison && <TimeComparison {...example.caseStudy.comparison} unit="時間"/>}
           <p className="ap-industry-source"><a href={example.caseStudy.url}>{example.caseStudy.publisher}の公開資料</a><time dateTime={example.caseStudy.date}>{example.caseStudy.date.replaceAll('-', '.')}</time></p>
         </div>
         <p className="ap-industry-case-label">自社で試すなら</p>
@@ -66,8 +89,14 @@ export function PartnerIndustries() {
           <div><dt>AIで支援</dt><dd>{example.after}</dd></div>
           <div><dt>人が確認</dt><dd>{example.review}</dd></div>
         </dl>
+        <IndustryOutcome model={example.model}/>
       </div>
     ))}
+    <details className="ap-pay-example">
+      <summary>空いた時間を、社員の賃上げにつなげるには？</summary>
+      <p>例えば、空いた時間で追加受注に対応し、ツール代や追加の作業費を引いて毎月6万円の利益が増えたとします。半分の3万円を人件費に回せば、社員5人で1人あたり月6,000円の予算になります。</p>
+      <p>これは会社負担分を含む人件費の試算です。実際の昇給額は、増益が続くか、会社がいくら配分するかで変わります。</p>
+    </details>
   </>;
 }
 
