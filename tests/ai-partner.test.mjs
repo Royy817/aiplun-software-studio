@@ -4,13 +4,13 @@ import { estimateImpact, readAttribution, recommendPlan } from '../lib/ai-partne
 
 test('the same diagnosis goal can suggest training or ongoing support depending on adoption', () => {
   const recommend = answers => recommendPlan(answers).plan.id;
-  assert.equal(recommend({ stage: 'new', goal: 'support', budget: 'support' }), 'start');
-  assert.equal(recommend({ stage: 'active', goal: 'support', budget: 'support' }), 'support');
+  assert.equal(recommend({ stage: 'new', goal: 'support', budget: 'custom' }), 'start');
+  assert.equal(recommend({ stage: 'active', goal: 'support', budget: 'custom' }), 'support');
 });
 
 test('diagnosis matches scope and budget and offers a free discussion on mismatch', () => {
   for (const plan of ['partner', 'pro', 'development']) {
-    assert.equal(recommendPlan({ stage: 'trial', goal: plan, budget: plan }).plan.id, plan);
+    assert.equal(recommendPlan({ stage: 'trial', goal: plan, budget: 'custom' }).plan.id, plan);
   }
   assert.equal(recommendPlan({ stage: 'active', goal: 'pro', budget: 'start' }).plan.id, 'consult');
   assert.equal(recommendPlan({ stage: 'new', goal: 'start', budget: 'unknown' }).plan.id, 'consult');

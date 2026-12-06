@@ -2,44 +2,36 @@ import { plans } from '../../lib/ai-partner.mjs';
 
 export const planComparisonPath = '/services/ai-automation/plans';
 
-const formatNumber = new Intl.NumberFormat('ja-JP');
-const quantitativePlans = plans.filter(plan => plan.fees);
-
-function PlanChart({ title, unit, metric, factor = 1, approximate = false }) {
-  const rows = quantitativePlans.map(plan => {
-    const periods = plan.monthly ? 3 : 1;
-    const [min, max = min] = plan[metric].map(value => value * periods / factor);
-    return { plan, min, max };
-  });
-  const scale = Math.max(...rows.map(row => row.max));
-  return <figure className="ap-comparison-chart">
-    <figcaption>{title}</figcaption>
-    <ul className="ap-comparison-rows">
-      {rows.map(({ plan, min, max }) => <li key={plan.id}>
-        <div className="ap-comparison-row">
-          <span>{plan.name}</span>
-          <strong>{approximate ? '約' : ''}{formatNumber.format(min)}{max > min ? '〜' + formatNumber.format(max) : ''}{unit}</strong>
-        </div>
-        <div className="ap-comparison-track" aria-hidden="true">
-          <span style={{width: (min / scale * 100) + '%'}}/>
-          {max > min && <span className="ap-comparison-range" style={{width: ((max - min) / scale * 100) + '%'}}/>}
-        </div>
-      </li>)}
-    </ul>
-    <div className="ap-comparison-axis" aria-hidden="true">
-      {[0, scale / 2, scale].map(value => <span key={value}>{formatNumber.format(value)}{unit}</span>)}
-    </div>
-  </figure>;
-}
+const timeRows = plans.filter(plan => plan.hours).map(plan => ({
+  name: plan.name,
+  hours: plan.hours[0] * (plan.monthly ? 3 : 1),
+}));
+const scale = Math.max(...timeRows.map(row => row.hours));
 
 export function PlanCharts() {
   return <div className="ap-plan-comparison">
-    <h3>最初の3か月で、費用と対応時間を比べる</h3>
-    <p>単発のAI STARTは1回、AI PARTNERは90日間、月額プランは3か月分で比較しています。</p>
+    <h3>費用と対応時間の目安</h3>
+    <p>掲載料金はAI CONSULTとAI STARTです。その他のプランは、支援内容を伺い、費用を個別にご案内します。</p>
     <div className="ap-comparison-charts">
-      <PlanChart title="費用（税別）" unit="万円" metric="fees" factor={10000}/>
-      <PlanChart title="AIPLUNの対応時間（目安）" unit="時間" metric="hours" approximate/>
+      <figure className="ap-comparison-chart">
+        <figcaption>掲載料金</figcaption>
+        <ul className="ap-comparison-rows">
+          {plans.filter(plan => plan.id === 'consult' || plan.fees).map(plan => <li className="ap-comparison-row" key={plan.id}>
+            <span>{plan.name}</span>
+            <strong>{plan.period} {plan.price}{plan.fees && '（税別）'}</strong>
+          </li>)}
+        </ul>
+      </figure>
+      <figure className="ap-comparison-chart">
+        <figcaption>AIPLUNの対応時間（目安）</figcaption>
+        <ul className="ap-comparison-rows">
+          {timeRows.map(({ name, hours }) => <li key={name}>
+            <div className="ap-comparison-row"><span>{name}</span><strong>約{hours}時間</strong></div>
+            <div className="ap-comparison-track" aria-hidden="true"><span style={{ width: (hours / scale * 100) + '%' }}/></div>
+          </li>)}
+        </ul>
+      </figure>
     </div>
-    <p className="ap-fineprint">斜線はAI PARTNER PROの下限から上限までの幅です。AI CONSULTは初回無料、DEVELOPMENTは個別見積もりです。</p>
+    <p className="ap-fineprint">対応時間はAI STARTが1回、AI SUPPORTが3か月分、AI PARTNERが90日間の目安です。</p>
   </div>;
 }

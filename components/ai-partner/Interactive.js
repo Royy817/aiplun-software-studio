@@ -94,7 +94,7 @@ export function PartnerDiagnosis() {
     <div className="ap-tool-result">
       <div aria-live="polite" aria-atomic="true">
         <p className="ap-kicker">診断結果</p>
-        {result ? <><h3>{result.plan.name}</h3><p>{[result.plan.period, result.plan.price].filter(Boolean).join(' ')}{result.plan.id !== 'consult' && result.plan.id !== 'development' ? '（税別）' : ''}</p><p>{result.reason}</p></> :
+        {result ? <><h3>{result.plan.name}</h3><p>{[result.plan.period, result.plan.price].filter(Boolean).join(' ')}{result.plan.fees ? '（税別）' : ''}</p><p>{result.reason}</p></> :
           <><h3>自社に合う始め方を。</h3><p>3つの質問への回答から、支援プランの目安が分かります。</p></>}
       </div>
       {result && <a className="ap-text-link" href="#contact-form" data-ap-plan={result.plan.id} data-ap-diagnosis={JSON.stringify(result.answers)}>無料で相談する <span aria-hidden="true">↗</span></a>}
