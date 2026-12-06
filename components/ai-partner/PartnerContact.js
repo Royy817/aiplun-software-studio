@@ -123,11 +123,15 @@ export default function PartnerContact() {
   return <>
     <form ref={form} className="ap-form" id="contact-form" onSubmit={submit} aria-labelledby="ap-contact-heading" noValidate>
       <fieldset disabled={phase !== 'idle'}>
+        <legend>ご連絡先</legend>
         <div className="ap-form-names">
           <label>お名前 <small>必須</small><input autoComplete="name" name="name" maxLength={80} required {...errorProps('name')}/>{errorText('name')}</label>
           <label>会社名・屋号 <small>任意</small><input autoComplete="organization" name="company" maxLength={120} {...errorProps('company')}/>{errorText('company')}</label>
         </div>
         <label>メールアドレス <small>必須</small><input type="email" autoComplete="email" name="email" maxLength={254} required {...errorProps('email')}/>{errorText('email')}</label>
+        </fieldset>
+      <fieldset disabled={phase !== 'idle'}>
+        <legend>ご相談について</legend>
         <label>希望する支援<select id="ap-contact-plan" value={plan} onChange={event => { setPlan(event.target.value); setDiagnosis(null); }}>{supportOptions.map(item => <option key={item.id} value={item.id}>{item.purpose ? item.name + ' / ' + item.purpose : item.name}</option>)}</select></label>
         {diagnosis && <p className="ap-diagnosis-note">診断の回答を引き継ぎました。<button type="button" onClick={() => setDiagnosis(null)}>回答を外す</button></p>}
         <label>ご相談内容 <small>必須</small><textarea name="message" rows={3} maxLength={1900} required placeholder="例：毎週の報告書づくりに時間がかかっています。" {...errorProps('message')}/>{errorText('message')}</label>

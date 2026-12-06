@@ -101,33 +101,47 @@ export function PartnerIndustries() {
 }
 
 export function PartnerDiagnosis() {
-  const [result, setResult] = useState(null);
+  const [answers, setAnswers] = useState({});
+  const [step, setStep] = useState(0);
   const [ready, setReady] = useState(false);
+  const heading = useRef(null);
+  const moveFocus = useRef(false);
   useEffect(() => { setReady(true); }, []);
-  return <div className="ap-tool-shell">
-    <form className="ap-tool-inputs" onChange={() => setResult(null)} onSubmit={event => {
-      event.preventDefault();
-      const answers = Object.fromEntries(new FormData(event.currentTarget));
-      setResult({ ...recommendPlan(answers), answers });
-    }}>
-      {diagnosisQuestions.map(({ name, label, options }) => (
-        <label key={name} htmlFor={'ap-diagnosis-' + name}>{label}
-          <select name={name} id={'ap-diagnosis-' + name} required disabled={!ready} defaultValue="">
-            <option value="" disabled>選択してください</option>
-            {Object.entries(options).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-          </select>
-        </label>
-      ))}
-      <button className="ap-button ap-gold" type="submit" disabled={!ready}>おすすめの支援を見る <span aria-hidden="true">→</span></button>
-    </form>
-    <div className="ap-tool-result">
-      <div aria-live="polite" aria-atomic="true">
-        <p className="ap-kicker">診断結果</p>
-        {result ? <><h3>{result.plan.name}</h3><p>{[result.plan.period, result.plan.price].filter(Boolean).join(' ')}{result.plan.fees ? '（税別）' : ''}</p><p>{result.reason}</p></> :
-          <><h3>自社に合う始め方を。</h3><p>3つの質問への回答から、支援プランの目安が分かります。</p></>}
+  useEffect(() => {
+    if (moveFocus.current) heading.current?.focus();
+  }, [step]);
+  const question = diagnosisQuestions[step];
+  const result = question ? null : recommendPlan(answers);
+  function go(next) {
+    moveFocus.current = true;
+    setStep(next);
+  }
+
+  return <div className="ap-survey">
+    <nav className="ap-survey-steps" aria-label="診断の進み具合">
+      {diagnosisQuestions.map(({ name, label }, index) => <button type="button" key={name}
+        disabled={index >= step} aria-current={index === step ? 'step' : undefined}
+        onClick={() => go(index)}><span>{index < step ? '✓' : '0' + (index + 1)}</span>{label}</button>)}
+    </nav>
+    {question ? <form className="ap-survey-body" onSubmit={event => { event.preventDefault(); go(step + 1); }}>
+      <fieldset key={question.name}>
+        <legend ref={heading} tabIndex={-1}>{question.label}</legend>
+        <div className="ap-survey-options">{Object.entries(question.options).map(([value, label]) =>
+          <label key={value}><input type="radio" name={question.name} value={value} required disabled={!ready}
+            checked={answers[question.name] === value}
+            onChange={() => setAnswers({ ...answers, [question.name]: value })}/><span>{label}</span></label>
+        )}</div>
+      </fieldset>
+      <div className="ap-survey-actions">
+        {step > 0 && <button type="button" className="ap-survey-back" onClick={() => go(step - 1)}>前の質問へ</button>}
+        <button className="ap-button ap-gold" disabled={!ready}>{step === diagnosisQuestions.length - 1 ? 'おすすめの支援を見る' : '次の質問へ'}</button>
       </div>
-      {result && <a className="ap-text-link" href="#contact-form" data-ap-plan={result.plan.id} data-ap-diagnosis={JSON.stringify(result.answers)}>無料で相談する <span aria-hidden="true">↗</span></a>}
-    </div>
+    </form> : <div className="ap-survey-body ap-survey-result">
+      <p className="ap-kicker">診断結果</p><h3 tabIndex={-1} ref={heading}>{result.plan.name}</h3>
+      <p>{[result.plan.period, result.plan.price].filter(Boolean).join(' ')}{result.plan.fees && '（税別）'}</p>
+      <p>{result.reason}</p><a className="ap-button ap-gold" href="#contact-form" data-ap-plan={result.plan.id} data-ap-diagnosis={JSON.stringify(answers)}>この内容で無料相談する</a>
+      <button type="button" className="ap-survey-back" onClick={() => go(0)}>回答を見直す</button>
+    </div>}
   </div>;
 }
 
