@@ -1,3 +1,4 @@
+import PartnerPlanLink from './PartnerPlanLink';
 import { plans } from '../../lib/ai-partner.mjs';
 
 export const planComparisonPath = '/services/ai-automation/plans';
@@ -8,20 +9,49 @@ const timeRows = plans.filter(plan => plan.hours).map(plan => ({
 }));
 const scale = Math.max(...timeRows.map(row => row.hours));
 
-export function PlanCharts() {
+const planGroups = [
+  { title: '相談・研修から始める', ids: ['consult', 'start'] },
+  { title: '今の業務を改善する', ids: ['support', 'partner'] },
+  { title: '部門をまたぐ支援・専用開発を頼む', ids: ['pro', 'development'] },
+];
+
+// A mark denotes a primary service, not every task that could be discussed.
+const focusAreas = ['課題整理', '社員研修', '継続相談', '業務改善', '部門横断', '専用開発'];
+const focusByPlan = {
+  consult: ['課題整理'],
+  start: ['課題整理', '社員研修'],
+  support: ['継続相談', '業務改善'],
+  partner: ['課題整理', '社員研修', '業務改善'],
+  pro: ['社員研修', '継続相談', '業務改善', '部門横断'],
+  development: ['専用開発'],
+};
+
+export function PlanCharts({ detailPage = false }) {
   return <div className="ap-plan-comparison">
-    <h3>費用と対応時間の目安</h3>
-    <p>掲載料金はAI CONSULTとAI STARTです。その他のプランは、支援内容を伺い、費用を個別にご案内します。</p>
-    <div className="ap-comparison-charts">
-      <figure className="ap-comparison-chart">
-        <figcaption>掲載料金</figcaption>
-        <ul className="ap-comparison-rows">
-          {plans.filter(plan => plan.id === 'consult' || plan.fees).map(plan => <li className="ap-comparison-row" key={plan.id}>
-            <span>{plan.name}</span>
-            <strong>{plan.period} {plan.price}{plan.fees && '（税別）'}</strong>
-          </li>)}
-        </ul>
-      </figure>
+    <table className="ap-focus-map">
+      <caption>どの支援が中心？<small>● は各プランの主な支援です</small></caption>
+      <thead><tr><th scope="col">プラン</th>{focusAreas.map(area => <th key={area} scope="col">{area}</th>)}</tr></thead>
+      <tbody>{plans.map(plan => <tr key={plan.id}>
+        <th scope="row">{plan.name}</th>
+        {focusAreas.map(area => <td key={area} aria-label={focusByPlan[plan.id].includes(area) ? '主な支援' : '主な支援としての掲載なし'}>{focusByPlan[plan.id].includes(area) ? '●' : '—'}</td>)}
+      </tr>)}</tbody>
+    </table>
+    <div className="ap-choice-groups">
+      {planGroups.map(group => <section className="ap-choice-group" key={group.title}>
+        <h3>{group.title}</h3>
+        {group.ids.map(id => {
+          const plan = plans.find(item => item.id === id);
+          return <PartnerPlanLink key={id} className="ap-choice-row" href={(detailPage ? '' : planComparisonPath) + '#' + id}>
+            <span className="ap-choice-intro"><b>{plan.name}</b><strong>{plan.purpose}</strong></span>
+            <span className="ap-choice-delivery"><b>支援内容</b>{plan.outcome}</span>
+            <span className="ap-choice-terms"><b>{plan.period} {plan.price}{plan.fees && '（税別）'}</b>{plan.scope}</span>
+            <span className="ap-choice-arrow" aria-hidden="true">↗</span>
+          </PartnerPlanLink>;
+        })}
+      </section>)}
+    </div>
+    <details className="ap-time-detail" open={detailPage}>
+      <summary>対応時間をグラフで比較する</summary>
       <figure className="ap-comparison-chart">
         <figcaption>AIPLUNの対応時間（目安）</figcaption>
         <ul className="ap-comparison-rows">
@@ -31,7 +61,7 @@ export function PlanCharts() {
           </li>)}
         </ul>
       </figure>
-    </div>
-    <p className="ap-fineprint">対応時間はAI STARTが1回、AI SUPPORTが3か月分、AI PARTNERが90日間の目安です。</p>
+    <p className="ap-fineprint">対応時間はAI STARTが1回、AI SUPPORTが3か月分、AI PARTNERが90日間の目安です。AI CONSULTは初回20〜30分、AI PARTNER PROとDEVELOPMENTの対応時間は個別にご案内します。</p>
+    </details>
   </div>;
 }

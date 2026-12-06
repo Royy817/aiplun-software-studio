@@ -563,3 +563,35 @@
   .ap-survey-options { grid-template-columns: 1fr; }
   .ap-survey-actions .ap-button { flex: 1; }
 }
+
+.ap-choice-groups { display: grid; gap: 24px; }
+.ap-choice-group { border: 1px solid var(--ap-line); background: #fffdfa; border-radius: 9px; overflow: hidden; }
+.ap-choice-group h3 { margin: 0; background: #2b2c26; color: #f3e7ca; padding: 12px 20px; font-size: 17px; }
+.ap-choice-row { display: grid; grid-template-columns: 1fr 1.3fr 1fr auto; align-items: center; gap: 20px; padding: 19px 20px; color: #28291f; text-decoration: none; }
+.ap-choice-row + .ap-choice-row { border-top: 1px solid var(--ap-line); }
+.ap-choice-row:hover,.ap-choice-row:focus-visible { background: #f3eee1; }
+.ap-choice-row:focus-visible { outline: 2px solid #876322; outline-offset: -3px; }
+.ap-choice-row b,.ap-choice-row strong { display: block; }
+.ap-choice-intro b,.ap-choice-delivery b { color: #75581f; font-size: 13px; }
+.ap-choice-intro strong { font-size: 17px; }
+.ap-choice-delivery,.ap-choice-terms { font-size: 14px; line-height: 1.7; }
+.ap-choice-terms b { font-size: 15px; }
+.ap-choice-arrow { color: #765920; }
+.ap-time-detail { margin-top: 22px; border-block: 1px solid var(--ap-line); padding: 2px 0 8px; }
+.ap-time-detail summary { cursor: pointer; padding: 14px 4px; font-weight: 700; }
+@media (max-width: 720px) {
+  .ap-choice-row { grid-template-columns: minmax(0,1fr) auto; gap: 8px; }
+  .ap-choice-delivery,.ap-choice-terms { grid-column: 1 / -1; }
+  .ap-choice-arrow { grid-area: 1 / 2; }
+}
+.ap-focus-map { width: 100%; table-layout: fixed; border-collapse: collapse; margin-bottom: 32px; text-align: center; font-size: clamp(12px,1.6vw,16px); }
+.ap-focus-map caption { text-align: left; font-size: 22px; font-weight: 700; padding-bottom: 12px; }
+.ap-focus-map caption small { display: block; font-size: 13px; color: var(--ap-muted); font-weight: 400; }
+.ap-focus-map th,.ap-focus-map td { padding: 10px 4px; border-bottom: 1px solid var(--ap-line); }
+.ap-focus-map th:first-child { width: 23%; text-align: left; overflow-wrap: anywhere; }
+.ap-focus-map thead { background: #ede8dd; }
+.ap-focus-map td { color: #806022; }
+@media (max-width: 600px) {
+  .ap-focus-map thead th:not(:first-child) { writing-mode: vertical-rl; text-align: center; }
+  .ap-focus-map tbody th { font-size: 12px; }
+}

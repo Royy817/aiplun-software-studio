@@ -28,11 +28,8 @@ export default function PlanComparisonPage() {
     </header>
     <section className="ap-section" aria-labelledby="ap-compare-heading">
       <div className="ap-wrap">
-        <h2 id="ap-compare-heading">費用と対応時間</h2>
-        <PlanCharts/>
-        <nav className="ap-plan-index" aria-label="6プランの詳細へ">
-          {plans.map(plan => <a href={'#' + plan.id} key={plan.id}>{plan.name}<span>{plan.purpose}</span></a>)}
-        </nav>
+        <h2 id="ap-compare-heading">目的から選ぶ、6つのプラン</h2>
+        <PlanCharts detailPage/>
       </div>
     </section>
     <section className="ap-section ap-paper" aria-labelledby="ap-plan-details-heading">

@@ -286,14 +286,6 @@ export default function AIPartnerPage() {
         <div className="ap-plan-comparison-link">
           <PartnerPlanLink className="ap-button ap-gold" href={planComparisonPath}>全6プランを詳しく比較する</PartnerPlanLink>
         </div>
-        <div className="ap-pricing">
-          {plans.map(plan => <PartnerPlanLink href={planComparisonPath + '#' + plan.id} className={plan.id === 'start' ? 'ap-priority' : undefined} key={plan.id}>
-            <span className="ap-plan-name">{plan.name}</span>
-            <span className="ap-plan-purpose">{plan.purpose}</span>
-            <span className="ap-plan-price"><small>{plan.period}</small> {plan.price}</span>
-            <span className="ap-plan-more">支援内容を見る <span aria-hidden="true">↗</span></span>
-          </PartnerPlanLink>)}
-        </div>
         <p className="ap-fineprint">すべて税別です。外部AIツール利用料、追加訪問、大規模な個別開発などは別途お見積もりとなります。記載の対応時間は目安です。詳細な提供条件はご提案時にお伝えします。</p>
       </div>
     </section>
