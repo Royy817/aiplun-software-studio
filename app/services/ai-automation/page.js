@@ -1,3 +1,4 @@
+import PartnerNavigation from '../../../components/ai-partner/PartnerNavigation';
 import Image from 'next/image';
 import { PartnerCalculator, PartnerDiagnosis, PartnerIndustries, PartnerNetwork } from '../../../components/ai-partner/Interactive';
 import PartnerPlanLink from '../../../components/ai-partner/PartnerPlanLink';
@@ -188,14 +189,7 @@ export default function AIPartnerPage() {
       </div>
     </section>
 
-    <nav className="ap-jump" aria-label="AI導入支援ページ内の移動">
-      <div className="ap-wrap">
-        <a href="#pricing">サービス・料金</a>
-        <a href="#expertise">専門性・進め方</a>
-        <a href="#ai-diagnosis">AI導入診断</a>
-        <a className="ap-jump-contact" href="#contact-form">無料相談 <span aria-hidden="true">↗</span></a>
-      </div>
-    </nav>
+    <PartnerNavigation/>
 
     <section className="ap-section" id="expertise">
       <div className="ap-wrap">
