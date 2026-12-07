@@ -600,3 +600,18 @@
   .ap-focus-map thead th:not(:first-child) { writing-mode: vertical-rl; text-align: center; }
   .ap-focus-map tbody th { font-size: 12px; }
 }
+
+.ap-next-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.ap-next-actions .ap-outline { border-color: #a28858; color: var(--ap-ink); }
+.ap-next-actions .ap-outline:hover { background: var(--ap-paper); }
+.ap-plan-scope-detail { border-block: 1px solid var(--ap-line); }
+.ap-plan-scope-detail summary { cursor: pointer; padding: 14px 4px; font-weight: 700; }
+.ap-plan-scope-detail[open] { padding-bottom: 18px; }
+.ap-plan-scope-detail + .ap-time-detail { margin-top: 0; border-top: 0; }
+.ap-consult-topics { list-style: none; padding: 0; margin: 20px 0; }
+.ap-consult-topics li { border-top: 1px solid #555044; padding: 10px 0; }
+.ap-consult-topics li::before { content: "✓"; color: var(--ap-gold); margin-inline-end: 10px; }
+.ap-flow-examples + .ap-text-link { display: inline-flex; margin-top: 16px; }
+@media (max-width: 760px) {
+  .ap:has(.ap-jump) .ap-section { padding-block: 52px; }
+}

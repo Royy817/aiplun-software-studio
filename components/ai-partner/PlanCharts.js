@@ -36,7 +36,9 @@ export function PlanCharts({ detailPage = false }) {
         {focusAreas.map(area => <td key={area} aria-label={focusByPlan[plan.id].includes(area) ? '主な支援' : '主な支援としての掲載なし'}>{focusByPlan[plan.id].includes(area) ? '●' : '—'}</td>)}
       </tr>)}</tbody>
     </table>
-    <div className="ap-choice-groups">
+    <details className="ap-plan-scope-detail" open={detailPage}>
+      <summary>各プランの料金・支援内容を見る</summary>
+      <div className="ap-choice-groups">
       {planGroups.map(group => <section className="ap-choice-group" key={group.title}>
         <h3>{group.title}</h3>
         {group.ids.map(id => {
@@ -49,7 +51,8 @@ export function PlanCharts({ detailPage = false }) {
           </PartnerPlanLink>;
         })}
       </section>)}
-    </div>
+      </div>
+    </details>
     <details className="ap-time-detail" open={detailPage}>
       <summary>対応時間をグラフで比較する</summary>
       <figure className="ap-comparison-chart">

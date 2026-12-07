@@ -20,12 +20,6 @@ export const metadata = {
 
 const start = plans.find(plan => plan.id === 'start');
 
-const problems = [
-  ['何から始めればいいか分からない。', '自社のどの業務でAIが役に立つか、判断する材料がない。'],
-  ['一部の社員しか使えていない。', '使い方やルールが共有されず、チームの日常業務に広がらない。'],
-  ['改善したいのに、手が回らない。', '入力・転記・確認に追われ、担当者が仕組みづくりに時間を割けない。'],
-];
-
 const expertise = [
   {
     title: '導入する業務と、使う技術を選ぶ',
@@ -142,7 +136,7 @@ function PartnerImpact() {
       </div>
       <div className="ap-impact-action">
         <p>無料相談では、繰り返しが多く、効果を測りやすい業務を一緒に選びます。</p>
-        <div><a className="ap-text-link" href="#ai-impact">業界別の活用例を見る</a><ConsultLink/></div>
+        <div><a className="ap-text-link" href="#ai-industry-examples">業界別の活用例を見る</a><ConsultLink/></div>
       </div>
     </div>
   </section>;
@@ -191,39 +185,6 @@ export default function AIPartnerPage() {
 
     <PartnerNavigation/>
 
-    <section className="ap-section" id="expertise">
-      <div className="ap-wrap">
-        <Heading label="AIPLUNの強み｜顧客第一" title={['お客様の目線で考え、', '現場で使える仕組みへ。']}>普段の仕事の流れを伺い、現場で無理なく続けられる方法を一緒に考えます。ご予算に合わせて小さく試し、導入後も、使う方の声と実際の作業時間をもとに改善します。</Heading>
-        <div className="ap-expertise">
-          <div className="ap-expertise-example">
-            <p className="ap-kicker">設計例 / 請求書処理</p>
-            <h3>月末の転記を、<br/>確認中心の仕事へ。</h3>
-            <p>請求書から取引先・日付・金額を読み取り、台帳への登録候補を作ります。読めない項目や金額の不一致は担当者に戻し、確認済みのものだけを登録します。</p>
-            <a className="ap-text-link" href="#workflow">導入前後の流れを見る <span aria-hidden="true">↓</span></a>
-          </div>
-          <ol className="ap-expertise-decisions">
-            {expertise.map(({title, detail, outcome}) => <li key={title}>
-              <h3>{title}</h3>
-              <p>{detail}</p>
-              <p className="ap-expertise-outcome">{outcome}</p>
-            </li>)}
-          </ol>
-        </div>
-      </div>
-    </section>
-
-    <PartnerImpact/>
-
-    <section className="ap-section ap-paper">
-      <div className="ap-wrap ap-editorial">
-        <div>
-          <Heading label="中小企業のAI導入" title={['AIを使いたい。', '現場では、何から？']}/>
-          <PartnerPhoto scene="consultation" alt="資料を見ながら業務について相談する二人" className="ap-photo-consultation"/>
-        </div>
-        <ol className="ap-problems">{problems.map(([title, copy], index) => <li key={title} data-reveal="pop"><span aria-hidden="true">0{index + 1}</span><div><h3>{title}</h3><p>{copy}</p></div></li>)}</ol>
-      </div>
-    </section>
-
     <section className="ap-section ap-dark ap-flow" id="workflow">
       <div className="ap-wrap">
         <div className="ap-flow-intro">
@@ -250,6 +211,56 @@ export default function AIPartnerPage() {
           </details>)}
           <p>導入イメージです。実装範囲は資料の形式・連携先・アクセス権を確認したうえで個別にご提案します。</p>
         </div>
+        <a className="ap-text-link" href="#ai-industry-examples">業界別の活用例を見る <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <section className="ap-section" id="expertise">
+      <div className="ap-wrap">
+        <Heading label="AIPLUNの強み｜顧客第一" title={['お客様の目線で考え、', '現場で使える仕組みへ。']}>普段の仕事の流れを伺い、現場で無理なく続けられる方法を一緒に考えます。ご予算に合わせて小さく試し、導入後も、使う方の声と実際の作業時間をもとに改善します。</Heading>
+        <div className="ap-expertise">
+          <div className="ap-expertise-example">
+            <PartnerPhoto scene="consultation" alt="資料を見ながら業務について相談する二人" className="ap-photo-consultation"/>
+            <p>専任のIT担当がいない場合も、ツール選びから現場での使い方まで一緒に整理します。</p>
+            <a className="ap-text-link" href="#implementation">相談から運用までの流れを見る</a>
+          </div>
+          <ol className="ap-expertise-decisions">
+            {expertise.map(({title, detail, outcome}) => <li key={title}>
+              <h3>{title}</h3>
+              <p>{detail}</p>
+              <p className="ap-expertise-outcome">{outcome}</p>
+            </li>)}
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section className="ap-section ap-paper" id="ai-impact">
+      <div className="ap-wrap" id="ai-industry-examples">
+        <Heading label="業界別AI活用" title={['自社の仕事に', '置き換えてみる。']}>営業、建設、不動産、バックオフィスの公開事例から、自社で試せる業務を見つけてみましょう。</Heading>
+        <PartnerIndustries/>
+      </div>
+    </section>
+
+    <PartnerImpact/>
+
+    <section className="ap-section ap-paper" id="ai-simulator">
+      <div className="ap-wrap">
+        <Heading label="業務改善効果シミュレーター" title={['どれくらい', '時間が生まれるか。']}>人数や作業時間を変えて、自社で削減できそうな工数を試算できます。</Heading>
+        <PartnerCalculator/>
+        <p className="ap-fineprint">月間削減時間は「人数 × 1人1日あたりの削減時間 × 月間営業日数」、年間は月間の12倍で算出。金額は削減工数を人件費に換算した試算です。AI導入・運用費は含まず、実際の利益・費用削減を保証するものではありません。</p>
+      </div>
+    </section>
+
+    <section className="ap-section" id="pricing">
+      <div className="ap-wrap">
+        <Heading label="サービス・料金" title={['課題に合わせて、', '支援を選ぶ。']}>無料相談、単発の研修、月額支援、90日間の業務改善、専用システムの開発まで。</Heading>
+        <PlanCharts/>
+        <div className="ap-plan-comparison-link ap-next-actions">
+          <PartnerPlanLink className="ap-button ap-gold" href={planComparisonPath}>全6プランを詳しく比較する</PartnerPlanLink>
+          <a className="ap-button ap-outline" href="#ai-diagnosis">3問で自社に合うプランを探す</a>
+        </div>
+        <p className="ap-fineprint">すべて税別です。外部AIツール利用料、追加訪問、大規模な個別開発などは別途お見積もりとなります。記載の対応時間は目安です。詳細な提供条件はご提案時にお伝えします。</p>
       </div>
     </section>
 
@@ -273,36 +284,10 @@ export default function AIPartnerPage() {
       </div>
     </section>
 
-    <section className="ap-section" id="pricing">
-      <div className="ap-wrap">
-        <Heading label="サービス・料金" title={['課題に合わせて、', '支援を選ぶ。']}>無料相談、単発の研修、月額支援、90日間の業務改善、専用システムの開発まで。</Heading>
-        <PlanCharts/>
-        <div className="ap-plan-comparison-link">
-          <PartnerPlanLink className="ap-button ap-gold" href={planComparisonPath}>全6プランを詳しく比較する</PartnerPlanLink>
-        </div>
-        <p className="ap-fineprint">すべて税別です。外部AIツール利用料、追加訪問、大規模な個別開発などは別途お見積もりとなります。記載の対応時間は目安です。詳細な提供条件はご提案時にお伝えします。</p>
-      </div>
-    </section>
-
-    <section className="ap-section ap-paper" id="ai-impact">
-      <div className="ap-wrap" id="ai-industry-examples">
-        <Heading label="業界別AI活用" title={['自社の仕事に', '置き換えてみる。']}>営業、建設、不動産、バックオフィスの公開事例から、自社で試せる業務を見つけてみましょう。</Heading>
-        <PartnerIndustries/>
-      </div>
-    </section>
-
     <section className="ap-section ap-dark" id="ai-diagnosis">
       <div className="ap-wrap">
         <Heading label="AI導入診断" title={['何から始めるか、', '3つの質問で。']}/>
         <PartnerDiagnosis/>
-      </div>
-    </section>
-
-    <section className="ap-section ap-paper" id="ai-simulator">
-      <div className="ap-wrap">
-        <Heading label="業務改善効果シミュレーター" title={['どれくらい', '時間が生まれるか。']}>人数や作業時間を変えて、自社で削減できそうな工数を試算できます。</Heading>
-        <PartnerCalculator/>
-        <p className="ap-fineprint">月間削減時間は「人数 × 1人1日あたりの削減時間 × 月間営業日数」、年間は月間の12倍で算出。金額は削減工数を人件費に換算した試算です。AI導入・運用費は含まず、実際の利益・費用削減を保証するものではありません。</p>
       </div>
     </section>
 
@@ -317,20 +302,20 @@ export default function AIPartnerPage() {
       </div>
     </section>
 
-    <section className="ap-section ap-paper">
+    <section className="ap-section ap-paper" id="implementation">
       <div className="ap-wrap">
         <Heading label="導入までの流れ" title={['一つの業務から、', '順を追って。']}/>
         <ol className="ap-steps">{steps.map(([title, desc], index) => <li key={title} data-reveal="pop"><span>0{index + 1}</span><h3>{title}</h3><p>{desc}</p></li>)}</ol>
+        <aside className="ap-security" aria-label="セキュリティ・AI利用方針">
+          <p className="ap-kicker">セキュリティ・AI利用方針</p><TwoLineTitle as="h3" lines={['情報の扱いも、', '導入前に決めます。']}/>
+          <ul><li>個人情報・機密情報は、入力できる範囲と利用環境を事前に確認します。</li><li>利用ツールの学習設定・データの保存条件・アクセス権限を確認します。</li><li>社外への送信や重要な判断には、担当者による確認手順を設けます。</li></ul>
+        </aside>
         <aside className="ap-security ap-maintenance" aria-labelledby="ap-maintenance-heading" id="maintenance">
           <div>
             <TwoLineTitle as="h3" id="ap-maintenance-heading" lines={['導入後の保守・運用も、', '個別にご相談ください。']}/>
             <p>AIツールの設定変更、業務フローの見直し、システムの運用など。現在の環境とご希望を伺い、対応範囲・頻度・費用をご案内します。</p>
           </div>
           <ConsultLink plan="maintenance">保守・運用を相談する</ConsultLink>
-        </aside>
-        <aside className="ap-security" aria-label="セキュリティ・AI利用方針">
-          <p className="ap-kicker">セキュリティ・AI利用方針</p><TwoLineTitle as="h3" lines={['情報の扱いも、', '導入前に決めます。']}/>
-          <ul><li>個人情報・機密情報は、入力できる範囲と利用環境を事前に確認します。</li><li>利用ツールの学習設定・データの保存条件・アクセス権限を確認します。</li><li>社外への送信や重要な判断には、担当者による確認手順を設けます。</li></ul>
         </aside>
       </div>
     </section>
@@ -344,7 +329,13 @@ export default function AIPartnerPage() {
 
     <section className="ap-section ap-dark" id="contact">
       <div className="ap-wrap ap-contact-layout">
-        <div data-reveal="pop"><p className="ap-kicker">AI CONSULT / 初回20〜30分</p><TwoLineTitle id="ap-contact-heading" lines={['今、時間がかかる仕事を', 'ひとつ教えてください。']}/><p>現在のやり方を伺い、AIが役立つ工程、担当者に残す判断、小さく試す方法を一緒に整理します。</p><p className="ap-contact-note">初回無料 · 京都・大阪を中心に全国オンライン対応</p></div>
+        <div data-reveal="pop"><p className="ap-kicker">AI CONSULT / 初回20〜30分</p><TwoLineTitle id="ap-contact-heading" lines={['今、時間がかかる仕事を', 'ひとつ教えてください。']}/><p>困っている作業を一つ教えてください。業務に合う進め方を、20〜30分のオンライン相談で一緒に整理します。</p>
+          <ul className="ap-consult-topics">
+            <li>AIで負担を減らせそうな工程</li>
+            <li>担当者が確認すべき判断や例外</li>
+            <li>今の予算と体制で小さく試す方法</li>
+          </ul>
+          <p className="ap-contact-note">初回無料 · 送信後は原則48時間以内にメールでご連絡します。</p></div>
         <PartnerContact/>
       </div>
     </section>
