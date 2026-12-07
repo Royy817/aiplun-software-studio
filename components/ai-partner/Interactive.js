@@ -153,9 +153,19 @@ const impactPresets = [
   { label: '10人の部署', values: { ...initialImpact, people: '10' } },
 ];
 
+const adjustmentByField = { people: 1, minutes: 5, hourlyCost: 100, days: 1 };
+
 export function PartnerCalculator() {
   const [input, setInput] = useState(initialImpact);
   const impact = estimateImpact(input);
+
+  function adjust({ key, min, max, initial }, direction) {
+    setInput(current => {
+      const number = current[key] === '' ? initial : Math.round(Number(current[key]));
+      const next = Math.max(min, Math.min(max, number + direction * adjustmentByField[key]));
+      return { ...current, [key]: String(next) };
+    });
+  }
 
   return <div className="ap-tool-shell ap-calc">
     <div className="ap-tool-inputs">
@@ -168,17 +178,25 @@ export function PartnerCalculator() {
         )}</div>
       </fieldset>
       <div className="ap-calc-fields">
-        {calculatorFields.map(({ key, label, unit, min, max, step }) => {
+        {calculatorFields.map(field => {
+          const { key, label, unit, min, max, step } = field;
+          const adjustment = formatNumber(adjustmentByField[key]) + unit;
           const value = Number(input[key]);
           const valid = input[key] !== '' && Number.isInteger(value) && value >= min && value <= max;
           const id = 'ap-calc-' + key;
           return <div className="ap-calc-field" key={key}>
             <label htmlFor={id}>{label}</label>
-            <div className="ap-unit">
-              <input id={id} type="number" inputMode="numeric" min={min} max={max} step={step} value={input[key]} aria-invalid={!valid}
-                aria-describedby={valid ? undefined : id + '-hint'}
-                onChange={event => setInput({ ...input, [key]: event.target.value })}/>
-              <span aria-hidden="true">{unit}</span>
+            <div className="ap-calc-adjuster">
+              <button type="button" aria-label={label + 'を' + adjustment + '減らす'} disabled={valid && value === min}
+                onClick={() => adjust(field, -1)}>−</button>
+              <div className="ap-unit">
+                <input id={id} type="number" inputMode="numeric" min={min} max={max} step={step} value={input[key]} aria-invalid={!valid}
+                  aria-describedby={valid ? undefined : id + '-hint'}
+                  onChange={event => setInput({ ...input, [key]: event.target.value })}/>
+                <span aria-hidden="true">{unit}</span>
+              </div>
+              <button type="button" aria-label={label + 'を' + adjustment + '増やす'} disabled={valid && value === max}
+                onClick={() => adjust(field, 1)}>＋</button>
             </div>
             {!valid && <small id={id + '-hint'}>{formatNumber(min)}〜{formatNumber(max)}{unit}の整数を入力してください。</small>}
           </div>;

@@ -623,10 +623,16 @@
 .ap-calc-presets > div { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 .ap-calc-presets button { min-height: 44px; width: auto; padding: 6px 13px; margin: 0; background: #fffdfa; border: 1px solid #a9997b; border-radius: 6px; color: var(--ap-ink); font: inherit; font-size: 14px; cursor: pointer; }
 .ap-calc-presets button[aria-pressed="true"] { background: #efe3c8; border-color: #896b32; box-shadow: inset 0 0 0 1px #896b32; }
-.ap-calc-fields { display: grid; gap: 16px; grid-template-columns: repeat(2,minmax(0,1fr)); }
+.ap-calc-fields { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit,minmax(min(100%, 205px),1fr)); }
 .ap-calc-field .ap-unit { position: relative; }
-.ap-calc-field .ap-unit input { padding-inline-end: 48px; }
-.ap-calc-field .ap-unit > span { position: absolute; inset-inline-end: 12px; pointer-events: none; font-size: 14px; }
+.ap-calc-adjuster { display: grid; grid-template-columns: 44px minmax(0,1fr) 44px; gap: 6px; align-items: stretch; margin-top: 6px; }
+.ap-calc-adjuster button { width: 44px; min-height: 46px; margin: 0; padding: 0; border: 1px solid #a9997b; border-radius: 6px; background: #f4ebd8; color: #58421c; font: inherit; font-size: 23px; line-height: 1; cursor: pointer; }
+.ap-calc-adjuster button:hover:not(:disabled) { background: #e9d7ae; }
+.ap-calc-adjuster button:disabled { opacity: .42; cursor: default; }
+.ap-calc-adjuster :is(button,input):focus-visible { outline: 2px solid #836329; outline-offset: 2px; }
+.ap-calc-field .ap-unit input { min-width: 0; min-height: 46px; margin: 0; padding-inline-end: 29px; appearance: textfield; font-variant-numeric: tabular-nums; }
+.ap-calc-field input::-webkit-inner-spin-button,.ap-calc-field input::-webkit-outer-spin-button { appearance: none; margin: 0; }
+.ap-calc-field .ap-unit > span { position: absolute; inset-inline-end: 8px; pointer-events: none; font-size: 14px; }
 .ap-calc-field small { display: block; margin-top: 4px; color: #943222; }
 .ap-calc-input-note { margin: 0; font-size: 14px; color: var(--ap-muted); }
 .ap-calc-result-link { display: none; }
