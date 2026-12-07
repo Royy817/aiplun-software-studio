@@ -192,7 +192,16 @@ export function PartnerCalculator() {
               <div className="ap-unit">
                 <input id={id} type="number" inputMode="numeric" min={min} max={max} step={step} value={input[key]} aria-invalid={!valid}
                   aria-describedby={valid ? undefined : id + '-hint'}
-                  onChange={event => setInput({ ...input, [key]: event.target.value })}/>
+                  onChange={event => setInput({ ...input, [key]: event.target.value })}
+                  onPaste={event => {
+                    const pasted = event.clipboardData.getData('text');
+                    const normalized = pasted.trim().replace(/[０-９，]/g, char =>
+                      String.fromCharCode(char.charCodeAt(0) - 0xfee0)
+                    );
+                    if ((pasted === normalized && !normalized.includes(',')) || !/^\d+$|^\d{1,3}(,\d{3})+$/.test(normalized)) return;
+                    event.preventDefault();
+                    setInput({ ...input, [key]: normalized.replaceAll(',', '') });
+                  }}/>
                 <span aria-hidden="true">{unit}</span>
               </div>
               <button type="button" aria-label={label + 'を' + adjustment + '増やす'} disabled={valid && value === max}

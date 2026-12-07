@@ -13,6 +13,7 @@ export default function PartnerContact() {
   const [plan, setPlan] = useState('consult');
   const [diagnosis, setDiagnosis] = useState(null);
   const [ready, setReady] = useState(null);
+  const [readinessCheck, setReadinessCheck] = useState(0);
   const [phase, setPhase] = useState('idle');
   const [notice, setNotice] = useState('');
   const [errors, setErrors] = useState({});
@@ -28,7 +29,10 @@ export default function PartnerContact() {
       .then(response => response.ok ? response.json() : Promise.reject())
       .then(data => setReady(data.ready === true))
       .catch(() => { if (!controller.signal.aborted) setReady(false); });
+    return () => controller.abort();
+  }, [readinessCheck]);
 
+  useEffect(() => {
     function applyPlan(id) {
       if (supportOptions.some(option => option.id === id)) setPlan(id);
     }
@@ -53,7 +57,6 @@ export default function PartnerContact() {
     else setShowBar(true);
 
     return () => {
-      controller.abort();
       document.removeEventListener('click', selectPlan);
       observer?.disconnect();
     };
@@ -138,7 +141,14 @@ export default function PartnerContact() {
         <div hidden><label>Website<input name="website" tabIndex={-1} autoComplete="off"/></label></div>
         <div className="ap-consent"><input id="ap-consent" type="checkbox" name="consent" value="yes" required {...errorProps('consent')}/><span><a href="/privacy">プライバシーポリシー</a><label htmlFor="ap-consent">を確認し、個人情報の取り扱いに同意する</label></span></div>
         {errorText('consent')}
-        {ready === false && <p className="ap-diagnosis-note">フォーム受付は現在準備中です。メールでご相談いただけます。</p>}
+        {ready === false && <div className="ap-diagnosis-note">
+          <p>現在フォームの受付状況を確認できません。再確認するか、メールでご相談ください。</p>
+          <button type="button" onClick={() => {
+            setReady(null);
+            setNotice('');
+            setReadinessCheck(check => check + 1);
+          }}>受付状況を再確認</button>
+        </div>}
         <button className="ap-button ap-gold" type="submit" disabled={ready !== true || phase !== 'idle'}>{phase === 'sent' ? '受付済み' : phase === 'pending' ? '送信中…' : ready === null ? '受付状況を確認中…' : ready === false ? 'フォーム受付準備中' : '相談内容を送信する'}<span aria-hidden="true">↗</span></button>
       </fieldset>
       <p tabIndex={-1} ref={status} className="ap-form-status" role={phase === 'sent' ? 'status' : 'alert'}>{notice}</p>
