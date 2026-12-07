@@ -246,7 +246,7 @@ export default function AIPartnerPage() {
 
     <section className="ap-section ap-paper" id="ai-simulator">
       <div className="ap-wrap">
-        <Heading label="業務改善効果シミュレーター" title={['どれくらい', '時間が生まれるか。']}>人数や作業時間を変えて、自社で削減できそうな工数を試算できます。</Heading>
+        <Heading label="業務改善効果シミュレーター" title={['どれくらい', '時間が生まれるか。']}>条件の例を選ぶか、人数や作業時間を入力すると、月間・年間の削減時間をすぐに確認できます。</Heading>
         <PartnerCalculator/>
         <p className="ap-fineprint">月間削減時間は「人数 × 1人1日あたりの削減時間 × 月間営業日数」、年間は月間の12倍で算出。金額は削減工数を人件費に換算した試算です。AI導入・運用費は含まず、実際の利益・費用削減を保証するものではありません。</p>
       </div>

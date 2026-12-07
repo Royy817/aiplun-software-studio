@@ -147,36 +147,63 @@ export function PartnerDiagnosis() {
 
 const initialImpact = Object.fromEntries(calculatorFields.map(({ key, initial }) => [key, String(initial)]));
 
+const impactPresets = [
+  { label: '1人で試す', values: { ...initialImpact, people: '1', minutes: '15' } },
+  { label: '5人のチーム', values: initialImpact },
+  { label: '10人の部署', values: { ...initialImpact, people: '10' } },
+];
+
 export function PartnerCalculator() {
   const [input, setInput] = useState(initialImpact);
   const impact = estimateImpact(input);
-  const monthly = useRef(null);
-  useEffect(() => {
-    const value = monthly.current;
-    if (value?.animate && !window.matchMedia('(prefers-reduced-motion: reduce), (max-width: 720px)').matches &&
-        !document.documentElement.classList.contains('studio-motion-paused')) {
-      const animation = value.animate([{ opacity: .6 }, { opacity: 1 }], { duration: 220 });
-      return () => animation.cancel();
-    }
-  }, [impact?.monthlyHours]);
 
   return <div className="ap-tool-shell ap-calc">
     <div className="ap-tool-inputs">
-      {calculatorFields.map(({ key, label, unit, min, max, step }) => {
-        const value = Number(input[key]);
-        const valid = input[key] !== '' && Number.isInteger(value) && value >= min && value <= max;
-        return <label key={key} htmlFor={'ap-calc-' + key}>{label}
-          <span className="ap-unit"><input id={'ap-calc-' + key} type="number" inputMode="numeric" min={min} max={max} step={step} value={input[key]} aria-invalid={!valid} aria-describedby={!valid ? 'ap-calc-' + key + '-hint' : undefined} onChange={event => setInput({ ...input, [key]: event.target.value })}/><span>{unit}</span></span>
-          {!valid && <small id={'ap-calc-' + key + '-hint'}>{formatNumber(min)}〜{formatNumber(max)}の整数を入力してください。</small>}
-        </label>;
-      })}
+      <fieldset className="ap-calc-presets">
+        <legend>条件の例から始める</legend>
+        <div>{impactPresets.map(({ label, values }) =>
+          <button type="button" key={label}
+            aria-pressed={calculatorFields.every(({ key }) => input[key] === values[key])}
+            onClick={() => setInput(values)}>{label}</button>
+        )}</div>
+      </fieldset>
+      <div className="ap-calc-fields">
+        {calculatorFields.map(({ key, label, unit, min, max, step }) => {
+          const value = Number(input[key]);
+          const valid = input[key] !== '' && Number.isInteger(value) && value >= min && value <= max;
+          const id = 'ap-calc-' + key;
+          return <div className="ap-calc-field" key={key}>
+            <label htmlFor={id}>{label}</label>
+            <div className="ap-unit">
+              <input id={id} type="number" inputMode="numeric" min={min} max={max} step={step} value={input[key]} aria-invalid={!valid}
+                aria-describedby={valid ? undefined : id + '-hint'}
+                onChange={event => setInput({ ...input, [key]: event.target.value })}/>
+              <span aria-hidden="true">{unit}</span>
+            </div>
+            {!valid && <small id={id + '-hint'}>{formatNumber(min)}〜{formatNumber(max)}{unit}の整数を入力してください。</small>}
+          </div>;
+        })}
+      </div>
+      <p className="ap-calc-input-note">人件費の目安が分からない場合は、0円で時間だけ試算できます。</p>
+      <a className="ap-calc-result-link" href="#ap-calc-result">試算結果へ <span aria-hidden="true">↓</span></a>
     </div>
-    <div className="ap-tool-result" aria-live="polite" aria-atomic="true">
-      <p className="ap-kicker">削減できる作業時間の試算</p>
-      {impact ? <>
-        <p className="ap-big-number" ref={monthly}>{formatNumber(impact.monthlyHours)} <span>時間 / 月</span></p>
-        <dl><div><dt>年間削減時間</dt><dd>{formatNumber(impact.annualHours)} 時間</dd></div><div><dt>月間の人件費相当額</dt><dd>{formatNumber(impact.monthlyValue)} 円</dd></div><div><dt>年間の人件費相当額</dt><dd>{formatNumber(impact.annualValue)} 円</dd></div></dl>
-      </> : <p>有効な数値を入力すると試算結果が表示されます。</p>}
+    <div className="ap-tool-result" id="ap-calc-result" tabIndex={-1}>
+      <h3 className="ap-kicker">削減できる作業時間の試算</h3>
+      <div aria-live="polite" aria-atomic="true">
+        {impact ? <p className="ap-big-number">{formatNumber(impact.monthlyHours)} <span>時間 / 月</span></p>
+          : <p>入力欄の案内に沿って数値を確認すると、試算結果が表示されます。</p>}
+      </div>
+      {impact && <>
+        <p className="ap-calc-formula">{formatNumber(Number(input.people))}人 × {formatNumber(Number(input.minutes))}分 / 日 × 月{formatNumber(Number(input.days))}日</p>
+        <dl>
+          <div><dt>年間の削減時間</dt><dd>{formatNumber(impact.annualHours)} 時間</dd></div>
+          {Number(input.hourlyCost) > 0 && <>
+            <div><dt>月間の人件費相当額</dt><dd>{formatNumber(impact.monthlyValue)} 円</dd></div>
+            <div><dt>年間の人件費相当額</dt><dd>{formatNumber(impact.annualValue)} 円</dd></div>
+          </>}
+        </dl>
+        {Number(input.hourlyCost) > 0 && <p className="ap-calc-result-note">人件費相当額は、削減時間をもとにした金額換算です。</p>}
+      </>}
     </div>
   </div>;
 }
