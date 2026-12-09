@@ -11,6 +11,7 @@ export default function Motion() {
  const pathname = usePathname();
  useEffect(() => {
   const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const swipeLayout = window.matchMedia('(max-width: 800px)');
   const animations = new Set();
   const revealed = new WeakSet();
   let destroyFlow = null;
@@ -32,8 +33,12 @@ export default function Motion() {
    const isHome = Boolean(element.closest('.home-page'));
    const compact = window.matchMedia('(max-width: 760px)').matches;
    const isPhoto = isHome && element.matches('.studio-support-photo');
+   const processCard = element.matches('#process-track > li');
    const rise = isHome ? (compact ? 10 : heading ? 18 : 24) : heading ? 10 : 8;
-   const frames = pop ? [
+   const frames = processCard ? [
+    {opacity:.18, transform:compact ? 'translateY(15px) rotateX(-38deg)' : 'translateY(28px) rotateX(-52deg)', transformOrigin:'50% 85%'},
+    {opacity:1, transform:'none', transformOrigin:'50% 85%'},
+   ] : pop ? [
     {opacity:.82, transform:compact ? 'translateY(7px)' : 'translateY(13px) scale(.987)'},
     ...(!compact ? [{opacity:1, transform:'translateY(0) scale(1.004)', offset:.74}] : []),
     {opacity:1, transform:'none'},
@@ -41,7 +46,7 @@ export default function Motion() {
     {opacity:heading ? .76 : .72, transform:`translateY(${rise}px)${isPhoto && !compact ? ' scale(.985)' : ''}`},
     {opacity:1, transform:'none'},
    ];
-   const duration = pop ? (compact ? 280 : 440) : isHome ? (compact ? 340 : 520) : heading ? 480 : 360;
+   const duration = processCard ? (compact ? 360 : 570) : pop ? (compact ? 280 : 440) : isHome ? (compact ? 340 : 520) : heading ? 480 : 360;
    const animation = element.animate(frames, {duration, delay:compact && isHome ? Math.min(delay, 80) : delay, easing:'cubic-bezier(.16,1,.3,1)', fill:'backwards'});
    animations.add(animation);
    animation.onfinish = () => animations.delete(animation);
@@ -55,6 +60,8 @@ export default function Motion() {
     entries.forEach(entry => {
      if (!entry.isIntersecting) return;
      const element = entry.target;
+     const isProcessCard = element.matches('#process-track > li');
+     if (isProcessCard && swipeLayout.matches && entry.intersectionRatio < .55) return;
      observer.unobserve(element);
      if (element.matches('.section-top')) {
       element.classList.add('studio-section-seen');
@@ -62,10 +69,15 @@ export default function Motion() {
       [...element.children].forEach((child,index) => animate(child, index * 55, true));
      } else {
       const siblings = [...element.parentElement.children].filter(child => child.matches(animatedCards));
-      animate(element, Math.min(Math.max(siblings.indexOf(element),0),3) * 65);
+      const index = Math.max(siblings.indexOf(element), 0);
+      // On the swipe rail, each card enters on its own. On desktop, deal the row in order.
+      const delay = isProcessCard
+       ? (swipeLayout.matches ? 0 : index * 115)
+       : Math.min(index, 3) * 65;
+      animate(element, delay);
      }
     });
-   }, {threshold:.06, rootMargin:'0px 0px -28px 0px'});
+   }, {threshold:[.06, .55], rootMargin:'0px 0px -28px 0px'});
    document.querySelectorAll(`${animatedCards}, ${headingSelector}, .section-top`).forEach(element => observer.observe(element));
   };
   const changeMotion = event => {
