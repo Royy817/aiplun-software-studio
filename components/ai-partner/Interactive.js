@@ -34,12 +34,16 @@ export function PartnerNetwork() {
 }
 
 function TimeComparison({ label, before, after, unit }) {
+  const improvement = before > 0 ? Math.round((before - after) / before * 100) : 0;
   return <figure className="ap-time-bars">
     <figcaption>{label}</figcaption>
-    {[['導入前', before], ['導入後', after]].map(([stage, value]) => <div key={stage}>
-      <div className="ap-time-bar-label"><span>{stage}</span><strong>{formatNumber(value)}{unit}</strong></div>
-      <div className="ap-time-bar-track" aria-hidden="true"><span style={{ width: (100 * value / before) + '%' }}/></div>
-    </div>)}
+    {improvement > 0 && <span className="ap-time-chart-change">約{improvement}%短縮</span>}
+    <div className="ap-time-chart-rows">
+      {[['導入前', before], ['導入後', after]].map(([stage, value]) => <div className="ap-time-chart-row" key={stage}>
+        <div className="ap-time-bar-label"><span>{stage}</span><strong>{formatNumber(value)}<small>{unit}</small></strong></div>
+        <div className="ap-time-bar-track" aria-hidden="true"><span style={{ width: (100 * value / Math.max(before, after, 1)) + '%' }}/></div>
+      </div>)}
+    </div>
   </figure>;
 }
 
@@ -50,7 +54,7 @@ function IndustryOutcome({ model }) {
   const hours = formatNumber(savedMinutes / 60);
   return <section className="ap-outcome">
     <p className="ap-kicker">自社での試算例</p>
-    <h4>月{hours}時間を、{model.reuse}へ。</h4>
+    <h4><strong>月{hours}<small>時間</small></strong><span>{model.reuse}に充てられる時間</span></h4>
     <TimeComparison label={model.task + 'に使う月間時間'} before={before} after={after} unit="時間"/>
     <p>{model.unit}を月{model.count}件処理する想定です。1件あたり{model.before}分の作業が、確認・修正を含めて{model.after}分になる場合の試算です。</p>
     <p><strong>{model.reuse}に1回{model.perAction}分使うと、月{Math.floor(savedMinutes / model.perAction)}回分です。</strong></p>

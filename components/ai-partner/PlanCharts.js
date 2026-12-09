@@ -39,8 +39,11 @@ export function PlanCharts({ detailPage = false }) {
     <section className="ap-focus-list" aria-label="各プランの主な支援">
       <h3>各プランの主な支援</h3>
       <dl>{plans.map(plan => <div key={plan.id}>
-        <dt>{plan.name}</dt>
-        <dd><ul>{focusByPlan[plan.id].map(area => <li key={area}>{area}</li>)}</ul></dd>
+        <dt><PartnerPlanLink className="ap-focus-plan" href={(detailPage ? '' : planComparisonPath) + '#' + plan.id}>
+          <span>{plan.name}</span>
+          <span>{plan.period} {plan.price}{plan.fees && '（税別）'}</span>
+        </PartnerPlanLink></dt>
+        <dd><p>{plan.purpose}</p><ul>{focusByPlan[plan.id].map(area => <li key={area}>{area}</li>)}</ul></dd>
       </div>)}</dl>
     </section>
     <details className="ap-plan-scope-detail" open={detailPage}>

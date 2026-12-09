@@ -516,21 +516,27 @@
   .ap-plan-index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-.ap-outcome { margin-top: 24px; padding: clamp(18px, 3vw, 32px); background: #25251f; color: #fcfaf4; border-radius: 8px; }
-.ap-outcome h4 { margin: 8px 0 16px; font-size: clamp(20px, 3vw, 30px); line-height: 1.5; }
+.ap-outcome { margin-top: 28px; padding: clamp(18px, 3vw, 36px); background: #22221d; color: #fcfaf4; border: 1px solid #4f4734; border-radius: 14px; }
+.ap-outcome h4 { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: baseline; margin: 6px 0 18px; font-size: clamp(16px, 2vw, 23px); }
+.ap-outcome h4 strong { font-size: clamp(33px, 5vw, 58px); line-height: 1.1; color: #efd298; font-variant-numeric: tabular-nums; }
+.ap-outcome h4 small { font-size: .55em; margin-inline-start: .12em; }
 .ap-outcome p { margin: 8px 0 0; }
 .ap-outcome .ap-kicker { color: #e4c98f; }
-.ap .ap-time-bars { margin: 18px 0; }
-.ap-time-bars figcaption { margin-bottom: 10px; font-weight: 700; }
-.ap-time-bars > div + div { margin-top: 10px; }
-.ap-time-bar-label { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1px 10px; font-size: 14px; }
-.ap-time-bar-label strong { white-space: nowrap; font-variant-numeric: tabular-nums; }
-.ap-time-bar-track { height: 8px; margin-top: 5px; overflow: hidden; border-radius: 4px; background: #ddd4c2; }
-.ap-time-bar-track > span { display: block; height: 100%; background: #736e63; }
-.ap-time-bars > div:last-child .ap-time-bar-track > span { background: #926d2e; }
+.ap .ap-time-bars { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; margin: 18px 0; padding: clamp(12px, 2vw, 22px); border: 1px solid #d9cdb8; border-radius: 9px; background: #fffdfa; }
+.ap-time-bars figcaption { flex: 1 1 150px; font-size: 14px; font-weight: 700; }
+.ap-time-chart-change { display: inline-block; padding: 2px 9px; border-radius: 4px; background: #efe3c8; color: #604718; font-size: 13px; font-weight: 700; white-space: nowrap; }
+.ap-time-chart-rows { flex: 0 0 100%; min-width: 0; }
+.ap-time-chart-row + .ap-time-chart-row { margin-top: 13px; }
+.ap-time-bar-label { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; font-size: 14px; }
+.ap-time-bar-label strong { line-height: 1.25; font-size: 20px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ap-time-bar-label small { margin-inline-start: 3px; font-size: 12px; }
+.ap-time-bar-track { height: 8px; margin-top: 5px; overflow: hidden; border-radius: 8px; background: #eee7da; }
+.ap-time-bar-track > span { display: block; height: 100%; border-radius: inherit; background: #79756b; }
+.ap-time-chart-row:last-child .ap-time-bar-track > span { background: #91672b; }
+.ap-outcome .ap-time-bars { background: #2e2d25; border-color: #5b523d; }
 .ap-outcome .ap-time-bar-track { background: #48453b; }
 .ap-outcome .ap-time-bar-track > span { background: #aea99b; }
-.ap-outcome .ap-time-bars > div:last-child .ap-time-bar-track > span { background: #e1bf79; }
+.ap-outcome .ap-time-chart-row:last-child .ap-time-bar-track > span { background: #e1bf79; }
 .ap-pay-example { margin-top: 18px; padding: 16px 20px; border: 1px solid var(--ap-line); }
 .ap-pay-example summary { cursor: pointer; padding-block: 6px; font-weight: 700; }
 .ap-pay-example p { margin-top: 12px; }
@@ -605,7 +611,11 @@
   .ap-focus-map { display: none; }
   .ap-focus-list { display: block; margin-bottom: 20px; }
   .ap-focus-list dl { margin: 8px 0 0; }
-  .ap-focus-list dl > div { padding: 10px 0; border-top: 1px solid var(--ap-line); }
+  .ap-focus-list dl > div { margin-top: 8px; padding: 10px 12px 12px; border: 1px solid var(--ap-line); border-radius: 8px; background: #fffdfa; }
+  .ap-focus-plan { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 8px; min-height: 36px; }
+  .ap-focus-plan span:first-child { text-decoration: underline; text-underline-offset: 3px; }
+  .ap-focus-plan span:last-child { color: #6d501e; font-size: 13px; }
+  .ap-focus-list dd p { margin: 0 0 7px; font-size: 14px; }
   .ap-focus-list dt { font-weight: 800; font-size: 14px; overflow-wrap: normal; }
   .ap-focus-list dd { margin: 5px 0 0; }
   .ap-focus-list ul { display: flex; flex-wrap: wrap; gap: 5px; list-style: none; margin: 0; padding: 0; }
