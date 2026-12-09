@@ -162,12 +162,10 @@ html{scroll-padding-top:calc(var(--studio-header-height,90px) + 16px)}
   font-size: clamp(17px, 2.2vw, 24px);
   letter-spacing: -.045em;
 }
-.studio-header-brand img,
-.studio-footer-logo img {
+.studio-header-brand img {
   display: block;
   width: clamp(36px, 4vw, 48px);
   height: auto;
 }
 .studio-header-brand img { mix-blend-mode: multiply; }
 .header .studio-header-brand span { font-weight: inherit; }
-.studio-footer-logo { display: inline-flex; flex: 0 0 auto; border-radius: 8px; background: #fcfbf9; padding: 8px; }
