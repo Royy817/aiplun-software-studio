@@ -36,6 +36,13 @@ export function PlanCharts({ detailPage = false }) {
         {focusAreas.map(area => <td key={area} aria-label={focusByPlan[plan.id].includes(area) ? '主な支援' : '主な支援としての掲載なし'}>{focusByPlan[plan.id].includes(area) ? '●' : '—'}</td>)}
       </tr>)}</tbody>
     </table>
+    <section className="ap-focus-list" aria-label="各プランの主な支援">
+      <h3>各プランの主な支援</h3>
+      <dl>{plans.map(plan => <div key={plan.id}>
+        <dt>{plan.name}</dt>
+        <dd><ul>{focusByPlan[plan.id].map(area => <li key={area}>{area}</li>)}</ul></dd>
+      </div>)}</dl>
+    </section>
     <details className="ap-plan-scope-detail" open={detailPage}>
       <summary>各プランの料金・支援内容を見る</summary>
       <div className="ap-choice-groups">

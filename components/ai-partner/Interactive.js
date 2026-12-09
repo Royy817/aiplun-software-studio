@@ -37,7 +37,8 @@ function TimeComparison({ label, before, after, unit }) {
   return <figure className="ap-time-bars">
     <figcaption>{label}</figcaption>
     {[['導入前', before], ['導入後', after]].map(([stage, value]) => <div key={stage}>
-      <span>{stage}</span><i aria-hidden="true"><b style={{ width: (100 * value / before) + '%' }}/></i><strong>{value}{unit}</strong>
+      <div className="ap-time-bar-label"><span>{stage}</span><strong>{formatNumber(value)}{unit}</strong></div>
+      <div className="ap-time-bar-track" aria-hidden="true"><span style={{ width: (100 * value / before) + '%' }}/></div>
     </div>)}
   </figure>;
 }
@@ -45,13 +46,14 @@ function TimeComparison({ label, before, after, unit }) {
 function IndustryOutcome({ model }) {
   const before = model.count * model.before / 60;
   const after = model.count * model.after / 60;
-  const hours = before - after;
+  const savedMinutes = model.count * (model.before - model.after);
+  const hours = formatNumber(savedMinutes / 60);
   return <section className="ap-outcome">
     <p className="ap-kicker">自社での試算例</p>
     <h4>月{hours}時間を、{model.reuse}へ。</h4>
     <TimeComparison label={model.task + 'に使う月間時間'} before={before} after={after} unit="時間"/>
-    <p>月{model.count}件の{model.unit}を想定。1件あたり{model.before}分の作業が、確認・修正を含めて{model.after}分になる場合の試算です。</p>
-    <p><strong>{model.reuse}に1回{model.perAction}分使うと、月{Math.floor(hours * 60 / model.perAction)}回分です。</strong></p>
+    <p>{model.unit}を月{model.count}件処理する想定です。1件あたり{model.before}分の作業が、確認・修正を含めて{model.after}分になる場合の試算です。</p>
+    <p><strong>{model.reuse}に1回{model.perAction}分使うと、月{Math.floor(savedMinutes / model.perAction)}回分です。</strong></p>
   </section>;
 }
 
