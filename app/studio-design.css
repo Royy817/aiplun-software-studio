@@ -159,12 +159,12 @@ html{scroll-padding-top:calc(var(--studio-header-height,90px) + 16px)}
   gap: 8px;
   min-height: 44px;
   white-space: nowrap;
-  font-size: clamp(16px, calc(2.2vw - 1px), 23px);
+  font-size: clamp(15px, calc(2.2vw - 2px), 22px);
   letter-spacing: -.045em;
 }
 .studio-header-brand img {
   display: block;
-  width: clamp(32px, calc(4vw - 4px), 44px);
+  width: clamp(30px, calc(4vw - 6px), 42px);
   height: auto;
 }
 .studio-header-brand img { mix-blend-mode: multiply; }
