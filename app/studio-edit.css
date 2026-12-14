@@ -10,7 +10,7 @@
 .home-page #your-challenges .eyebrow {letter-spacing:.04em;color:#705232}
 .home-page #works {background:#fff}
 .home-page #works .project-card {border:0;border-radius:0!important;box-shadow:none}
-.home-page #works .project-copy {padding-inline:0}
+.home-page #works .project-copy {padding-inline:clamp(16px,2vw,28px)}
 .home-page #works .project-media {border-radius:0}
 .home-page :is(.section-top,.work-group-heading,.budget,.faq-section) .eyebrow {color:#765225;letter-spacing:.08em;font-size:13px}
 .home-page #services .section-heading p {max-width:32em;line-height:2}
