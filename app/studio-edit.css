@@ -1,6 +1,6 @@
 .home-page .dawn #dawn-title {
-  font-family:"Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP",serif;
-  font-weight:600;letter-spacing:.015em;line-height:1.4;
+  font-family:"Shippori Mincho","Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP",serif;
+  font-weight:700;letter-spacing:.025em;line-height:1.4;
 }
 .home-page .dawn #dawn-title em {color:#fff4dc}
 .home-page .dawn .dawn-label {letter-spacing:.12em;font-size:clamp(12px,1vw,15px)}
@@ -42,3 +42,48 @@
 .home-page #works .project-media img {max-height:100%;object-fit:contain;object-position:center}
 .home-page #works .project-app .project-media img {width:auto}
 .home-page #works .project-media-label {bottom:8px}
+
+/* Japanese subsets cover the fixed homepage copy. Dynamic content keeps system fonts. */
+@font-face {
+  font-family:"Shippori Mincho";
+  src:url("/fonts/shippori-display.woff2") format("woff2");
+  font-weight:700;
+  font-display:swap;
+}
+@font-face {
+  font-family:"Zen Kaku Gothic New";
+  src:url("/fonts/zen-headings.woff2") format("woff2");
+  font-weight:700;
+  font-display:swap;
+}
+@font-face {
+  font-family:Manrope;
+  src:url("/fonts/manrope.woff2") format("woff2");
+  font-weight:200 800;
+  font-display:swap;
+}
+body:has(.home-page .dawn) .header .studio-header-brand span {
+  font-family:Manrope,Arial,sans-serif;
+  font-weight:800;
+  letter-spacing:-.035em;
+  word-spacing:.06em;
+}
+.home-page :is(#your-challenges,#services,#works,#strengths,#pricing,#team,#faq,#contact) :is(h2,h3),
+.home-page #journal>.section-heading h2 {
+  font-family:Manrope,"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
+  font-weight:700;
+  letter-spacing:-.015em;
+  line-height:1.48;
+}
+.home-page .dawn :is(.dawn-label,.dawn-foot,.kyoto-arrows span),
+.home-page .section-top .eyebrow {
+  font-family:Manrope,"Hiragino Sans","Yu Gothic",sans-serif;
+}
+.home-page .dawn .dawn-lead {
+  font-family:Manrope,"Hiragino Sans","Yu Gothic Medium","Noto Sans CJK JP",Meiryo,sans-serif;
+  letter-spacing:.025em;
+  line-height:1.95;
+}
+@media(max-width:680px) {
+  .home-page .dawn .dawn-lead {letter-spacing:0}
+}
