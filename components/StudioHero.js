@@ -12,6 +12,12 @@ const tasks = [
  { title: 'AIエージェント', label: 'AI AGENT', icon: '✦', x: 250, y: 421, bend: 'C250 350 225 306 250 215', angle: -2 },
 ];
 
+const landscapes = [
+ {id:'dawn', name:'東山の朝焼け', label:'HIGASHIYAMA'},
+ {id:'grove', name:'嵐山の木漏れ日', label:'ARASHIYAMA'},
+ {id:'night', name:'京都の夜景', label:'KYOTO CITY'},
+];
+
 const headline = ['その手間を、', '次の可能性に。'];
 const typingInterval = 52;
 const secondLineOffset = headline[0].length + 2;
@@ -24,6 +30,18 @@ function TypeLine({ text, offset = 0 }) {
 }
 
 export default function StudioHero({children}){
+ const [landscape,setLandscape]=useState(0);
+ const touch=useRef(null);
+ const changeView=(event)=>{
+  const start=touch.current;
+  touch.current=null;
+  if(!start || event.touches.length) return;
+  const end=event.changedTouches[0];
+  const dx=end.clientX-start.clientX;
+  if(Math.abs(dx)>55 && Math.abs(dx)>2*Math.abs(end.clientY-start.clientY)){
+   setLandscape(current=>(current+(dx<0?1:-1)+landscapes.length)%landscapes.length);
+  }
+ };
  const [typing,setTyping]=useState(true);
  useEffect(()=>{
   const finish=setTimeout(()=>setTyping(false),typingDuration);
@@ -48,13 +66,24 @@ export default function StudioHero({children}){
  const replay=()=>{if(paused)return;clearTimeout(replayTimer.current);setAssembled(false);replayTimer.current=setTimeout(()=>setAssembled(true),350)};
  const toggle=()=>{const next=!paused;setPaused(next);if(next)setTyping(false);window.dispatchEvent(new CustomEvent('studio-motion-change',{detail:{paused:next}}))};
  return <>
- <section className={'sx-home dawn'+(paused?' sx-paused':'')} aria-labelledby="dawn-title">
+ <section className={'sx-home dawn'+(paused?' sx-paused':'')} aria-labelledby="dawn-title"
+  data-view={landscapes[landscape].id}
+  onTouchStart={event=>{touch.current=event.touches.length===1?event.touches[0]:null}}
+  onTouchCancel={()=>{touch.current=null}} onTouchEnd={changeView}>
+  <svg width="0" height="0" aria-hidden="true" style={{position:"absolute"}}>
+   <defs><filter id="dawn-mark" colorInterpolationFilters="sRGB">
+    <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 .91  0 0 0 0 .72  -.213 -.715 -.072 1 0"/>
+   </filter></defs>
+  </svg>
   <div className="dawn-view">
-   <Image src="/kyoto-dawn.webp" fill unoptimized priority alt=""/>
+   {landscapes.map(({id},index)=>
+    <Image key={id} src={`/kyoto-${id}.webp`} fill unoptimized priority={index===0} alt=""
+     className={index===landscape?'in-view':''}/>
+   )}
   </div>
   <div className="wrap dawn-inner">
    <div className="dawn-copy">
-    <p className="dawn-label">AI &amp; SOFTWARE DEVELOPMENT</p>
+    <p className="dawn-label">KYOTO, JAPAN — 全国オンライン対応</p>
     <h1 id="dawn-title" className={typing ? 'sx-typing' : undefined} aria-label={headline.join('')}>
      <span aria-hidden="true"><TypeLine text={headline[0]}/><br/><em><TypeLine text={headline[1]} offset={secondLineOffset}/></em></span>
     </h1>
@@ -66,7 +95,17 @@ export default function StudioHero({children}){
    </div>
    <div className="dawn-foot">
     <a href="#your-challenges"><i/> SCROLL</a>
-    <span>KYOTO, JAPAN  /  全国オンライン対応</span>
+    <div className="kyoto-switch" role="group" aria-label="京都の風景を切り替える">
+     <div aria-live="polite" aria-atomic="true">
+      <span key={landscape}>0{landscape+1} / {landscapes[landscape].label}</span>
+     </div>
+     {landscapes.map(({id,name},index)=>
+      <button key={id} type="button" aria-pressed={index===landscape} aria-label={name} title={name}
+       onClick={()=>setLandscape(index)}>
+       <Image src={`/kyoto-${id}.webp`} width={84} height={48} unoptimized alt=""/>
+      </button>
+     )}
+    </div>
     <button type="button" onClick={toggle} aria-pressed={paused}>{paused?'▷ 動きを再開':'Ⅱ 動きを止める'}</button>
    </div>
   </div>

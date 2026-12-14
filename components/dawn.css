@@ -43,7 +43,7 @@
 @keyframes dawn-ray {from {transform:translateX(-100%)}to {transform:translateX(100%)}}
 @keyframes dawn-depth {to {transform:translateY(12%)}}
 @media (prefers-reduced-motion:no-preference) {
- .dawn:not(.sx-paused) .dawn-view img {animation:dawn-arrival 4.6s cubic-bezier(.22,.65,.29,1) both}
+ .dawn:not(.sx-paused) .dawn-view img.in-view {animation:dawn-arrival 4.6s cubic-bezier(.22,.65,.29,1) both}
  .dawn:not(.sx-paused) .dawn-lead {animation:dawn-lift .72s .35s backwards}
  .dawn:not(.sx-paused) .dawn-actions {animation:dawn-lift .72s .55s backwards}
  .dawn:not(.sx-paused) .dawn-foot i:before {animation:dawn-ray 2.6s ease-in-out infinite}
@@ -83,3 +83,80 @@
  .dawn #dawn-title {margin:10px 0}
  .home-page .dawn .dawn-actions {margin-top:16px}
 }
+
+/* Let the sky continue behind the navigation until the first scroll. */
+body:has(.home-page .dawn) .header:not(.is-scrolled):not(:has(.nav.open)) {
+ background:transparent;backdrop-filter:none;border-color:#fff3;box-shadow:none;
+}
+body:has(.home-page .dawn) .header:not(.is-scrolled):not(:has(.nav.open)) :is(.brand,.brand span,.nav a,.menu) {
+ color:white;text-shadow:0 1px 6px #0006;
+}
+body:has(.home-page .dawn) .header:not(.is-scrolled):not(:has(.nav.open)) :is(.nav-contact,.menu) {
+ border:1px solid #fffa;border-radius:32px;background:#12161944;
+}
+body:has(.home-page .dawn) .header:not(.is-scrolled):not(:has(.nav.open)) .brand img {
+ mix-blend-mode:normal;filter:url(#dawn-mark);
+}
+.home-page .dawn {
+ --accent:#ffe0a8;
+ margin-top:calc(-1 * var(--studio-header-height,91px));
+ padding-top:var(--studio-header-height,91px);
+}
+.dawn[data-view="grove"] {--accent:#e2f3bd}
+.dawn[data-view="night"] {--accent:#c1ddff}
+.dawn .dawn-view:after {
+ background:linear-gradient(#050911aa,transparent 23%),linear-gradient(90deg,#060d12ad,#0a101484 32%,transparent 65%),linear-gradient(0deg,#050b10df,transparent 34%);
+}
+.dawn-view img {opacity:0}
+.dawn-view img.in-view {opacity:1}
+.dawn #dawn-title em {color:var(--accent)}
+.dawn .dawn-actions a:first-child,.dawn .dawn-label:before,.dawn .dawn-foot i:before {background:var(--accent)}
+.dawn .dawn-actions a:first-child:hover {background:white}
+.dawn .dawn-label {font-size:12px}
+.dawn-foot .kyoto-switch {display:flex;align-items:center;gap:10px;order:2}
+.kyoto-switch>div {width:155px;text-align:right;padding-right:10px}
+.kyoto-switch span {display:block;white-space:nowrap}
+.dawn-foot .kyoto-switch button {padding:3px;width:84px;height:52px;border:1px solid transparent;border-radius:6px;opacity:.72}
+.kyoto-switch button img {display:block;width:100%;height:100%;object-fit:cover;object-position:75% center;border-radius:3px}
+.dawn-foot .kyoto-switch button:is([aria-pressed=true],:hover,:focus-visible) {border-color:var(--accent);opacity:1}
+.dawn .dawn-foot {justify-content:flex-start;gap:32px}
+.dawn-foot>button {margin-right:auto}
+@media(prefers-reduced-motion:no-preference) {
+ .dawn:not(.sx-paused) .dawn-view img {transition:opacity .95s ease}
+ .dawn:not(.sx-paused) #dawn-title em {transition:color .75s}
+ .dawn:not(.sx-paused) .kyoto-switch span {animation:dawn-lift .55s both}
+ .dawn:not(.sx-paused) .kyoto-switch button {transition:opacity .3s,translate .35s,border-color .3s}
+ .dawn:not(.sx-paused) .kyoto-switch button:hover {translate:0 -4px}
+}
+@media(max-width:900px) {
+ .dawn .dawn-view:after {background:linear-gradient(#050911ad,transparent 28%),linear-gradient(90deg,#070d13cb,transparent 88%),linear-gradient(0deg,#080e14ee,transparent 78%)}
+ .dawn-foot .kyoto-switch button {width:66px;height:46px}
+}
+@media(max-width:800px) {
+ .home-page .dawn {margin-top:calc(-1 * var(--studio-header-height,71px));padding-top:var(--studio-header-height,71px)}
+ .kyoto-switch>div {display:none}
+}
+@media(max-width:680px) {
+ .dawn .dawn-view:after {background:linear-gradient(#050911ad,transparent 29%),linear-gradient(0deg,#111612 0%,#111612eb 16%,#11161270 42%,transparent 64%)}
+ .dawn-view img {object-position:78% center}
+ .dawn .dawn-label {font-size:10px}
+ .dawn .dawn-foot {gap:6px;padding:9px 0}
+ .dawn-foot>a {font-size:0;gap:0}
+ .dawn-foot i {width:24px}
+ .dawn-foot .kyoto-switch {gap:4px}
+ .dawn-foot .kyoto-switch button {width:clamp(45px,14vw,64px);height:44px}
+ .dawn-foot>button {font-size:11px}
+}
+.home-page .dawn-work {--blue:#835b25;--sx-blue:#835b25;background:radial-gradient(ellipse at 75% 48%,#ebdfc8,transparent 48%),#faf8f3}
+.dawn-work .sx-scene .sx-core {background:linear-gradient(143deg,#5b5950,#242526 42%,#0e1114);box-shadow:8px 12px 0 #151518,9px 14px 0 #c2995a,12px 22px 34px #45320d42,inset 1px 1px 1px #ffeece}
+.dawn-work .sx-core-mark>span,.dawn-work .sx-core small {color:#ffe0a8}
+.dawn-work .sx-task-icon {background:#f9f2e2;color:#805922}
+.dawn-work .sx-task b,.dawn-work .sx-task small,.dawn-work .sx-scene-caption,.dawn-work .sx-scene-note {color:#745324}
+.dawn-work .signal-track {stroke:#bf9451}
+.dawn-work .signal-packet {stroke:#875311}
+.dawn-work .sx-orbit {border-color:#bda47580}
+.dawn-work .sx-dot {background:#8f6323}
+body:has(.home-page .dawn) .header:has(.nav.open),
+body:has(.home-page .dawn) .header .nav.open {background:white;transition:none;animation:none}
+body:has(.home-page .dawn) .header.is-scrolled {transition:box-shadow .25s}
+.dawn-work .sx-core small {display:none}
