@@ -105,7 +105,11 @@ export default function StudioHero({children}){
     const distance=(index-landscape+count+half)%count-half;
     return <div key={id} className="kyoto-slide" data-distance={distance} data-outgoing={previous===index||undefined}
      style={{'--offset':distance*100+'%'}}>
-     <Image src={`/kyoto-${id}.webp`} fill unoptimized priority={index===0} alt="" draggable={false}/>
+     <picture>
+      <source media="(max-aspect-ratio: 4/5)" srcSet={`/kyoto-${id}-portrait.webp`}/>
+      <Image src={`/kyoto-${id}.webp?v=2`} fill unoptimized alt="" draggable={false}
+       loading={index===0?'eager':'lazy'} fetchPriority={index===0?'high':'low'}/>
+     </picture>
      {distance===0 && <KyotoFlight view={id} paused={paused}/>}
     </div>
    })}
@@ -136,7 +140,7 @@ export default function StudioHero({children}){
      {landscapes.map(({id,name},index)=>
       <button key={id} type="button" aria-pressed={index===landscape} aria-label={name} title={name}
        onClick={()=>setLandscape(index)}>
-       <Image src={`/kyoto-${id}.webp`} width={84} height={48} unoptimized alt=""/>
+       <Image src={`/kyoto-${id}.webp`} width={84} height={48} quality={90} alt=""/>
       </button>
      )}
     </div>

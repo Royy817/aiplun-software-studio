@@ -177,7 +177,7 @@ body:has(.home-page .dawn) .header.is-scrolled {transition:box-shadow .25s}
  background:#1118;font:24px/1 Arial;cursor:pointer;
 }
 .kyoto-arrows button:hover {background:var(--accent);color:#151515}
-@keyframes kyoto-forward {from{transform:scale(1)}to{transform:scale(1.23)}}
+@keyframes kyoto-forward {from{transform:scale(1)}to{transform:scale(1.105)}}
 @media(prefers-reduced-motion:no-preference) {
  .dawn:not(.sliding,.sx-paused) .kyoto-slide:is([data-outgoing],:not([data-distance="2"],[data-distance="-2"])) {
   transition:transform .72s cubic-bezier(.22,.72,.18,1);
@@ -205,7 +205,7 @@ body:has(.home-page .dawn) .header.is-scrolled {transition:box-shadow .25s}
 
 /* Keep the drag tethered to the pointer, then bank into the incoming view. */
 @keyframes kyoto-bank {
- 0% {scale:1.27;filter:brightness(1.45) saturate(.6);rotate:-2deg}
+ 0% {scale:1.15;filter:brightness(1.45) saturate(.6);rotate:-2deg}
  100% {scale:1;filter:none;rotate:0deg}
 }
 @keyframes kyoto-glint {
@@ -221,4 +221,15 @@ body:has(.home-page .dawn) .header.is-scrolled {transition:box-shadow .25s}
   background:linear-gradient(90deg,transparent 29%,#ffeac323 46%,#fff2d44a 50%,transparent 58%);
   animation:kyoto-glint .92s ease-out both;
  }
+}
+
+@media(max-aspect-ratio:4/5) {
+ .dawn-view .kyoto-slide img {object-position:50% 45%;transform-origin:56% 47%}
+}
+@media(max-width:680px) and (max-aspect-ratio:4/5) {
+ .kyoto-arrows {left:5%;right:auto}
+}
+@media(max-width:360px) {
+ .dawn-foot>button {white-space:nowrap}
+ .dawn-foot .kyoto-switch button {width:38px}
 }
