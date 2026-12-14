@@ -1,6 +1,7 @@
 'use client';
 import './hero-signals.css';
 import './dawn.css';
+import KyotoFlight from './KyotoFlight';
 import Image from 'next/image';
 import {useEffect,useRef,useState} from 'react';
 
@@ -14,7 +15,9 @@ const tasks = [
 
 const landscapes = [
  {id:'dawn', name:'東山の朝焼け', label:'HIGASHIYAMA'},
+ {id:'spring', name:'鴨川の桜', label:'KAMOGAWA'},
  {id:'grove', name:'嵐山の木漏れ日', label:'ARASHIYAMA'},
+ {id:'autumn', name:'紅葉の渓谷', label:'AUTUMN'},
  {id:'night', name:'京都の夜景', label:'KYOTO CITY'},
 ];
 
@@ -30,17 +33,33 @@ function TypeLine({ text, offset = 0 }) {
 }
 
 export default function StudioHero({children}){
- const [landscape,setLandscape]=useState(0);
- const touch=useRef(null);
- const changeView=(event)=>{
-  const start=touch.current;
-  touch.current=null;
-  if(!start || event.touches.length) return;
-  const end=event.changedTouches[0];
-  const dx=end.clientX-start.clientX;
-  if(Math.abs(dx)>55 && Math.abs(dx)>2*Math.abs(end.clientY-start.clientY)){
-   setLandscape(current=>(current+(dx<0?1:-1)+landscapes.length)%landscapes.length);
-  }
+ const [{landscape,previous},navigate]=useState({landscape:0,previous:null});
+ const setLandscape=next=>navigate(state=>state.landscape===next?state:{landscape:next,previous:state.landscape});
+ const drag=useRef(null);
+ const count=landscapes.length;
+ const step=delta=>setLandscape((landscape+delta+count)%count);
+ const begin=event=>{
+  if(!event.isPrimary||event.button!==0||event.target.closest('button,a'))return;
+  drag.current={x:event.clientX,y:event.clientY,id:event.pointerId};
+  event.currentTarget.setPointerCapture(event.pointerId);
+ };
+ const move=event=>{
+  const start=drag.current;
+  if(!start||start.id!==event.pointerId)return;
+  const dx=event.clientX-start.x,el=event.currentTarget;
+  if(!start.active && (Math.abs(dx)<6||Math.abs(dx)<Math.abs(event.clientY-start.y)))return;
+  start.active=true;
+  el.classList.add('sliding');
+  el.style.setProperty('--drag',Math.max(-el.clientWidth,Math.min(el.clientWidth,dx))+'px');
+ };
+ const finish=event=>{
+  const start=drag.current,el=event.currentTarget;
+  if(!start||start.id!==event.pointerId)return;
+  drag.current=null;
+  el.classList.remove('sliding');
+  el.style.removeProperty('--drag');
+  const dx=event.clientX-start.x;
+  if(event.type==='pointerup' && start.active && Math.abs(dx)>Math.min(72,el.clientWidth*.12))step(dx<0?1:-1);
  };
  const [typing,setTyping]=useState(true);
  useEffect(()=>{
@@ -68,18 +87,33 @@ export default function StudioHero({children}){
  return <>
  <section className={'sx-home dawn'+(paused?' sx-paused':'')} aria-labelledby="dawn-title"
   data-view={landscapes[landscape].id}
-  onTouchStart={event=>{touch.current=event.touches.length===1?event.touches[0]:null}}
-  onTouchCancel={()=>{touch.current=null}} onTouchEnd={changeView}>
+  onPointerDown={begin} onPointerMove={move} onPointerUp={finish}
+  onPointerCancel={finish} onLostPointerCapture={finish}
+  onKeyDown={event=>{
+   if(event.key==='ArrowRight'||event.key==='ArrowLeft'){
+    event.preventDefault();step(event.key==='ArrowRight'?1:-1);
+   }
+  }}>
   <svg width="0" height="0" aria-hidden="true" style={{position:"absolute"}}>
    <defs><filter id="dawn-mark" colorInterpolationFilters="sRGB">
     <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 .91  0 0 0 0 .72  -.213 -.715 -.072 1 0"/>
    </filter></defs>
   </svg>
   <div className="dawn-view">
-   {landscapes.map(({id},index)=>
-    <Image key={id} src={`/kyoto-${id}.webp`} fill unoptimized priority={index===0} alt=""
-     className={index===landscape?'in-view':''}/>
-   )}
+   {landscapes.map(({id},index)=>{
+    const half=Math.floor(count/2);
+    const distance=(index-landscape+count+half)%count-half;
+    return <div key={id} className="kyoto-slide" data-distance={distance} data-outgoing={previous===index||undefined}
+     style={{'--offset':distance*100+'%'}}>
+     <Image src={`/kyoto-${id}.webp`} fill unoptimized priority={index===0} alt="" draggable={false}/>
+     {distance===0 && <KyotoFlight view={id} paused={paused}/>}
+    </div>
+   })}
+  </div>
+  <div className="kyoto-arrows">
+   <button type="button" aria-label="前の風景" onClick={()=>step(-1)}>←</button>
+   <span aria-hidden="true">0{landscape+1} / 0{count}</span>
+   <button type="button" aria-label="次の風景" onClick={()=>step(1)}>→</button>
   </div>
   <div className="wrap dawn-inner">
    <div className="dawn-copy">

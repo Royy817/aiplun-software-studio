@@ -38,12 +38,10 @@
 .dawn-choices .work-choice-grid button {padding:12px 16px;min-height:66px;font-size:clamp(13px,1.1vw,16px);border-radius:6px;transition:border-color .25s,box-shadow .25s}
 .dawn-choices .work-choice-grid button:hover {box-shadow:0 6px 16px #2820110d}
 .dawn-control {text-align:right}
-@keyframes dawn-arrival {from {scale:1.075}to {scale:1}}
 @keyframes dawn-lift {from {opacity:0;transform:translateY(16px)}}
 @keyframes dawn-ray {from {transform:translateX(-100%)}to {transform:translateX(100%)}}
 @keyframes dawn-depth {to {transform:translateY(12%)}}
 @media (prefers-reduced-motion:no-preference) {
- .dawn:not(.sx-paused) .dawn-view img.in-view {animation:dawn-arrival 4.6s cubic-bezier(.22,.65,.29,1) both}
  .dawn:not(.sx-paused) .dawn-lead {animation:dawn-lift .72s .35s backwards}
  .dawn:not(.sx-paused) .dawn-actions {animation:dawn-lift .72s .55s backwards}
  .dawn:not(.sx-paused) .dawn-foot i:before {animation:dawn-ray 2.6s ease-in-out infinite}
@@ -107,8 +105,6 @@ body:has(.home-page .dawn) .header:not(.is-scrolled):not(:has(.nav.open)) .brand
 .dawn .dawn-view:after {
  background:linear-gradient(#050911aa,transparent 23%),linear-gradient(90deg,#060d12ad,#0a101484 32%,transparent 65%),linear-gradient(0deg,#050b10df,transparent 34%);
 }
-.dawn-view img {opacity:0}
-.dawn-view img.in-view {opacity:1}
 .dawn #dawn-title em {color:var(--accent)}
 .dawn .dawn-actions a:first-child,.dawn .dawn-label:before,.dawn .dawn-foot i:before {background:var(--accent)}
 .dawn .dawn-actions a:first-child:hover {background:white}
@@ -122,7 +118,6 @@ body:has(.home-page .dawn) .header:not(.is-scrolled):not(:has(.nav.open)) .brand
 .dawn .dawn-foot {justify-content:flex-start;gap:32px}
 .dawn-foot>button {margin-right:auto}
 @media(prefers-reduced-motion:no-preference) {
- .dawn:not(.sx-paused) .dawn-view img {transition:opacity .95s ease}
  .dawn:not(.sx-paused) #dawn-title em {transition:color .75s}
  .dawn:not(.sx-paused) .kyoto-switch span {animation:dawn-lift .55s both}
  .dawn:not(.sx-paused) .kyoto-switch button {transition:opacity .3s,translate .35s,border-color .3s}
@@ -160,3 +155,50 @@ body:has(.home-page .dawn) .header:has(.nav.open),
 body:has(.home-page .dawn) .header .nav.open {background:white;transition:none;animation:none}
 body:has(.home-page .dawn) .header.is-scrolled {transition:box-shadow .25s}
 .dawn-work .sx-core small {display:none}
+
+.home-page .dawn {touch-action:pan-y pinch-zoom;user-select:none;cursor:grab}
+.home-page .dawn.sliding {cursor:grabbing}
+.dawn[data-view="spring"] {--accent:#ffdae4}
+.dawn[data-view="autumn"] {--accent:#ffc491}
+.kyoto-slide {
+ position:absolute;inset:0;overflow:hidden;
+ transform:translate3d(calc(var(--offset) + var(--drag,0px)),0,0);
+}
+.kyoto-slide:is([data-distance="-2"],[data-distance="2"]):not([data-outgoing]) {visibility:hidden}
+.kyoto-flight {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.kyoto-slide img {transform-origin:74% 49%}
+.kyoto-arrows {
+ position:absolute;bottom:124px;right:max(5vw,calc((100vw - 1240px)/2));
+ display:flex;align-items:center;gap:16px;z-index:2;
+}
+.kyoto-arrows span {font:600 12px Arial;letter-spacing:.15em;text-shadow:0 1px 5px #000}
+.kyoto-arrows button {
+ width:48px;height:48px;border:1px solid #fffb;border-radius:50%;color:white;
+ background:#1118;font:24px/1 Arial;cursor:pointer;
+}
+.kyoto-arrows button:hover {background:var(--accent);color:#151515}
+@keyframes kyoto-forward {from{transform:scale(1)}to{transform:scale(1.23)}}
+@media(prefers-reduced-motion:no-preference) {
+ .dawn:not(.sliding,.sx-paused) .kyoto-slide:is([data-outgoing],:not([data-distance="2"],[data-distance="-2"])) {
+  transition:transform .72s cubic-bezier(.22,.72,.18,1);
+ }
+ .kyoto-slide:is([data-distance="0"],[data-outgoing]) img {animation:kyoto-forward 16s cubic-bezier(.2,.47,.5,1) both}
+ .sx-paused .kyoto-slide img {animation-play-state:paused}
+}
+@media(max-width:1100px) {
+ .dawn-foot .kyoto-switch button {width:58px;height:44px}
+ .kyoto-switch>div {display:none}
+}
+@media(max-width:900px) {
+ .kyoto-arrows {top:calc(var(--studio-header-height,71px) + 20px);bottom:auto;right:5%;gap:10px}
+ .kyoto-arrows button {width:44px;height:44px}
+ .kyoto-arrows span {background:#1119;padding:6px 10px;border-radius:20px}
+}
+@media(max-width:680px) {
+ .kyoto-slide img {transform-origin:65% 52%}
+ .dawn .dawn-foot {justify-content:space-between;gap:0}
+ .dawn .dawn-foot>a {display:none}
+ .dawn-foot .kyoto-switch {gap:2px}
+ .dawn-foot .kyoto-switch button {width:clamp(38px,12.5vw,54px);padding:2px}
+ .dawn-foot>button {font-size:10px}
+}
