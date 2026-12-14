@@ -7,6 +7,15 @@ export default function ContactBrief(){
  const [ready,setReady]=useState(null),[pending,setPending]=useState(false),[sent,setSent]=useState(false),[errors,setErrors]=useState({}),[status,setStatus]=useState('');
  const [topic,setTopic]=useState('未定・その他');
  const message=useRef(null);
+ const lastTopic=useRef('未定・その他');
+ useEffect(()=>{
+  if(topic!=='見積もり依頼')lastTopic.current=topic;
+ },[topic]);
+ useEffect(()=>{
+  const resetEstimate=()=>setTopic(current=>current==='見積もり依頼'?lastTopic.current:current);
+  window.addEventListener('aiplun:consult-request',resetEstimate);
+  return()=>window.removeEventListener('aiplun:consult-request',resetEstimate);
+ },[]);
  useEffect(()=>{const selectWork=event=>{const {work,topic:nextTopic}=event.detail||{};if(!work||!nextTopic)return;setTopic(nextTopic);if(message.current)message.current.value=withSelectedWork(message.current.value,work)};window.addEventListener('aiplun:work-consultation',selectWork);return()=>window.removeEventListener('aiplun:work-consultation',selectWork)},[]);
  useEffect(()=>{const selectAI=()=>setTopic('AI業務効率化・自動化について'),selectEstimate=()=>setTopic('見積もり依頼');const params=new URLSearchParams(window.location.search);
  const requested=params.get('consultation'), article=params.get('article');
@@ -28,8 +37,9 @@ export default function ContactBrief(){
   if(topic!=='未定・その他'&&input.message?.trim())input.message='【'+topic+'】\n'+input.message;
   const result=validateContact(input);setErrors(result.errors);
   if(Object.keys(result.errors).length){setStatus('入力内容をご確認ください。');return}
-  sending.current=true;setPending(true);setStatus('');requestId.current??=crypto.randomUUID();
+  sending.current=true;setPending(true);setStatus('');
   try{
+   requestId.current??=crypto.randomUUID();
    const response=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...input,requestId:requestId.current}),signal:AbortSignal.timeout(20000)});
    const data=await response.json();
    if(!response.ok||data.ok!==true){if(data.errors)setErrors(data.errors);setStatus(data.message||'送信できませんでした。入力内容は残っていますので、時間をおいてお試しください。');if(response.status===503)setReady(false);return}
@@ -39,7 +49,7 @@ export default function ContactBrief(){
  };
  const errorFor=name=>errors[name]?<span id={'contact-'+name+'-error'} className="consult-field-error">{errors[name]}</span>:null;
  const attrs=name=>({'aria-invalid':Boolean(errors[name]),'aria-describedby':errors[name]?'contact-'+name+'-error':undefined});
- return <div className="consult-panel"><div className="consult-intro"><p className="eyebrow">FREE CONSULTATION</p><h3 id="consult-title">無料相談のお申し込み</h3><p>困っている作業や、実現したいことをひとつお聞かせください。<br/>開発のご依頼が未定でも大丈夫です。</p><small>会社名・予算・希望時期は任意です。ご相談だけで契約にはなりません。</small></div><form id="contact-form" tabIndex={-1} className="consult-form" onSubmit={submit} aria-labelledby="consult-title" noValidate>
+ return <div className="consult-panel"><div className="consult-intro"><p className="eyebrow">FREE CONSULTATION</p><h3 id="consult-title">無料相談のお申し込み</h3><p>原則48時間以内にメールで返信します。</p><small>会社名・予算・希望時期は任意です。ご相談だけで契約にはなりません。</small></div><form id="contact-form" tabIndex={-1} className="consult-form" onSubmit={submit} aria-labelledby="consult-title" noValidate>
  <fieldset disabled={pending||sent}><legend className="consult-sr">ご相談者と相談内容</legend><div className="consult-fields">
  <div className="consult-field"><label htmlFor="contact-company">会社名・屋号 <span>任意</span></label><input id="contact-company" name="company" autoComplete="organization" maxLength={120} placeholder="個人の方は空欄で大丈夫です" {...attrs('company')}/>{errorFor('company')}</div>
  <div className="consult-field"><label htmlFor="contact-name">お名前 <span className="is-required">必須</span></label><input id="contact-name" name="name" autoComplete="name" maxLength={80} required {...attrs('name')}/>{errorFor('name')}</div>
@@ -51,5 +61,5 @@ export default function ContactBrief(){
  <label className="consult-consent"><input type="checkbox" name="consent" value="yes" required {...attrs('consent')}/><span><a href="/privacy" target="_blank" rel="noopener noreferrer">プライバシーポリシー</a>を確認し、個人情報の取り扱いに同意する</span></label>{errorFor('consent')}
  {ready===false&&<p className="consult-unavailable">フォーム受付は現在準備中です。お急ぎの方は、下記メールアドレスからご相談ください。</p>}
  <button className="consult-submit" type="submit" disabled={ready!==true||pending||sent}>{sent?'受付済み':pending?'送信中…':ready===null?'受付状況を確認中…':ready===false?'フォーム受付準備中':'無料で相談する'}{ready===true&&!pending&&!sent&&<span aria-hidden="true"> →</span>}</button>
- </fieldset><div ref={notice} tabIndex={-1} className={'consult-status'+(sent?' is-success':'')} role={sent?'status':'alert'}>{status}</div><p className="consult-direct">メールでのご相談：<a href="https://mail.google.com/mail/?view=cm&fs=1&to=royryu221317%40gmail.com&su=Aiplun%20Studio%E3%81%B8%E3%81%AE%E9%96%8B%E7%99%BA%E7%9B%B8%E8%AB%87" target="_blank" rel="noopener noreferrer">royryu221317@gmail.com</a></p><noscript><p>フォームのご利用にはJavaScriptが必要です。上記メールアドレスへご連絡ください。</p></noscript></form></div>
+ </fieldset><div ref={notice} tabIndex={-1} className={'consult-status'+(sent?' is-success':'')} role={sent?'status':'alert'}>{status}</div><p className="consult-direct">メールでのご相談：<a href="mailto:royryu221317@gmail.com">royryu221317@gmail.com</a></p><noscript><p>フォームのご利用にはJavaScriptが必要です。上記メールアドレスへご連絡ください。</p></noscript></form></div>
 }

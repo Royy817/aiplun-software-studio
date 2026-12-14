@@ -2,11 +2,11 @@
 import {useEffect,useState} from 'react';
 
 // Phone-only consultation bar fixed to the bottom of the screen (thumb zone).
-// It appears after the hero buttons scroll out of view and hides while the work example or contact form is on screen.
+// It appears after the hero scenes scroll out of view and hides while the work example or contact form is on screen.
 export default function MobileActionBar(){
  const [visible,setVisible]=useState(false);
  useEffect(()=>{
-  const hero=document.querySelector('.opening-actions');
+  const hero=document.querySelector('.kyoto-story') || document.querySelector('.opening-actions');
   const contact=document.getElementById('contact');
   const example=document.getElementById("work-example");
   let heroInView=Boolean(hero),contactInView=false,exampleInView=false;

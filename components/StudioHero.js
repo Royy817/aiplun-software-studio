@@ -14,19 +14,19 @@ const tasks = [
 ];
 
 const landscapes = [
- {id:'dawn', name:'東山の朝焼け', label:'HIGASHIYAMA',
+ {id:'dawn', name:'東山の朝焼け', label:'転記・集計', short:'転記',
   title:['同じ数字を、', '二度打たない。'],
-  lines:['注文書からExcelへ。Excelから販売管理ソフトへ。', 'そんな転記を、どこまで減らせるか。', 'まず、いつもの作業を見せてください。']},
- {id:'spring', name:'鴨川の桜', label:'KAMOGAWA',
+  lines:['注文書の内容をAIが読み取り、Excelの一覧へ。', '手で打ち直す時間を、確認と判断に使えます。', '今お使いの帳票から、一緒に試してみませんか。']},
+ {id:'spring', name:'鴨川の桜', label:'問い合わせ', short:'問合せ',
   title:['返事を待つ、', '時間を短く。'],
   lines:['何度も届く、料金や納期のお問い合わせ。', '過去の回答をもとに、AIが返信を下書き。', '担当者は内容を確かめ、ひと言添えて送れます。']},
- {id:'grove', name:'嵐山の木漏れ日', label:'ARASHIYAMA',
+ {id:'grove', name:'嵐山の木漏れ日', label:'社内検索', short:'検索',
   title:['あの資料、', 'どこだっけ。'],
   lines:['共有フォルダをいくつも開いて探す代わりに、', '社内の手順書や規程を、普段の言葉で検索。', '回答と一緒に、根拠のページも表示します。']},
- {id:'autumn', name:'紅葉の渓谷', label:'AUTUMN',
+ {id:'autumn', name:'紅葉の渓谷', label:'顧客管理', short:'顧客',
   title:['前回の約束を、', 'ひと目で。'],
   lines:['お客さまと前回お話ししたこと、次のお約束。', 'やり取りと予定を一つの画面にまとめて、', '誰でも続きを引き継げるようにします。']},
- {id:'night', name:'京都の夜景', label:'KYOTO CITY',
+ {id:'night', name:'京都の夜景', label:'アプリ開発', short:'開発',
   title:['その案を、', '触れる形に。'],
   lines:['新しいサービスのアイデアを、まず試作品に。', '実際に使う人の声を聞きながら、', '次に必要な機能を一緒に決めましょう。']},
 ];
@@ -184,6 +184,7 @@ export default function StudioHero({children}){
    })}
   </div>
   </div>
+  <a className="scene-skip" href="#your-challenges">改善例へ ↓</a>
   <div className="kyoto-arrows">
    <button type="button" aria-label="前の風景" onClick={()=>step(-1)}>←</button>
    <span aria-hidden="true">0{landscape+1} / 0{count}</span>
@@ -191,7 +192,7 @@ export default function StudioHero({children}){
   </div>
   <div className="wrap dawn-inner">
    <div className="dawn-copy">
-    <p className="dawn-label">京都発 AI導入・システム開発</p>
+    <p className="dawn-label">京都発 &nbsp; AI導入・システム開発</p>
     <h1 id="dawn-title" className={typing ? 'sx-typing' : undefined} key={landscape} aria-label={title.join('')}>
      <span aria-hidden="true"><TypeLine text={title[0]}/><br/><em><TypeLine text={title[1]} offset={secondLineOffset}/></em></span>
     </h1>
@@ -202,19 +203,20 @@ export default function StudioHero({children}){
     </div>
    </div>
    <div className="dawn-foot">
-    <a href="#your-challenges"><i/> 業務別の改善例へ ↓</a>
+    <a href="#your-challenges"><i/> 改善例へ ↓</a>
     <div className="kyoto-switch" role="group" aria-label="京都の風景を切り替える">
-     <div aria-live="polite" aria-atomic="true">
-      <span key={landscape}>0{landscape+1} / {landscapes[landscape].label}</span>
+     <div className="scene-announcement" aria-live="polite" aria-atomic="true">
+      <span key={landscape}>{landscape+1} / {count} {title.join('')}</span>
      </div>
-     {landscapes.map(({id,name},index)=>
-      <button key={id} type="button" aria-pressed={index===landscape} aria-label={name} title={name}
+     {landscapes.map(({id,name,label,short},index)=>
+      <button key={id} type="button" aria-pressed={index===landscape} aria-label={label+'・'+name} title={name}
        onClick={()=>choose(index)}>
        <Image src={`/kyoto-${id}.webp`} width={84} height={48} quality={90} alt=""/>
+       <span className="scene-topic">{label}</span><span className="scene-short">{short}</span>
       </button>
      )}
     </div>
-    <button type="button" onClick={toggle} aria-pressed={paused}>{paused?'▷ 動きを再開':'Ⅱ 動きを止める'}</button>
+    <button type="button" onClick={toggle} aria-label={paused?'動きを再開':'動きを止める'} aria-pressed={paused}>{paused?'▷ 動きを再開':'Ⅱ 動きを止める'}</button>
    </div>
   </div>
  </section>

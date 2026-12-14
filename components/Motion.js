@@ -19,11 +19,12 @@ export default function Motion() {
   let paused = document.querySelector('.dawn')?.classList.contains('sx-paused') ?? false;
   document.documentElement.classList.toggle('studio-motion-paused',paused);
   const header = document.querySelector('.header');
+  const hero = document.querySelector('.home-page .dawn');
   const progress = document.querySelector('.reading-progress');
   const update = () => {
    frame = 0;
    const max = document.documentElement.scrollHeight - window.innerHeight;
-   header?.classList.toggle('is-scrolled', window.scrollY > 24);
+   header?.classList.toggle('is-scrolled', window.scrollY > 24 && (!hero || hero.getBoundingClientRect().top < -12));
    if (progress) progress.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`;
   };
   const onScroll = () => {if (!frame) frame = requestAnimationFrame(update);};

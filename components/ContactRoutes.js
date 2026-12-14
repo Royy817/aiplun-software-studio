@@ -9,10 +9,13 @@ const routes = [
 ];
 
 export default function ContactRoutes(){
- const selectEstimate = () => window.dispatchEvent(new Event('aiplun:estimate-request'));
+ const choose = key => {
+  window.dispatchEvent(new Event(key==='estimate'?'aiplun:estimate-request':'aiplun:consult-request'));
+  document.getElementById('contact-form')?.focus({preventScroll:true});
+ };
  return <ul className="contact-routes" aria-label="ご相談の入口">
   {routes.map(route => <li key={route.key}>
-   <a href={route.href} onClick={route.key === 'estimate' ? selectEstimate : undefined}>
+   <a href={route.href} onClick={route.key === 'pricing' ? undefined : ()=>choose(route.key)}>
     <strong>{route.label}</strong>
     <span>{route.text}</span>
     <span className="contact-route-arrow" aria-hidden="true">{route.href.startsWith('#') ? '↓' : '→'}</span>
