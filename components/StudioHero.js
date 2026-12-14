@@ -48,6 +48,16 @@ export default function StudioHero({children}){
  const setLandscape=(next,stopped=false)=>navigate(state=>state.landscape===next?state:{landscape:next,previous:stopped || matchMedia('(prefers-reduced-motion: reduce)').matches ? null : state.landscape});
  const drag=useRef(null);
  const count=landscapes.length;
+ // Keep the original full-resolution photos. Only mount the active scene and its immediate neighbours after the first photo has loaded.
+ const [firstPhotoLoaded,setFirstPhotoLoaded]=useState(false);
+ const [warmScenes,setWarmScenes]=useState([0]);
+ useEffect(()=>{
+  if(!firstPhotoLoaded || navigator.connection?.saveData)return;
+  let idle=0;
+  const warm=()=>{const next=landscape+1<count?landscape+1:null;const prev=landscape>0?landscape-1:null;setWarmScenes(old=>{const scenes=[...new Set([...old,landscape,next,prev].filter(v=>v!==null))];return scenes.length===old.length?old:scenes;});};
+  const timer=setTimeout(()=>{if('requestIdleCallback' in window)idle=window.requestIdleCallback(warm,{timeout:1800});else warm();},900);
+  return()=>{clearTimeout(timer);if(idle&&'cancelIdleCallback' in window)window.cancelIdleCallback(idle);};
+ },[count,landscape,firstPhotoLoaded]);
  const track=useRef(null);
  const resumeAt=useRef(null);
  const {title,lines}=landscapes[landscape];
@@ -112,7 +122,7 @@ export default function StudioHero({children}){
  useEffect(()=>{
   if(paused)return;
   const el=track.current;
-  let frame=0,last=-1;
+  let frame=0,last=-1,near=true;
   if(resumeAt.current!==null){
    const travel=el.offsetHeight-el.firstElementChild.offsetHeight;
    if(travel>0)window.scrollTo({top:window.scrollY+el.getBoundingClientRect().top+travel*resumeAt.current/(count-1),behavior:'instant'});
@@ -129,11 +139,15 @@ export default function StudioHero({children}){
    if(next)setTyping(false);
    setLandscape(next);
   };
-  const queue=()=>{if(!frame)frame=requestAnimationFrame(sync)};
+  const queue=()=>{if(near&&!frame)frame=requestAnimationFrame(sync)};
+  // Avoid measuring the long sticky hero on every scroll once it is outside the viewport.
+  const observer='IntersectionObserver' in window?new IntersectionObserver(([entry])=>{near=entry.isIntersecting;if(near)queue();else if(frame){cancelAnimationFrame(frame);frame=0;}},{rootMargin:'160px 0px'}):null;
+  observer?.observe(el);
   window.addEventListener('scroll',queue,{passive:true});
   window.addEventListener('resize',queue);
   sync();
   return()=>{
+   observer?.disconnect();
    window.removeEventListener('scroll',queue);
    window.removeEventListener('resize',queue);
    cancelAnimationFrame(frame);
@@ -173,11 +187,13 @@ export default function StudioHero({children}){
    <div className="dawn-view">
    {landscapes.map(({id},index)=>{
     const active=index===landscape;
+    const outgoing=previous===index;
+    if(!active&&!outgoing&&!warmScenes.includes(index))return null;
     return <div key={id} className="kyoto-slide" data-active={active||undefined} data-outgoing={previous===index||undefined}>
      <picture>
       <source media="(min-width: 901px), (max-aspect-ratio: 4/5)" srcSet={`/kyoto-${id}-portrait.webp`}/>
       <Image src={`/kyoto-${id}.webp?v=2`} fill unoptimized alt="" draggable={false}
-       loading={index===0?'eager':'lazy'} fetchPriority={index===0?'high':'low'}/>
+       loading={active?'eager':'lazy'} fetchPriority={active?'high':'low'} decoding="async" onLoad={index===0?()=>setFirstPhotoLoaded(true):undefined}/>
      </picture>
      {active && <KyotoFlight view={id} paused={paused}/>}
     </div>

@@ -8,7 +8,7 @@ export default function KyotoFlight({view,paused}){
   const el=canvas.current, ctx=el.getContext('2d');
   if(!ctx) return;
   const mq=matchMedia('(prefers-reduced-motion: reduce)');
-  let w,h,frame,last=0,time=0,visible=true;
+  let w,h,frame,last=0,time=0,visible=false;
   const resize=()=>{
    w=el.clientWidth;h=el.clientHeight;
    const dpr=Math.min(devicePixelRatio,2.5,Math.sqrt(2400000/Math.max(1,w*h)));
@@ -70,7 +70,7 @@ export default function KyotoFlight({view,paused}){
    cancelAnimationFrame(frame);last=0;
    if(visible&&!paused&&!mq.matches&&!document.hidden)frame=requestAnimationFrame(render);
   };
-  const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()});
+  const observer=new IntersectionObserver(([entry])=>{if(visible===entry.isIntersecting)return;visible=entry.isIntersecting;sync()});
   observer.observe(el);
   mq.addEventListener('change',sync);document.addEventListener('visibilitychange',sync);
   sync();

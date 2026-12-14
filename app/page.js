@@ -52,7 +52,7 @@ export default function Home(){return <main id="main-content" className="home-pa
    <p>デートプランを提案する「アイプラ」と、セミナー運営を支える「クエストAI」を自社で開発しています。お客様のご予算や日々の使い方に目を向け、本当に必要なものを一緒に考えます。</p>
   </div>
   <div className="letter-signature">
-   {hasMemberPhoto&&<img src={memberPhoto} alt="" width={72} height={72}/>}
+   {hasMemberPhoto&&<img src={memberPhoto} alt="" width={72} height={72} loading="lazy" decoding="async"/>}
    <div><p>AIPLUN 代表 ／ 立命館大学 法学部</p>
     <h3>尾島 蓮瑛 <span>おじま ろい</span></h3></div>
   </div>

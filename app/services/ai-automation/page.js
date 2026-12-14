@@ -122,7 +122,7 @@ function PartnerImpact() {
 
 function PartnerPhoto({ scene, alt, className }) {
   return <figure className={`ap-photo ${className ?? ''}`} data-reveal="pop">
-    <Image src={`/media/ai-partner-${scene}.webp`} alt={alt} fill unoptimized />
+    <Image src={`/media/ai-partner-${scene}.webp`} alt={alt} fill unoptimized loading="lazy" decoding="async" fetchPriority="low" />
     <figcaption>支援イメージ（AI生成）</figcaption>
   </figure>;
 }
@@ -259,7 +259,7 @@ export default function AIPartnerPage() {
       <div className="ap-wrap">
         <Heading label="開発実績・支援体制" title={['業務に合わせて、', '開発まで。']}>業務を整理するところから、現場で使うシステムの設計・実装まで対応します。</Heading>
         <article className="ap-case" data-reveal="pop">
-          <div className="ap-case-image"><Image src="/quest-ai-dashboard.webp" alt="クエストAIの顧客・セミナー管理画面" width={1280} height={800} unoptimized/></div>
+          <div className="ap-case-image"><Image src="/quest-ai-dashboard.webp" alt="クエストAIの顧客・セミナー管理画面" width={1280} height={800} unoptimized loading="lazy" decoding="async" fetchPriority="low"/></div>
           <div><p className="ap-kicker">自社開発・LINE連携CRM</p><h3>クエストAI</h3><p>セミナー申込み、LINE案内、QR受付、アンケートを一つの運用にまとめた自社開発システムです。複数の工程と外部サービスを、現場で使う仕組みに組み込んだ実例です。</p><a className="ap-text-link" href="/works/quest-ai">開発実績を見る ↗</a><a className="ap-text-link" href="/services/seminar-automation">セミナー運営の自動化を見る ↗</a></div>
         </article>
         <p className="ap-case-more"><a className="ap-text-link" href="/#aiplun-app">自社開発のアイプラアプリを見る ↗</a></p>
