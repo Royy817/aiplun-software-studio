@@ -39,7 +39,7 @@ export default function ContactBrief(){
  };
  const errorFor=name=>errors[name]?<span id={'contact-'+name+'-error'} className="consult-field-error">{errors[name]}</span>:null;
  const attrs=name=>({'aria-invalid':Boolean(errors[name]),'aria-describedby':errors[name]?'contact-'+name+'-error':undefined});
- return <div className="consult-panel"><div className="consult-intro"><p className="eyebrow">FREE CONSULTATION</p><h3 id="consult-title">無料相談のお申し込み</h3><p>困っている作業や、実現したいことをひとつお聞かせください。<br/>開発のご依頼が未定でも大丈夫です。</p><small>会社名・予算・希望時期は任意です。ご相談だけで契約にはなりません。</small></div><form id="contact-form" className="consult-form" onSubmit={submit} aria-labelledby="consult-title" noValidate>
+ return <div className="consult-panel"><div className="consult-intro"><p className="eyebrow">FREE CONSULTATION</p><h3 id="consult-title">無料相談のお申し込み</h3><p>困っている作業や、実現したいことをひとつお聞かせください。<br/>開発のご依頼が未定でも大丈夫です。</p><small>会社名・予算・希望時期は任意です。ご相談だけで契約にはなりません。</small></div><form id="contact-form" tabIndex={-1} className="consult-form" onSubmit={submit} aria-labelledby="consult-title" noValidate>
  <fieldset disabled={pending||sent}><legend className="consult-sr">ご相談者と相談内容</legend><div className="consult-fields">
  <div className="consult-field"><label htmlFor="contact-company">会社名・屋号 <span>任意</span></label><input id="contact-company" name="company" autoComplete="organization" maxLength={120} placeholder="個人の方は空欄で大丈夫です" {...attrs('company')}/>{errorFor('company')}</div>
  <div className="consult-field"><label htmlFor="contact-name">お名前 <span className="is-required">必須</span></label><input id="contact-name" name="name" autoComplete="name" maxLength={80} required {...attrs('name')}/>{errorFor('name')}</div>
