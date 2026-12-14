@@ -202,3 +202,23 @@ body:has(.home-page .dawn) .header.is-scrolled {transition:box-shadow .25s}
  .dawn-foot .kyoto-switch button {width:clamp(38px,12.5vw,54px);padding:2px}
  .dawn-foot>button {font-size:10px}
 }
+
+/* Keep the drag tethered to the pointer, then bank into the incoming view. */
+@keyframes kyoto-bank {
+ 0% {scale:1.27;filter:brightness(1.45) saturate(.6);rotate:-2deg}
+ 100% {scale:1;filter:none;rotate:0deg}
+}
+@keyframes kyoto-glint {
+ from {transform:translateX(-75%) skewX(-16deg)}
+ to {transform:translateX(85%) skewX(-16deg)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .dawn:not(.sx-paused,.sliding):has([data-outgoing]) .kyoto-slide[data-distance="0"] {
+  animation:kyoto-bank 1.05s cubic-bezier(.18,.69,.19,1) both;
+ }
+ .dawn:not(.sx-paused,.sliding):has([data-outgoing]) .kyoto-slide[data-distance="0"]::after {
+  content:"";position:absolute;inset:-25%;pointer-events:none;
+  background:linear-gradient(90deg,transparent 29%,#ffeac323 46%,#fff2d44a 50%,transparent 58%);
+  animation:kyoto-glint .92s ease-out both;
+ }
+}

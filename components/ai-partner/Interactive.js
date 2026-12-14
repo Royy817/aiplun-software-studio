@@ -6,31 +6,47 @@ import {
 } from '../../lib/ai-partner.mjs';
 import { formatNumber } from '../../lib/savings.mjs';
 
-const departments = [
-  { name: '営業', icon: '↗', work: '商談メモ → 提案の下書き' },
-  { name: '事務', icon: '▤', work: '請求書 → 台帳の入力案' },
-  { name: '経営', icon: '◫', work: '報告 → 判断材料の整理' },
-  { name: 'システム', icon: '⌘', work: '社内資料 → 検索・連携' },
+const examples = [
+  ['請求書', [
+    ['受け取る','メールや紙で届いた請求書を、担当者が回収。','所定の受信箱に請求書を集約。紙の書類はスキャンします。'],
+    ['整理する','取引先・日付・金額を読み取り、Excelに手入力。','AIが必要な項目を読み取り、台帳の入力案を作ります。'],
+    ['確認する','原本とExcelを一件ずつ照らし合わせる。','担当者は読み取りが不確かな欄を優先して原本と照合し、登録します。'],
+  ]],
+  ['問い合わせ', [
+    ['受け取る','届いたメールを読み、担当者を探す。','AIが質問を分類し、担当部署の候補を示します。'],
+    ['調べる','似た問い合わせを過去のメールから探す。','承認済みのFAQや返信例から、根拠と回答案をまとめます。'],
+    ['返信する','回答を一から書き、条件を確認する。','担当者が条件と文面を確認して送信。例外は責任者に相談します。'],
+  ]],
+  ['社内検索', [
+    ['探す','共有フォルダから手順書や規程を探す。','普段の言葉で質問すると、権限のある資料だけを検索します。'],
+    ['読む','複数の資料を開いて関連箇所を読み比べる。','AIが該当箇所と出典を並べ、要点を整理します。'],
+    ['判断する','最新版か分からず同僚に聞く。','担当者が原文と更新日を確認。不明な点だけ所管部署に尋ねます。'],
+  ]],
+  ['営業提案', [
+    ['振り返る','商談メモから要望や制約を書き出す。','AIが要望、予算、未確認事項に分けて整理します。'],
+    ['作成する','過去の提案書を探して構成を考える。','承認済みの事例と商品情報を基に、提案書のたたき台を作ります。'],
+    ['提案する','資料を整える作業に時間がかかる。','営業担当が価格や納期を確認し、お客様に合わせて提案を練ります。'],
+  ]],
 ];
 
-export function PartnerNetwork() {
-  const [active, setActive] = useState(0);
-  return (
-    <figure className="ap-network" data-reveal="pop">
-      <figcaption><span>AIPLUN × あなたの会社</span><span>業務連携イメージ</span></figcaption>
-      <div className="ap-network-map">
-        <div className="ap-network-orbits" aria-hidden="true"><i/><i/><i/></div>
-        <div className="ap-network-core"><i aria-hidden="true">✦</i><b>AIPLUN</b><span>AI PARTNER</span></div>
-        {departments.map((department, index) => (
-          <button className="ap-node" key={department.name} type="button" aria-pressed={active === index} onClick={() => setActive(index)}>
-            <span aria-hidden="true">{department.icon}</span>{department.name}
-          </button>
-        ))}
-        <div className="ap-network-lines" aria-hidden="true">{departments.map(({ name }, index) => <i key={name} className={active === index ? 'is-active' : ''}/>)}</div>
-      </div>
-      <div className="ap-network-readout" aria-live="polite"><span aria-hidden="true">●</span>{departments[active].work}</div>
-    </figure>
-  );
+export function WorkPreview() {
+  const [active,setActive]=useState(0);
+  return <>
+    <div className="ap-examples" role="group" aria-label="業務を選択">
+      {examples.map(([name],i)=><button key={name} type="button" aria-pressed={active===i}
+        aria-controls="work-preview" onClick={()=>setActive(i)}>{name}</button>)}
+    </div>
+    <div id="work-preview" aria-live="polite">
+      <div className="ap-flow-head"><span>工程</span><span>導入前</span><span>導入後のイメージ</span></div>
+      <ol key={active} className="ap-flow-list" aria-label={examples[active][0]}>
+        {examples[active][1].map(([step,before,after],i)=><li key={step} style={{'--row':i}}>
+          <h3><span aria-hidden="true">0{i+1}</span>{step}</h3>
+          <p><span>導入前</span>{before}</p>
+          <p><span>導入後</span>{after}</p>
+        </li>)}
+      </ol>
+    </div>
+  </>;
 }
 
 function TimeComparison({ label, before, after, unit }) {

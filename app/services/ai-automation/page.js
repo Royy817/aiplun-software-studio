@@ -1,12 +1,13 @@
 import PartnerNavigation from '../../../components/ai-partner/PartnerNavigation';
 import Image from 'next/image';
-import { PartnerCalculator, PartnerDiagnosis, PartnerIndustries, PartnerNetwork } from '../../../components/ai-partner/Interactive';
+import { PartnerCalculator, PartnerDiagnosis, PartnerIndustries, WorkPreview } from '../../../components/ai-partner/Interactive';
 import PartnerPlanLink from '../../../components/ai-partner/PartnerPlanLink';
 import { PlanCharts, planComparisonPath } from '../../../components/ai-partner/PlanCharts';
 import PartnerContact from '../../../components/ai-partner/PartnerContact';
 import { estimateImpact, plans } from '../../../lib/ai-partner.mjs';
 import { pageMetadata, siteUrl } from '../../../lib/seo';
 import './partner.css';
+import './studio-partner.css';
 
 const route = 'services/ai-automation';
 const url = siteUrl + '/' + route;
@@ -35,29 +36,6 @@ const expertise = [
     title: '現場で試し、運用できる形にする',
     detail: '修正や確認を含めた処理時間と手戻りを導入前と比較。運用担当と例外時の手順を決め、支援範囲に応じて研修・手順書・改善まで進めます。',
     outcome: '確かめること：処理時間・手戻り・担当者が続けられるか',
-  },
-];
-
-const workflow = [
-  ['受け取る', 'メールや紙で届いた請求書を、担当者が回収。', '所定の受信箱に請求書を集める。'],
-  ['整理する', '取引先・日付・金額を読み取り、Excelに手入力。', '必要な項目の抽出と、台帳への入力候補づくりを支援。'],
-  ['確認する', '原本とExcelを一件ずつ照らし合わせる。', '担当者が原本と照合し、内容を確認してから登録。'],
-];
-
-const additionalWorkflows = [
-  {
-    title: '問い合わせの返信を早くしたい',
-    input: '問い合わせ文、よくある質問、過去の返信例',
-    automation: '問い合わせに合う回答案を作り、判断が必要な内容は担当者に回します。',
-    review: '担当者が案内内容や約束できる条件を確認してから送信します。',
-    outcome: '返信案と、担当者に回す条件をまとめた運用ルール',
-  },
-  {
-    title: '社内の手順や規程をすぐに探したい',
-    input: '手順書、社内規程、承認済みのFAQ',
-    automation: '質問に関連する記述を探し、参照元と一緒に候補を表示します。',
-    review: '利用者が原文と更新日を確認し、判断が難しい場合は担当部署に確認します。',
-    outcome: '参照元を確認できる検索画面と、検索対象にする資料の一覧',
   },
 ];
 
@@ -163,23 +141,26 @@ export default function AIPartnerPage() {
 
   return <main className="ap" id="main-content">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }}/>
-    <section className="ap-hero ap-dark">
-      <div className="ap-wrap">
-        <div className="ap-hero-top">
-          <p className="ap-wordmark"><span aria-hidden="true"/> AIPLUN AI PARTNER</p>
+    <section className="ap-stage ap-dark">
+      <div className="ap-stage-photo">
+        <Image src="/partner-kyoto.webp" fill priority unoptimized alt=""/>
+        <small>支援イメージ（AI生成）</small>
+      </div>
+      <div className="ap-wrap ap-stage-inner">
+        <div className="ap-stage-copy">
+          <p className="ap-stage-label">AIPLUN AI PARTNER</p>
+          <TwoLineTitle as="h1" lines={['あなたの会社に、', 'AI専門部門を']} emphasis="AI専門部門"/>
+          <p className="ap-stage-lead">専任のIT担当がいない、中小企業・個人事業の方へ。</p>
+          <p className="ap-stage-text">転記や集計に追われる時間を、接客や提案に。<br/>現場の声を聞き、AI選びから社員研修、<br/>システム連携、導入後の運用まで支援します。</p>
+          <div className="ap-hero-actions"><ConsultLink/><a className="ap-button ap-outline" href="#pricing">サービス・料金を見る <span aria-hidden="true">↓</span></a></div>
+          <p className="ap-hero-meta">初回相談20〜30分 <span aria-hidden="true">/</span> 全国オンライン対応</p>
         </div>
-        <div className="ap-hero-grid">
-          <div className="ap-hero-copy" data-reveal="pop">
-            <p className="ap-kicker">専任のIT担当がいない、中小企業・個人事業の方へ。</p>
-            <TwoLineTitle as="h1" lines={['あなたの会社に、', 'AI専門部門を']} emphasis="AI専門部門"/>
-            <p className="ap-hero-lead">転記や集計に追われる時間を、接客や提案に。</p>
-            <p className="ap-hero-description">AIPLUNは、お客様の仕事を理解するところから始めるAIの専門チームです。現場の悩みとご予算に合わせ、ツールの選定、研修、システム連携、導入後の運用まで支援します。</p>
-            <p className="ap-hero-price">AI導入支援、単発 <strong>2万円</strong> から <small>税別</small></p>
-            <div className="ap-hero-actions"><ConsultLink/><a className="ap-button ap-outline" href="#pricing">サービス・料金を見る <span aria-hidden="true">↓</span></a></div>
-            <p className="ap-hero-meta">初回相談20〜30分 <span aria-hidden="true">/</span> 全国オンライン対応</p>
-          </div>
-          <PartnerNetwork/>
-        </div>
+        <nav className="ap-guide" aria-label="目的から探す">
+          <a href="#workflow"><small>01 導入イメージ</small>仕事の変化を見る</a>
+          <a href="#ai-simulator"><small>02 効果シミュレーター</small>削減時間を試算する</a>
+          <a href="#ai-diagnosis"><small>03 AI導入診断</small>3問でプランを探す</a>
+          <a href="#ai-start"><small>04 AI START</small>単発2万円から（税別）</a>
+        </nav>
       </div>
     </section>
 
@@ -188,29 +169,11 @@ export default function AIPartnerPage() {
     <section className="ap-section ap-dark ap-flow" id="workflow">
       <div className="ap-wrap">
         <div className="ap-flow-intro">
-          <Heading label="業務改善イメージ" title={['請求書の手入力を、', '確認中心の仕事へ。']}>入力候補はAIが作り、登録の判断は担当者が行う場合の例です。</Heading>
+          <Heading label="業務改善イメージ" title={['AIに任せること。', '人が決めること。']}>気になる業務を選んで、導入前後の流れを比べてください。取引先への返信や登録の最終判断は、担当者が行う設計です。</Heading>
           <PartnerPhoto scene="workflow" alt="紙の請求書とノートパソコンの表を照合する担当者" className="ap-photo-workflow"/>
         </div>
-        <div className="ap-flow-head"><span>工程</span><span>導入前</span><span>導入後のイメージ</span></div>
-        <ol className="ap-flow-list">{workflow.map(([step, before, after], index) => <li key={step} data-reveal="pop">
-          <h3><span aria-hidden="true">0{index + 1}</span>{step}</h3>
-          <p><span>導入前</span>{before}</p>
-          <p><span>導入後</span>{after}</p>
-        </li>)}</ol>
-        <div className="ap-flow-examples">
-          <h3>ほかに相談できる業務</h3>
-          <p>想定する入力資料と、導入後に使うものを業務別にご紹介します。</p>
-          {additionalWorkflows.map(({ title, input, automation, review, outcome }) => <details key={title}>
-            <summary>{title}</summary>
-            <dl>
-              <div><dt>使う資料</dt><dd>{input}</dd></div>
-              <div><dt>仕組みに任せる作業</dt><dd>{automation}</dd></div>
-              <div><dt>人が確認すること</dt><dd>{review}</dd></div>
-              <div><dt>導入後に使うもの</dt><dd>{outcome}</dd></div>
-            </dl>
-          </details>)}
-          <p>導入イメージです。実装範囲は資料の形式・連携先・アクセス権を確認したうえで個別にご提案します。</p>
-        </div>
+        <WorkPreview/>
+        <p className="ap-fineprint">業務の一例です。実装範囲は資料の形式・連携先・アクセス権を確認したうえでご提案します。</p>
         <a className="ap-text-link" href="#ai-industry-examples">業界別の活用例を見る <span aria-hidden="true">↓</span></a>
       </div>
     </section>

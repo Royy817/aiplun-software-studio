@@ -1,0 +1,97 @@
+.ap:has(.ap-stage) {
+ --ap-black:#131516;--ap-panel:#202122;--ap-gold:#ffda98;
+ --ap-paper:#f6f3ed;--ap-white:#fffdfa;--ap-ink:#202123;
+}
+.ap-stage {position:relative;isolation:isolate;overflow:clip}
+.ap-stage-photo,.ap-stage-photo:after {position:absolute;inset:0;z-index:-1;overflow:hidden}
+.ap-stage-photo img {object-fit:cover;object-position:73% 42%;transform-origin:74% 42%}
+.ap-stage-photo:after {content:"";z-index:1;background:linear-gradient(90deg,#100f0eee 0%,#100f0eb5 34%,transparent 64%),linear-gradient(0deg,#101112 0%,#101112bd 14%,transparent 46%)}
+.ap-stage-inner {display:flex;flex-direction:column;min-height:clamp(666px,calc(100svh - var(--studio-header-height,91px)),930px)}
+.ap-stage-copy {width:55%;margin:auto 0;padding:clamp(44px,5vw,82px) 0}
+.ap-stage-label {display:flex;gap:16px;align-items:center;color:var(--ap-gold);font:bold 13px/1.6 Arial;letter-spacing:.19em}
+.ap-stage-label:before {content:"";width:42px;height:1px;background:currentColor}
+.ap-stage h1 {font-size:clamp(44px,5.3vw,82px);line-height:1.28;margin:22px 0;letter-spacing:-.06em;font-weight:750}
+.ap-stage h1 em {color:var(--ap-gold);font-style:normal}
+.ap-stage-lead {font-size:clamp(14px,1.23vw,19px);font-weight:700}
+.ap-stage-text {font-size:clamp(14px,1.12vw,17px);line-height:1.9;color:#efeae1;margin-top:10px}
+.ap-stage .ap-hero-actions {margin-top:28px;gap:14px}
+.ap-stage .ap-button {border-radius:50px;min-height:54px;gap:24px;padding:12px 24px}
+.ap-stage .ap-outline {color:white;background:#1115;border-color:#fff8}
+.ap-stage .ap-outline:hover {background:#fff2;color:#fff}
+.ap-stage .ap-hero-meta {color:#dfdbd3}
+.ap-guide {display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #fff5;padding:24px 0 30px}
+.ap-guide a {position:relative;padding:0 24px;font-size:clamp(14px,1.25vw,19px);font-weight:650;color:white}
+.ap-guide a+a {border-left:1px solid #fff4}
+.ap-guide a:first-child {padding-left:0}
+.ap-guide small {display:block;color:var(--ap-gold);font-size:12px;letter-spacing:.07em;margin-bottom:4px}
+.ap-guide a:after {content:"↘";position:absolute;right:8%;bottom:0;transition:translate .3s}
+.ap-guide a:hover {color:var(--ap-gold)}
+.ap-guide a:hover:after {translate:3px 3px}
+.ap-examples {display:grid;grid-template-columns:repeat(4,1fr);gap:5px;background:#ffffff0a;padding:5px;border-radius:12px;border:1px solid #ffffff30;margin:32px 0 18px}
+.ap-examples button {background:none;border:0;color:white;min-height:52px;border-radius:8px;font-weight:bold}
+.ap-examples button:hover {background:#fff2}
+.ap-examples button[aria-pressed=true] {background:var(--ap-gold);color:#191917}
+.ap-stage a:focus-visible,.ap-examples button:focus-visible {outline:3px solid white;outline-offset:2px}
+.ap:has(.ap-stage) .ap-heading .ap-kicker {display:flex;align-items:center;gap:12px}
+.ap:has(.ap-stage) .ap-heading .ap-kicker:before {content:"";background:currentColor;width:32px;height:1px}
+.ap:has(.ap-stage) .ap-heading h2 {font-weight:700;letter-spacing:-.055em}
+.ap:has(.ap-stage) .ap-jump .ap-jump-contact {border-radius:32px}
+.ap:has(.ap-stage) .ap-section {padding-block:clamp(56px,7vw,108px)}
+.ap:has(.ap-stage) .ap-flow {background:linear-gradient(#101112,#1e2020)}
+.ap-flow #work-preview li p:last-child {border-left:2px solid var(--ap-gold);border-radius:0 8px 8px 0}
+.ap-flow .ap-fineprint {color:#c8c2b8}
+@keyframes ap-enter {from{opacity:0;transform:translateY(24px)}}
+@keyframes ap-push {from{transform:scale(1.12)}}
+@keyframes ap-track {from{clip-path:inset(0 100% 0 0)}}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.studio-motion-paused) .ap-stage-photo img {animation:ap-push 4.6s cubic-bezier(.2,.64,.3,1) backwards}
+ .ap-stage h1>span {animation:ap-enter .8s .1s backwards}
+ .ap-stage h1>span+span {animation-delay:.22s}
+ .ap-guide a {animation:ap-enter .65s .35s backwards}
+ .ap-guide a:nth-child(even) {animation-delay:.45s}
+ #work-preview li {animation:ap-enter .4s calc(var(--row)*75ms) backwards}
+ #work-preview li p:last-child {animation:ap-track .5s calc(.12s + var(--row)*75ms) backwards}
+}
+@media(max-width:1100px) {
+ .ap-guide a {padding-inline:12px}
+ .ap-guide a:after {display:none}
+ .ap-stage .ap-button {padding:10px 14px;gap:10px;min-height:48px;font-size:13px}
+ .ap-stage-copy {width:60%}
+ .ap-stage-photo img {object-position:76% center}
+}
+@media(max-width:900px) {
+ .ap-stage-photo:after {background:linear-gradient(90deg,#100f0ee6,transparent 81%),linear-gradient(0deg,#101112,#101112ae 41%,transparent 76%)}
+ .ap-stage-copy {width:70%}
+ .ap-stage-photo img {object-position:75% center}
+}
+@media(max-width:760px), (min-width:761px) and (max-aspect-ratio:1/1) {
+ .ap-stage-inner {min-height:0;width:calc(100% - 40px)}
+ .ap-stage-copy {width:100%;padding:clamp(195px,54vw,330px) 0 24px}
+ .ap-stage-photo {bottom:auto;height:clamp(280px,78vw,480px)}
+ .ap-stage-photo img {object-position:90% center}
+ .ap-stage-photo:after {background:linear-gradient(0deg,#131516 0%,#131516db 19%,transparent 55%)}
+ .ap-stage-label {font-size:11px}
+ .ap-stage h1 {font-size:clamp(36px,10.35vw,60px);margin:14px 0 16px}
+ .ap-stage-lead {font-size:clamp(11.5px,3.5vw,16px);letter-spacing:-.035em}
+ .ap-stage-text {font-size:clamp(12px,3.48vw,16px);margin-top:7px}
+ .ap-stage .ap-hero-actions {gap:7px;flex-wrap:nowrap;margin-top:18px}
+ .ap-stage .ap-button {padding:9px 6px;font-size:clamp(11px,3.24vw,14px);gap:5px;flex:1 0 auto;justify-content:center}
+ .ap-stage .ap-hero-meta {font-size:11px}
+ .ap-guide {grid-template-columns:repeat(2,1fr);padding:16px 0;row-gap:16px}
+ .ap-guide a {font-size:clamp(12px,3.45vw,16px);padding-right:0}
+ .ap-guide a:nth-child(odd) {padding-left:0;border:0}
+ .ap-guide small {font-size:10px;margin-bottom:1px}
+ .ap-examples {grid-template-columns:1fr 1fr;margin:20px 0 12px}
+ .ap-examples button {min-height:44px;font-size:14px}
+}
+
+.ap-stage-photo small {position:absolute;right:16px;top:14px;color:white;background:#1119;padding:3px 8px;border-radius:4px;font-size:10px}
+@media(min-width:761px) and (max-aspect-ratio:1/1) {
+ .ap-stage-inner {width:90%}
+ .ap-stage-copy {padding-top:350px}
+ .ap-stage-photo {height:490px}
+ .ap-guide {grid-template-columns:repeat(4,1fr)}
+ .ap-guide a:nth-child(3) {border-left:1px solid #fff4;padding-left:12px}
+ .ap-guide a {font-size:13px}
+ .ap-stage .ap-button {flex:none;padding-inline:22px}
+}

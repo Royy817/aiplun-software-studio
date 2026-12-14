@@ -159,13 +159,29 @@ html{scroll-padding-top:calc(var(--studio-header-height,90px) + 16px)}
   gap: 8px;
   min-height: 44px;
   white-space: nowrap;
-  font-size: clamp(15px, calc(2.2vw - 2px), 22px);
+  font-size: clamp(14px, calc(2vw - 2px), 20px);
   letter-spacing: -.045em;
 }
 .studio-header-brand img {
   display: block;
-  width: clamp(30px, calc(4vw - 6px), 42px);
+  width: clamp(28px, calc(3.7vw - 6px), 39px);
   height: auto;
 }
 .studio-header-brand img { mix-blend-mode: multiply; }
 .header .studio-header-brand span { font-weight: inherit; }
+
+/* Same-origin document navigations keep the original links and history. */
+@view-transition {navigation:auto}
+@keyframes studio-depart {
+ to {transform:translateX(-5%) scale(1.11);filter:brightness(.5)}
+}
+@keyframes studio-arrive {
+ from {clip-path:polygon(100% 0,125% 0,100% 100%,100% 100%);transform:scale(1.13)}
+ to {clip-path:polygon(-26% 0,125% 0,100% 100%,0 100%);transform:scale(1)}
+}
+::view-transition-old(root) {animation:studio-depart .64s cubic-bezier(.5,0,.2,1) both;mix-blend-mode:normal}
+::view-transition-new(root) {animation:studio-arrive .68s cubic-bezier(.63,0,.13,1) both;mix-blend-mode:normal}
+@media(prefers-reduced-motion:reduce) {
+ ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*) {animation:none}
+}
+html.studio-motion-paused::view-transition-old(root),html.studio-motion-paused::view-transition-new(root) {animation:none}
