@@ -9,11 +9,45 @@ const groups=[
   {id:'komorebi',name:'KOMOREBI',type:'カフェ・店舗のWebサイト',image:'/komorebi-preview.webp',alt:'KOMOREBIのトップ画面。木漏れ日が差し込むカフェの写真を使ったデザイン',width:1200,height:750,style:'cafe',description:'温かみのある色と写真で、カフェの雰囲気を表現。メニュー・店内紹介・アクセスをまとめ、来店のきっかけをつくります。',tags:['店舗の世界観','メニュー紹介','来店案内'],href:'https://komorebi-coffee-bake.roy-0817-soccer.chatgpt.site',action:'デモサイトを見る',external:true,note:'架空のカフェを題材にした制作サンプルです。'},
  ]},
 ];
-export default function WorksShowcase(){return <>
- <div className="section-heading works-heading"><h2>自社開発とWeb制作例</h2><p>アイプラのApp Store掲載画像と、クエストAIの管理画面をご覧いただけます。</p></div>
- <nav className="work-group-nav" aria-label="実績の種類から選ぶ"><a href="#developed-projects">自社開発 <span>2件 ↓</span></a><a href="#web-projects">Web制作サンプル <span>2件 ↓</span></a></nav>
- {groups.map((group,index)=><section className="work-group" id={group.id} key={group.id} aria-labelledby={group.id+'-title'}><div className="work-group-heading"><div><p className="eyebrow">0{index+1} / {index===0?'OUR PRODUCTS':'WEB DESIGN'}</p><h3 id={group.id+'-title'}>{group.title}</h3></div><p>{group.description}</p></div><SwipeRail className="work-gallery" label={group.title} id={index===0?'works-track':'web-track'}>{group.items.map(item=><article className={'project-card project-'+item.style} id={item.id} key={item.id}>
- <a className="project-media" href={item.id==='quest-ai'?'/quest-ai-dashboard-original.jpg':item.href} target="_blank" rel="noopener noreferrer" aria-label={item.name+(item.id==='quest-ai'?'の管理画面を拡大する':'を開く')+'（新しいタブ）'}><img src={item.image} alt={item.alt} width={item.width} height={item.height} loading="lazy" decoding="async"/><span className="project-media-label">{item.id==='quest-ai'?'実際の管理画面を拡大':item.id==='aiplun-app'?'公開中のiOSアプリ':'デモサイトを開く'} <span aria-hidden="true">↗</span></span></a>
- <div className="project-copy"><div className="project-meta"><span className={'project-badge'+(index===1?' is-sample':'')}>{index===0?'自社開発':'制作サンプル'}</span><span>{item.type}</span></div><h4>{item.name}</h4><p className="project-description">{item.description}</p>{item.beforeAfter&&<p className="before-after">使う前 → 使った後：{item.beforeAfter}</p>}<ul className="project-tags">{item.tags.map(tag=><li key={tag}>{tag}</li>)}</ul><div className="project-actions"><a className="project-primary" href={item.href} target={item.external?'_blank':undefined} rel={item.external?'noopener noreferrer':undefined}>{item.action}<span aria-hidden="true">{item.external?'↗':'→'}</span></a><a className="project-consult" href="#contact">似たものを相談する <span aria-hidden="true">→</span></a></div>{item.note&&<p className="project-note">※ {item.note}実在施設の受託実績ではありません。</p>}</div>
- </article>)}</SwipeRail></section>)}
- </>}
+export default function WorksShowcase() {
+ return <>
+  <header className="folio-head">
+   <h2>自社開発とWeb制作例</h2>
+   <nav aria-label="実績の種類から選ぶ">
+    <a href="#developed-projects">自社開発 ↓</a>
+    <a href="#web-projects">Web制作サンプル ↓</a>
+   </nav>
+  </header>
+  {groups.map((group,index)=>
+   <section className="folio-group" id={group.id} key={group.id} aria-labelledby={group.id+'-title'}>
+    <div className="folio-intro">
+     <h3 id={group.id+'-title'}>{group.title}</h3>
+     <p>{group.description}</p>
+    </div>
+    <SwipeRail className="folio-grid" label={group.title} id={index===0?'works-track':'web-track'}>
+     {group.items.map(item=>
+      <article data-reveal="pop" className="folio-piece" id={item.id} key={item.id}>
+       <a className={'folio-stage stage-'+item.style} href={item.id==='quest-ai'?'/quest-ai-dashboard-original.jpg':item.href}
+          target="_blank" rel="noopener noreferrer" aria-label={item.name+(item.id==='quest-ai'?'の管理画面を拡大する':'を開く')+'（新しいタブ）'}>
+        <span className="folio-frame"><img src={item.image} alt={item.alt} width={item.width} height={item.height} loading="lazy" decoding="async"/></span>
+        <span className="folio-expand" aria-hidden="true">↗</span>
+       </a>
+       <div className="folio-info">
+        <p className="folio-type">{item.type}</p>
+        <h4>{item.name}</h4>
+        <p>{item.description}</p>
+        <ul className="folio-tags">{item.tags.map(tag=><li key={tag}>{tag}</li>)}</ul>
+        {item.beforeAfter&&<div className="folio-change">{item.beforeAfter.split(' → ').map(part=><span key={part}>{part}</span>)}</div>}
+        {item.note&&<small>{item.note}実在施設の受託実績ではありません。</small>}
+        <div className="folio-links">
+         <a href={item.href} target={item.external?'_blank':undefined} rel={item.external?'noopener noreferrer':undefined}>{item.action} {item.external?'↗':'→'}</a>
+         <a href="#contact">似たものを相談する →</a>
+        </div>
+       </div>
+      </article>
+     )}
+    </SwipeRail>
+   </section>
+  )}
+ </>
+}
