@@ -228,3 +228,7 @@ body:has(.home-page) .footer {background:#0b1212}
 @media(prefers-reduced-motion:reduce) {
   .home-page .kyoto-story .dawn-foot>button {display:none}
 }
+
+/* Keep the contact headline exactly two lines, even on narrow phones. */
+.home-page #contact .contact-grid .contact-two-line{display:block;width:100%;min-width:0;container-type:inline-size;line-height:1.32}
+.home-page #contact .contact-grid .contact-two-line>span{display:block;white-space:nowrap;font-size:min(1em,10.3cqi);letter-spacing:-.025em}

@@ -151,7 +151,7 @@ export default function AIPartnerPage() {
           <p className="ap-stage-label">AIPLUN AI PARTNER</p>
           <TwoLineTitle as="h1" lines={['あなたの会社に、', 'AI専門部門を']} emphasis="AI専門部門"/>
           <p className="ap-stage-lead">専任のIT担当がいない、中小企業・個人事業の方へ。</p>
-          <p className="ap-stage-text">転記や集計に追われる時間を、接客や提案に。<br/>現場の声を聞き、AI選びから社員研修、<br/>システム連携、導入後の運用まで支援します。</p>
+          <p className="ap-stage-text">繰り返す仕事を減らし、お客様と向き合う時間を増やす。AI選びから社員研修、業務自動化、システム連携まで、現場に合わせて支援します。</p><div className="ap-stage-tags" aria-label="対応領域"><span>AI導入・研修</span><span>業務自動化</span><span>システム開発</span></div>
           <div className="ap-hero-actions"><ConsultLink/><a className="ap-button ap-outline" href="#pricing">サービス・料金を見る <span aria-hidden="true">↓</span></a></div>
           <p className="ap-hero-meta">初回相談20〜30分 <span aria-hidden="true">/</span> 全国オンライン対応</p>
         </div>
@@ -165,6 +165,7 @@ export default function AIPartnerPage() {
     </section>
 
     <PartnerNavigation/>
+    <section className="ap-entry" aria-labelledby="ap-entry-title"><div className="ap-wrap"><header className="ap-entry-heading"><p className="ap-kicker">START WITH YOUR WORK</p><TwoLineTitle id="ap-entry-title" lines={['AIのことより、', 'まずは仕事のことから。']}/><p>何から始めるべきか分からなくても大丈夫です。今の課題に近い入口から、支援内容を確認できます。</p></header><div className="ap-entry-grid">{[['01','AIを使い始めたい','社員研修・ツール選定・利用ルール','#ai-start','AI STARTを見る'],['02','毎日の作業を減らしたい','転記・集計・問い合わせ対応','#workflow','業務改善イメージを見る'],['03','既存システムとつなげたい','業務フロー・システム連携・個別開発','#development-work','開発実績を見る']].map(([num,title,desc,href,label])=><a className="ap-entry-card" key={num} href={href}><span className="ap-entry-num">{num}</span><h3>{title}</h3><p>{desc}</p><span className="ap-entry-link">{label}<span aria-hidden="true">↗</span></span></a>)}</div></div></section>
 
     <section className="ap-section ap-dark ap-flow" id="workflow">
       <div className="ap-wrap">
@@ -292,7 +293,7 @@ export default function AIPartnerPage() {
 
     <section className="ap-section ap-dark" id="contact">
       <div className="ap-wrap ap-contact-layout">
-        <div data-reveal="pop"><p className="ap-kicker">AI CONSULT / 初回20〜30分</p><TwoLineTitle id="ap-contact-heading" lines={['今、時間がかかる仕事を', 'ひとつ教えてください。']}/><p>困っている作業を一つ教えてください。業務に合う進め方を、20〜30分のオンライン相談で一緒に整理します。</p>
+        <div data-reveal="pop"><p className="ap-kicker">AI CONSULT / 初回20〜30分</p><TwoLineTitle id="ap-contact-heading" lines={['困っている業務を、', '聞かせてください。']}/><p>困っている作業を一つ教えてください。業務に合う進め方を、20〜30分のオンライン相談で一緒に整理します。</p>
           <ul className="ap-consult-topics">
             <li>AIで負担を減らせそうな工程</li>
             <li>担当者が確認すべき判断や例外</li>
