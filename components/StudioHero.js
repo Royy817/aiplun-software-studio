@@ -14,14 +14,24 @@ const tasks = [
 ];
 
 const landscapes = [
- {id:'dawn', name:'東山の朝焼け', label:'HIGASHIYAMA'},
- {id:'spring', name:'鴨川の桜', label:'KAMOGAWA'},
- {id:'grove', name:'嵐山の木漏れ日', label:'ARASHIYAMA'},
- {id:'autumn', name:'紅葉の渓谷', label:'AUTUMN'},
- {id:'night', name:'京都の夜景', label:'KYOTO CITY'},
+ {id:'dawn', name:'東山の朝焼け', label:'HIGASHIYAMA',
+  title:['同じ数字を、', '二度打たない。'],
+  lines:['注文書からExcelへ。Excelから販売管理ソフトへ。', 'そんな転記を、どこまで減らせるか。', 'まず、いつもの作業を見せてください。']},
+ {id:'spring', name:'鴨川の桜', label:'KAMOGAWA',
+  title:['返事を待つ、', '時間を短く。'],
+  lines:['何度も届く、料金や納期のお問い合わせ。', '過去の回答をもとに、AIが返信を下書き。', '担当者は内容を確かめ、ひと言添えて送れます。']},
+ {id:'grove', name:'嵐山の木漏れ日', label:'ARASHIYAMA',
+  title:['あの資料、', 'どこだっけ。'],
+  lines:['共有フォルダをいくつも開いて探す代わりに、', '社内の手順書や規程を、普段の言葉で検索。', '回答と一緒に、根拠のページも表示します。']},
+ {id:'autumn', name:'紅葉の渓谷', label:'AUTUMN',
+  title:['前回の約束を、', 'ひと目で。'],
+  lines:['お客さまと前回お話ししたこと、次のお約束。', 'やり取りと予定を一つの画面にまとめて、', '誰でも続きを引き継げるようにします。']},
+ {id:'night', name:'京都の夜景', label:'KYOTO CITY',
+  title:['その案を、', '触れる形に。'],
+  lines:['新しいサービスのアイデアを、まず試作品に。', '実際に使う人の声を聞きながら、', '次に必要な機能を一緒に決めましょう。']},
 ];
 
-const headline = ['同じ数字を、', '二度打たない。'];
+const headline = landscapes[0].title;
 const typingInterval = 52;
 const secondLineOffset = headline[0].length + 2;
 const typingDuration = (secondLineOffset + headline[1].length) * typingInterval;
@@ -37,7 +47,18 @@ export default function StudioHero({children}){
  const setLandscape=next=>navigate(state=>state.landscape===next?state:{landscape:next,previous:state.landscape});
  const drag=useRef(null);
  const count=landscapes.length;
- const step=delta=>setLandscape((landscape+delta+count)%count);
+ const track=useRef(null);
+ const resumeAt=useRef(null);
+ const {title,lines}=landscapes[landscape];
+ // Use the same scroll positions for touch, keyboard and thumbnail navigation.
+ const choose=next=>{
+  const el=track.current;
+  const travel=el.offsetHeight-el.firstElementChild.offsetHeight;
+  if(travel>0) window.scrollTo({top:window.scrollY+el.getBoundingClientRect().top+travel*next/(count-1),behavior:'instant'});
+  setTyping(false);
+  setLandscape(next);
+ };
+ const step=delta=>choose((landscape+delta+count)%count);
  const begin=event=>{
   if(!event.isPrimary||event.button!==0||event.target.closest('button,a'))return;
   drag.current={x:event.clientX,y:event.clientY,id:event.pointerId};
@@ -82,9 +103,45 @@ export default function StudioHero({children}){
   mq.addEventListener('change',sync);
   return()=>{observer?.disconnect();clearTimeout(timer);clearTimeout(replayTimer.current);mq.removeEventListener('change',sync)};
  },[]);
+ useEffect(()=>{
+  if(paused)return;
+  const el=track.current;
+  let frame=0,last=-1;
+  if(resumeAt.current!==null){
+   const travel=el.offsetHeight-el.firstElementChild.offsetHeight;
+   if(travel>0)window.scrollTo({top:window.scrollY+el.getBoundingClientRect().top+travel*resumeAt.current/(count-1),behavior:'instant'});
+   resumeAt.current=null;
+  }
+  const sync=()=>{
+   frame=0;
+   const travel=el.offsetHeight-el.firstElementChild.offsetHeight;
+   if(travel<=0)return;
+   const progress=Math.max(0,Math.min(1,-el.getBoundingClientRect().top/travel));
+   const next=Math.round(progress*(count-1));
+   if(next===last)return;
+   last=next;
+   if(next)setTyping(false);
+   setLandscape(next);
+  };
+  const queue=()=>{if(!frame)frame=requestAnimationFrame(sync)};
+  window.addEventListener('scroll',queue,{passive:true});
+  window.addEventListener('resize',queue);
+  sync();
+  return()=>{
+   window.removeEventListener('scroll',queue);
+   window.removeEventListener('resize',queue);
+   cancelAnimationFrame(frame);
+  };
+ },[count,paused]);
  const replay=()=>{if(paused)return;clearTimeout(replayTimer.current);setAssembled(false);replayTimer.current=setTimeout(()=>setAssembled(true),350)};
- const toggle=()=>{const next=!paused;setPaused(next);if(next)setTyping(false);window.dispatchEvent(new CustomEvent('studio-motion-change',{detail:{paused:next}}))};
+ const toggle=()=>{const next=!paused;
+  const el=track.current;
+  const top=window.scrollY+el.getBoundingClientRect().top;
+  if(next)window.scrollTo({top,behavior:'instant'});
+  else resumeAt.current=landscape;
+  setPaused(next);if(next)setTyping(false);window.dispatchEvent(new CustomEvent('studio-motion-change',{detail:{paused:next}}))};
  return <>
+ <div className="kyoto-story" ref={track}>
  <section className={'sx-home dawn'+(paused?' sx-paused':'')} aria-labelledby="dawn-title"
   data-view={landscapes[landscape].id}
   onPointerDown={begin} onPointerMove={move} onPointerUp={finish}
@@ -131,24 +188,24 @@ export default function StudioHero({children}){
   <div className="wrap dawn-inner">
    <div className="dawn-copy">
     <p className="dawn-label">京都発 AI導入・システム開発</p>
-    <h1 id="dawn-title" className={typing ? 'sx-typing' : undefined} aria-label={headline.join('')}>
-     <span aria-hidden="true"><TypeLine text={headline[0]}/><br/><em><TypeLine text={headline[1]} offset={secondLineOffset}/></em></span>
+    <h1 id="dawn-title" className={typing ? 'sx-typing' : undefined} key={landscape} aria-label={title.join('')}>
+     <span aria-hidden="true"><TypeLine text={title[0]}/><br/><em><TypeLine text={title[1]} offset={secondLineOffset}/></em></span>
     </h1>
-    <p className="dawn-lead">注文書からExcelへ。Excelから販売管理ソフトへ。<br/>そんな転記を、どこまで減らせるか。<br/>まず、いつもの作業を見せてください。</p>
+    <p className="dawn-lead" key={landscapes[landscape].id}>{lines[0]}<br/>{lines[1]}<br/>{lines[2]}</p>
     <div className="opening-actions dawn-actions">
      <a href="#contact">無料で相談する <span>↗</span></a>
      <a href="#works">開発実績を見る <span>↓</span></a>
     </div>
    </div>
    <div className="dawn-foot">
-    <a href="#your-challenges"><i/> SCROLL</a>
+    <a href="#your-challenges"><i/> 業務別の改善例へ ↓</a>
     <div className="kyoto-switch" role="group" aria-label="京都の風景を切り替える">
      <div aria-live="polite" aria-atomic="true">
       <span key={landscape}>0{landscape+1} / {landscapes[landscape].label}</span>
      </div>
      {landscapes.map(({id,name},index)=>
       <button key={id} type="button" aria-pressed={index===landscape} aria-label={name} title={name}
-       onClick={()=>setLandscape(index)}>
+       onClick={()=>choose(index)}>
        <Image src={`/kyoto-${id}.webp`} width={84} height={48} quality={90} alt=""/>
       </button>
      )}
@@ -157,6 +214,7 @@ export default function StudioHero({children}){
    </div>
   </div>
  </section>
+ </div>
  <section id="your-challenges" aria-labelledby="audience-title" className={'sx-home sx-hero dawn-work'+(assembled?' is-assembled':'')+(paused?' sx-paused':'')}>
  <div className="sx-hero-grid">{children}
  <div ref={scene} className="sx-scene" role="group" aria-label="AIと日々の業務・仕組みのつながり"><div className="sx-orbit sx-orbit-one"/><div className="sx-orbit sx-orbit-two"/><div className="sx-orbit sx-orbit-three"/><svg className="sx-signals" viewBox="0 0 500 500" preserveAspectRatio="none" aria-hidden="true" focusable="false">

@@ -303,3 +303,25 @@ body:has(.home-page .dawn) .header.is-scrolled {transition:box-shadow .25s}
  .home-page .dawn #dawn-title {font-size:min(5.65vw,72px);margin-block:20px}
 }
 .home-page :is(#services,#works,#strengths,#pricing,#contact) {--blue:#815821}
+
+.home-page .kyoto-story {
+  display:flow-root;
+  margin-top:calc(-1 * var(--studio-header-height,91px));
+  overflow-anchor:none;
+}
+.home-page .kyoto-story .dawn {margin-top:0}
+@media(max-width:800px) {
+  .home-page .kyoto-story {margin-top:calc(-1 * var(--studio-header-height,71px))}
+  .home-page #journal {order:12}
+}
+@keyframes scene-type-in {
+  from {opacity:.2;transform:translateY(12px)}
+  to {opacity:1;transform:none}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .kyoto-story:has(.dawn:not(.sx-paused))::after {content:"";display:block;height:168svh}
+  .home-page .kyoto-story .dawn:not(.sx-paused) {position:sticky;top:0;min-height:100svh}
+  .kyoto-story .dawn:not(.sx-paused):has([data-outgoing]) :is(#dawn-title,.dawn-lead) {
+    animation:scene-type-in .5s cubic-bezier(.2,.7,.2,1) both;
+  }
+}

@@ -46,7 +46,7 @@
 /* Japanese subsets cover the fixed homepage copy. Dynamic content keeps system fonts. */
 @font-face {
   font-family:"Shippori Mincho";
-  src:url("/fonts/shippori-display.woff2") format("woff2");
+  src:url("/fonts/shippori-display.woff2?v=2") format("woff2");
   font-weight:700;
   font-display:swap;
 }
