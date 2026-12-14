@@ -1,3 +1,4 @@
+import SwipeRail from './SwipeRail';
 const groups=[
  {id:'developed-projects',title:'自社開発のプロダクト',description:'企画から開発・公開・改善まで、自分たちで取り組んでいます。',items:[
   {id:'aiplun-app',name:'アイプラ',type:'AIデートプランアプリ',image:'/aiplun-screen.webp',alt:'アイプラのApp Store掲載画像。AIがデートプランを提案するアプリ',width:600,height:1300,style:'app',beforeAfter:'プランを自分で探す → 希望に合わせた候補から選べる',description:'エリア・雰囲気・予算に合わせて、AIがデートプランを提案。UI設計からストア公開、課金導入、運用改善まで対応。',tags:['iOSアプリ','AIプラン提案','企画・開発・運用'],href:'https://apps.apple.com/jp/app/id6758015455',action:'App Storeで見る',external:true},
@@ -9,10 +10,10 @@ const groups=[
  ]},
 ];
 export default function WorksShowcase(){return <>
- <div className="section-heading works-heading"><h2>自社開発とWeb制作例</h2><p>アイプラのApp Store掲載画像と、<br/>クエストAIの管理画面をご覧いただけます。</p></div>
+ <div className="section-heading works-heading"><h2>自社開発とWeb制作例</h2><p>アイプラのApp Store掲載画像と、クエストAIの管理画面をご覧いただけます。</p></div>
  <nav className="work-group-nav" aria-label="実績の種類から選ぶ"><a href="#developed-projects">自社開発 <span>2件 ↓</span></a><a href="#web-projects">Web制作サンプル <span>2件 ↓</span></a></nav>
- {groups.map((group,index)=><section className="work-group" id={group.id} key={group.id} aria-labelledby={group.id+'-title'}><div className="work-group-heading"><div><p className="eyebrow">0{index+1} / {index===0?'OUR PRODUCTS':'WEB DESIGN'}</p><h3 id={group.id+'-title'}>{group.title}</h3></div><p>{group.description}</p></div><div className="work-gallery" id={index===0?'works-track':undefined}>{group.items.map(item=><article className={'project-card project-'+item.style} id={item.id} key={item.id}>
+ {groups.map((group,index)=><section className="work-group" id={group.id} key={group.id} aria-labelledby={group.id+'-title'}><div className="work-group-heading"><div><p className="eyebrow">0{index+1} / {index===0?'OUR PRODUCTS':'WEB DESIGN'}</p><h3 id={group.id+'-title'}>{group.title}</h3></div><p>{group.description}</p></div><SwipeRail className="work-gallery" label={group.title} id={index===0?'works-track':'web-track'}>{group.items.map(item=><article className={'project-card project-'+item.style} id={item.id} key={item.id}>
  <a className="project-media" href={item.id==='quest-ai'?'/quest-ai-dashboard-original.jpg':item.href} target="_blank" rel="noopener noreferrer" aria-label={item.name+(item.id==='quest-ai'?'の管理画面を拡大する':'を開く')+'（新しいタブ）'}><img src={item.image} alt={item.alt} width={item.width} height={item.height} loading="lazy" decoding="async"/><span className="project-media-label">{item.id==='quest-ai'?'実際の管理画面を拡大':item.id==='aiplun-app'?'公開中のiOSアプリ':'デモサイトを開く'} <span aria-hidden="true">↗</span></span></a>
  <div className="project-copy"><div className="project-meta"><span className={'project-badge'+(index===1?' is-sample':'')}>{index===0?'自社開発':'制作サンプル'}</span><span>{item.type}</span></div><h4>{item.name}</h4><p className="project-description">{item.description}</p>{item.beforeAfter&&<p className="before-after">使う前 → 使った後：{item.beforeAfter}</p>}<ul className="project-tags">{item.tags.map(tag=><li key={tag}>{tag}</li>)}</ul><div className="project-actions"><a className="project-primary" href={item.href} target={item.external?'_blank':undefined} rel={item.external?'noopener noreferrer':undefined}>{item.action}<span aria-hidden="true">{item.external?'↗':'→'}</span></a><a className="project-consult" href="#contact">似たものを相談する <span aria-hidden="true">→</span></a></div>{item.note&&<p className="project-note">※ {item.note}実在施設の受託実績ではありません。</p>}</div>
- </article>)}</div></section>)}
+ </article>)}</SwipeRail></section>)}
  </>}

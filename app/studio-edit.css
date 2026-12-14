@@ -147,3 +147,33 @@ body:has(.home-page .dawn) .header .studio-header-brand span {
   .home-page .dawn .dawn-actions {margin-top:30px}
   .home-page .dawn-copy {padding-bottom:32px}
 }
+
+/* Keep explanatory text on the same left edge as its heading. */
+.home-page :is(#works .section-heading,#works .work-group-heading,#services .section-heading,#strengths .pillars-heading,#contact .contact-grid) {
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:16px;
+  text-align:left;
+}
+.home-page :is(#works .section-heading,#works .work-group-heading,#services .section-heading,#strengths .pillars-heading,#contact .contact-grid)>p {
+  margin:0;
+  max-width:48em;
+  text-align:left;
+  text-wrap:pretty;
+}
+.home-page #works .project-media-label {left:12px;right:auto}
+.home-page #works .project-copy h4 {text-align:left;align-self:stretch}
+@media(max-width:800px) {
+  .home-page :is(#works,#journal,#strengths) .swipe-track {
+    margin-inline:0;
+    padding-inline:0;
+    scroll-padding-inline:0;
+    scroll-snap-type:x mandatory;
+  }
+  .home-page :is(#works,#journal,#strengths) .swipe-track>* {
+    flex:0 0 100%!important;
+    min-width:0;
+    scroll-snap-align:start;
+  }
+}
