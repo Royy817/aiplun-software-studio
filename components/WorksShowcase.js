@@ -9,7 +9,7 @@ const groups=[
  ]},
 ];
 export default function WorksShowcase(){return <>
- <div className="section-heading works-heading"><h2>開発実績と、Web制作例。</h2><p>自社開発の2つのプロダクトと、<br/>Webサイトの制作サンプルをご覧いただけます。</p></div>
+ <div className="section-heading works-heading"><h2>自社開発とWeb制作例</h2><p>アイプラのApp Store掲載画像と、<br/>クエストAIの管理画面をご覧いただけます。</p></div>
  <nav className="work-group-nav" aria-label="実績の種類から選ぶ"><a href="#developed-projects">自社開発 <span>2件 ↓</span></a><a href="#web-projects">Web制作サンプル <span>2件 ↓</span></a></nav>
  {groups.map((group,index)=><section className="work-group" id={group.id} key={group.id} aria-labelledby={group.id+'-title'}><div className="work-group-heading"><div><p className="eyebrow">0{index+1} / {index===0?'OUR PRODUCTS':'WEB DESIGN'}</p><h3 id={group.id+'-title'}>{group.title}</h3></div><p>{group.description}</p></div><div className="work-gallery" id={index===0?'works-track':undefined}>{group.items.map(item=><article className={'project-card project-'+item.style} id={item.id} key={item.id}>
  <a className="project-media" href={item.id==='quest-ai'?'/quest-ai-dashboard-original.jpg':item.href} target="_blank" rel="noopener noreferrer" aria-label={item.name+(item.id==='quest-ai'?'の管理画面を拡大する':'を開く')+'（新しいタブ）'}><img src={item.image} alt={item.alt} width={item.width} height={item.height} loading="lazy" decoding="async"/><span className="project-media-label">{item.id==='quest-ai'?'実際の管理画面を拡大':item.id==='aiplun-app'?'公開中のiOSアプリ':'デモサイトを開く'} <span aria-hidden="true">↗</span></span></a>

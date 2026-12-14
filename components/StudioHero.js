@@ -21,7 +21,7 @@ const landscapes = [
  {id:'night', name:'京都の夜景', label:'KYOTO CITY'},
 ];
 
-const headline = ['その手間を、', '次の可能性に。'];
+const headline = ['同じ数字を、', '二度打たない。'];
 const typingInterval = 52;
 const secondLineOffset = headline[0].length + 2;
 const typingDuration = (secondLineOffset + headline[1].length) * typingInterval;
@@ -130,14 +130,14 @@ export default function StudioHero({children}){
   </div>
   <div className="wrap dawn-inner">
    <div className="dawn-copy">
-    <p className="dawn-label">KYOTO, JAPAN — 全国オンライン対応</p>
+    <p className="dawn-label">京都発 AI導入・システム開発</p>
     <h1 id="dawn-title" className={typing ? 'sx-typing' : undefined} aria-label={headline.join('')}>
      <span aria-hidden="true"><TypeLine text={headline[0]}/><br/><em><TypeLine text={headline[1]} offset={secondLineOffset}/></em></span>
     </h1>
-    <p className="dawn-lead">専任のIT担当がいない、中小企業・個人事業の方へ。<br/>AIの導入から、業務システム・アプリの開発まで。<br/>現場の声を聞き、毎日の仕事をもっとシンプルに。</p>
+    <p className="dawn-lead">注文書からExcelへ。Excelから販売管理ソフトへ。<br/>そんな転記を、どこまで減らせるか。<br/>まず、いつもの作業を見せてください。</p>
     <div className="opening-actions dawn-actions">
      <a href="#contact">無料で相談する <span>↗</span></a>
-     <a href="#works">実績・制作例を見る <span>↓</span></a>
+     <a href="#works">開発実績を見る <span>↓</span></a>
     </div>
    </div>
    <div className="dawn-foot">
