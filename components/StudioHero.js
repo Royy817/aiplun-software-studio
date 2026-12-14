@@ -1,5 +1,7 @@
 'use client';
 import './hero-signals.css';
+import './dawn.css';
+import Image from 'next/image';
 import {useEffect,useRef,useState} from 'react';
 
 const tasks = [
@@ -21,7 +23,7 @@ function TypeLine({ text, offset = 0 }) {
  ));
 }
 
-export default function StudioHero(){
+export default function StudioHero({children}){
  const [typing,setTyping]=useState(true);
  useEffect(()=>{
   const finish=setTimeout(()=>setTyping(false),typingDuration);
@@ -45,9 +47,32 @@ export default function StudioHero(){
  },[]);
  const replay=()=>{if(paused)return;clearTimeout(replayTimer.current);setAssembled(false);replayTimer.current=setTimeout(()=>setAssembled(true),350)};
  const toggle=()=>{const next=!paused;setPaused(next);if(next)setTyping(false);window.dispatchEvent(new CustomEvent('studio-motion-change',{detail:{paused:next}}))};
- return <section className={'sx-home sx-hero'+(assembled?' is-assembled':'')+(paused?' sx-paused':'')}>
- <div className="sx-hero-top"><span>AI & BUSINESS IMPROVEMENT / SYSTEM & APP</span><span>KYOTO, JAPAN — 全国オンライン対応</span></div>
- <div className="sx-hero-grid"><div className="sx-hero-copy"><p className="sx-audience">専任のIT担当がいない、中小企業・個人事業の方へ。</p><h1 className={typing ? 'sx-typing' : undefined} aria-label={headline.join('')}><span aria-hidden="true"><TypeLine text={headline[0]}/><br/><em><TypeLine text={headline[1]} offset={secondLineOffset}/></em></span></h1><p className="sx-lead">毎日の転記も、顧客管理も、新しいWebサイトも。<br/>仕事の流れを知るところから、<br/>AIとソフトウェアで、使える仕組みをつくります。</p><div className="opening-actions sx-actions"><a className="sx-button" href="#contact">自社の課題を、無料で相談する <span>↗</span></a><a className="sx-sub-link" href="#works">つくったものを見る <span>↓</span></a></div><p className="sx-reassure">要件が未定でも大丈夫。代表が直接お話を伺います。</p></div>
+ return <>
+ <section className={'sx-home dawn'+(paused?' sx-paused':'')} aria-labelledby="dawn-title">
+  <div className="dawn-view">
+   <Image src="/kyoto-dawn.webp" fill unoptimized priority alt=""/>
+  </div>
+  <div className="wrap dawn-inner">
+   <div className="dawn-copy">
+    <p className="dawn-label">AI &amp; SOFTWARE DEVELOPMENT</p>
+    <h1 id="dawn-title" className={typing ? 'sx-typing' : undefined} aria-label={headline.join('')}>
+     <span aria-hidden="true"><TypeLine text={headline[0]}/><br/><em><TypeLine text={headline[1]} offset={secondLineOffset}/></em></span>
+    </h1>
+    <p className="dawn-lead">専任のIT担当がいない、中小企業・個人事業の方へ。<br/>AIの導入から、業務システム・アプリの開発まで。<br/>現場の声を聞き、毎日の仕事をもっとシンプルに。</p>
+    <div className="opening-actions dawn-actions">
+     <a href="#contact">無料で相談する <span>↗</span></a>
+     <a href="#works">実績・制作例を見る <span>↓</span></a>
+    </div>
+   </div>
+   <div className="dawn-foot">
+    <a href="#your-challenges"><i/> SCROLL</a>
+    <span>KYOTO, JAPAN  /  全国オンライン対応</span>
+    <button type="button" onClick={toggle} aria-pressed={paused}>{paused?'▷ 動きを再開':'Ⅱ 動きを止める'}</button>
+   </div>
+  </div>
+ </section>
+ <section id="your-challenges" aria-labelledby="audience-title" className={'sx-home sx-hero dawn-work'+(assembled?' is-assembled':'')+(paused?' sx-paused':'')}>
+ <div className="sx-hero-grid">{children}
  <div ref={scene} className="sx-scene" role="group" aria-label="AIと日々の業務・仕組みのつながり"><div className="sx-orbit sx-orbit-one"/><div className="sx-orbit sx-orbit-two"/><div className="sx-orbit sx-orbit-three"/><svg className="sx-signals" viewBox="0 0 500 500" preserveAspectRatio="none" aria-hidden="true" focusable="false">
  {tasks.map(({ title, x, y, bend }, index) => <g key={title} style={{'--phase':index}}>
   <path className="signal-track" d={`M${x} ${y} ${bend}`}/>
@@ -64,6 +89,7 @@ export default function StudioHero(){
   <b aria-hidden="true">✓</b>
  </div>)}
  <div className="sx-scene-caption"><span className="sx-dot"/>散らばる仕事が、つながりはじめる。</div><small className="sx-scene-note">業務改善のコンセプトイメージ</small></div></div>
- <div className="sx-hero-bottom"><span>LESS BUSY. <b>MORE POSSIBILITY.</b></span><div><button type="button" onClick={replay} disabled={paused}>{assembled?'動きをもう一度':'仕組みにつなぐ'} ↗</button><button type="button" onClick={toggle} aria-pressed={paused}>{paused?'動きを再開':'動きを止める'}</button></div></div>
+ <div className="dawn-control"><button type="button" onClick={replay} disabled={paused}>図解をもう一度再生 ↻</button></div>
  </section>
+ </>
 }
