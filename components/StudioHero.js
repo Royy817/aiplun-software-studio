@@ -99,20 +99,29 @@ export default function StudioHero({children}){
     <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 .91  0 0 0 0 .72  -.213 -.715 -.072 1 0"/>
    </filter></defs>
   </svg>
-  <div className="dawn-view">
+  <div className="moon-stage" aria-hidden="true">
+   <svg className="moon-rim" viewBox="0 0 600 600" fill="none">
+    <circle cx="300" cy="300" r="311" stroke="currentColor" strokeOpacity=".38" strokeWidth=".8"/>
+    <g key={landscape}>
+     <circle cx="300" cy="300" r="311" stroke="currentColor" strokeDasharray="218 1737" strokeWidth="1.6"/>
+     <path fill="currentColor" d="M611 286 Q612 299 624 300 Q612 301 611 314 Q610 301 598 300 Q610 299 611 286"/>
+    </g>
+   </svg>
+   <div className="dawn-view">
    {landscapes.map(({id},index)=>{
     const half=Math.floor(count/2);
     const distance=(index-landscape+count+half)%count-half;
     return <div key={id} className="kyoto-slide" data-distance={distance} data-outgoing={previous===index||undefined}
      style={{'--offset':distance*100+'%'}}>
      <picture>
-      <source media="(max-aspect-ratio: 4/5)" srcSet={`/kyoto-${id}-portrait.webp`}/>
+      <source media="(min-width: 901px), (max-aspect-ratio: 4/5)" srcSet={`/kyoto-${id}-portrait.webp`}/>
       <Image src={`/kyoto-${id}.webp?v=2`} fill unoptimized alt="" draggable={false}
        loading={index===0?'eager':'lazy'} fetchPriority={index===0?'high':'low'}/>
      </picture>
      {distance===0 && <KyotoFlight view={id} paused={paused}/>}
     </div>
    })}
+  </div>
   </div>
   <div className="kyoto-arrows">
    <button type="button" aria-label="前の風景" onClick={()=>step(-1)}>←</button>

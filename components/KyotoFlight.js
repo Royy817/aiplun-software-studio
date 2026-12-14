@@ -11,7 +11,7 @@ export default function KyotoFlight({view,paused}){
   let w,h,frame,last=0,time=0,visible=true;
   const resize=()=>{
    w=el.clientWidth;h=el.clientHeight;
-   const dpr=Math.min(devicePixelRatio,1.5);
+   const dpr=Math.min(devicePixelRatio,2.5,Math.sqrt(2400000/Math.max(1,w*h)));
    el.width=w*dpr;el.height=h*dpr;
    ctx.setTransform(dpr,0,0,dpr,0,0);
   };

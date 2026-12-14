@@ -16,7 +16,8 @@ export default function Motion() {
   const revealed = new WeakSet();
   let destroyFlow = null;
   let observer, frame = 0;
-  let paused = document.documentElement.classList.contains('studio-motion-paused');
+  let paused = document.querySelector('.dawn')?.classList.contains('sx-paused') ?? false;
+  document.documentElement.classList.toggle('studio-motion-paused',paused);
   const header = document.querySelector('.header');
   const progress = document.querySelector('.reading-progress');
   const update = () => {
@@ -35,7 +36,11 @@ export default function Motion() {
    const isPhoto = isHome && element.matches('.studio-support-photo');
    const processCard = element.matches('#process-track > li');
    const rise = isHome ? (compact ? 10 : heading ? 18 : 24) : heading ? 10 : 8;
-   const frames = processCard ? [
+   const showcase = isHome && element.matches('.project-card, .capability-card, .studio-support-photo');
+   const frames = showcase ? [
+    {opacity:.25, transform:compact ? 'perspective(900px) translateY(36px) rotateX(9deg) scale(.96)' : 'perspective(1400px) translateY(84px) rotateX(16deg) scale(.9)', transformOrigin:'50% 10%'},
+    {opacity:1, transform:'none', transformOrigin:'50% 10%'},
+   ] : processCard ? [
     {opacity:.18, transform:compact ? 'translateY(15px) rotateX(-38deg)' : 'translateY(28px) rotateX(-52deg)', transformOrigin:'50% 85%'},
     {opacity:1, transform:'none', transformOrigin:'50% 85%'},
    ] : pop ? [
@@ -46,7 +51,7 @@ export default function Motion() {
     {opacity:heading ? .76 : .72, transform:`translateY(${rise}px)${isPhoto && !compact ? ' scale(.985)' : ''}`},
     {opacity:1, transform:'none'},
    ];
-   const duration = processCard ? (compact ? 360 : 570) : pop ? (compact ? 280 : 440) : isHome ? (compact ? 340 : 520) : heading ? 480 : 360;
+   const duration = showcase ? (compact ? 600 : 940) : processCard ? (compact ? 360 : 570) : pop ? (compact ? 280 : 440) : isHome ? (compact ? 340 : 520) : heading ? 480 : 360;
    const animation = element.animate(frames, {duration, delay:compact && isHome ? Math.min(delay, 80) : delay, easing:'cubic-bezier(.16,1,.3,1)', fill:'backwards'});
    animations.add(animation);
    animation.onfinish = () => animations.delete(animation);
@@ -92,6 +97,7 @@ export default function Motion() {
   window.addEventListener('studio-motion-change', changeMotion);
   preference.addEventListener('change', setup);
   return () => {
+   document.documentElement.classList.remove('studio-motion-paused');
    observer?.disconnect();animations.forEach(animation => animation.cancel());cancelAnimationFrame(frame);destroyFlow?.();
    window.removeEventListener('scroll',onScroll);window.removeEventListener('resize',onScroll);
    window.removeEventListener('studio-motion-change',changeMotion);preference.removeEventListener('change',setup);
