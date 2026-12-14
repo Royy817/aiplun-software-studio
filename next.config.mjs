@@ -1,6 +1,6 @@
 const nextConfig = {
   poweredByHeader: false,
-  images: { qualities: [75, 90] },
+  images: { qualities: [75, 90], remotePatterns: [{ protocol: 'https', hostname: 'upload.wikimedia.org', pathname: '/wikipedia/commons/9/9d/Kinkaku-Snow-8.jpg', search: '' }] },
   async headers() {
     return [{ source: '/:path*', headers: [
       { key: 'X-Content-Type-Options', value: 'nosniff' },

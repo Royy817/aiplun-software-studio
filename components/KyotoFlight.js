@@ -33,7 +33,7 @@ export default function KyotoFlight({view,paused}){
    ctx.restore();
   };
   const flock=[[0,0,1],[.46,-.19,.82],[.77,.22,.72],[1.1,-.34,.61],[1.35,.37,.65],[1.72,.16,.55]];
-  const colors={spring:'#ffd3df',autumn:'#ff8332',grove:'#fff5af',night:'#ffdf94',dawn:'#ffda9e'};
+  const colors={spring:'#ffd3df',autumn:'#ff8332',grove:'#fff5af',night:'#f5faff',dawn:'#ffda9e'};
   const render=now=>{
    frame=requestAnimationFrame(render);
    if(now-last<30)return;

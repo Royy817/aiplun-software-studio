@@ -1,4 +1,5 @@
 import './studio-edit.css';
+import Image from 'next/image';
 import './studio-finish.css';
 import BlogCards from '../components/BlogCards';
 import StudioHero from '../components/StudioHero';
@@ -41,8 +42,7 @@ export default function Home(){return <main id="main-content" className="home-pa
 <StudioPricing/>
 <section id="team" className="studio-letter" aria-labelledby="team-title">
  <picture aria-hidden="true">
-  <source media="(max-width: 700px)" srcSet="/kyoto-night-portrait.webp"/>
-  <img src="/kyoto-night.webp" alt="" loading="lazy" decoding="async"/>
+  <Image src="https://upload.wikimedia.org/wikipedia/commons/9/9d/Kinkaku-Snow-8.jpg" alt="" width={2859} height={1849} sizes="100vw" quality={90} loading="lazy" decoding="async" style={{objectFit:'cover',objectPosition:'center 45%'}}/>
  </picture>
  <div className="wrap">
   <p className="folio-label">代表メッセージ</p>

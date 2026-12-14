@@ -13,6 +13,8 @@ const tasks = [
  { title: 'AIエージェント', label: 'AI AGENT', icon: '✦', x: 250, y: 421, bend: 'C250 350 225 306 250 215', angle: -2 },
 ];
 
+// Snow-covered Kinkaku-ji photograph: Fg2, public domain (Wikimedia Commons).
+const winterPhoto='https://upload.wikimedia.org/wikipedia/commons/9/9d/Kinkaku-Snow-8.jpg';
 const landscapes = [
  {id:'dawn', name:'東山の朝焼け', label:'転記・集計', short:'転記',
   title:['同じ数字を、', '二度打たない。'],
@@ -26,7 +28,7 @@ const landscapes = [
  {id:'autumn', name:'紅葉の渓谷', label:'顧客管理', short:'顧客',
   title:['前回の約束を、', 'ひと目で。'],
   lines:['お客さまと前回お話ししたこと、次のお約束。', 'やり取りと予定を一つの画面にまとめて、', '誰でも続きを引き継げるようにします。']},
- {id:'night', name:'京都の夜景', label:'アプリ開発', short:'開発',
+ {id:'night', name:'雪化粧の金閣寺', label:'アプリ開発', short:'開発',
   title:['その案を、', '触れる形に。'],
   lines:['新しいサービスのアイデアを、まず試作品に。', '実際に使う人の声を聞きながら、', '次に必要な機能を一緒に決めましょう。']},
 ];
@@ -190,11 +192,11 @@ export default function StudioHero({children}){
     const outgoing=previous===index;
     if(!active&&!outgoing&&!warmScenes.includes(index))return null;
     return <div key={id} className="kyoto-slide" data-active={active||undefined} data-outgoing={previous===index||undefined}>
-     <picture>
+     {id==='night'?<Image src={winterPhoto} fill sizes="(max-width: 900px) 100vw, 70vw" quality={90} alt="" draggable={false} loading={active?'eager':'lazy'} fetchPriority={active?'high':'low'} style={{objectFit:'cover',objectPosition:'50% 45%'}}/>:<picture>
       <source media="(min-width: 901px), (max-aspect-ratio: 4/5)" srcSet={`/kyoto-${id}-portrait.webp`}/>
       <Image src={`/kyoto-${id}.webp?v=2`} fill unoptimized alt="" draggable={false}
        loading={active?'eager':'lazy'} fetchPriority={active?'high':'low'} decoding="async" onLoad={index===0?()=>setFirstPhotoLoaded(true):undefined}/>
-     </picture>
+     </picture>}
      {active && <KyotoFlight view={id} paused={paused}/>}
     </div>
    })}
@@ -227,7 +229,7 @@ export default function StudioHero({children}){
      {landscapes.map(({id,name,label,short},index)=>
       <button key={id} type="button" aria-pressed={index===landscape} aria-label={label+'・'+name} title={name}
        onClick={()=>choose(index)}>
-       <Image src={`/kyoto-${id}.webp`} width={84} height={48} quality={90} alt=""/>
+       <Image src={id==='night'?winterPhoto:`/kyoto-${id}.webp`} width={84} height={48} quality={90} alt=""/>
        <span className="scene-topic">{label}</span><span className="scene-short">{short}</span>
       </button>
      )}
