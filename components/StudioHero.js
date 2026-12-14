@@ -43,8 +43,9 @@ function TypeLine({ text, offset = 0 }) {
 }
 
 export default function StudioHero({children}){
+ const [paused,setPaused]=useState(false);
  const [{landscape,previous},navigate]=useState({landscape:0,previous:null});
- const setLandscape=next=>navigate(state=>state.landscape===next?state:{landscape:next,previous:state.landscape});
+ const setLandscape=(next,stopped=false)=>navigate(state=>state.landscape===next?state:{landscape:next,previous:stopped || matchMedia('(prefers-reduced-motion: reduce)').matches ? null : state.landscape});
  const drag=useRef(null);
  const count=landscapes.length;
  const track=useRef(null);
@@ -56,7 +57,7 @@ export default function StudioHero({children}){
   const travel=el.offsetHeight-el.firstElementChild.offsetHeight;
   if(travel>0) window.scrollTo({top:window.scrollY+el.getBoundingClientRect().top+travel*next/(count-1),behavior:'instant'});
   setTyping(false);
-  setLandscape(next);
+  setLandscape(next,paused);
  };
  const step=delta=>choose((landscape+delta+count)%count);
  const begin=event=>{
@@ -71,23 +72,28 @@ export default function StudioHero({children}){
   if(!start.active && (Math.abs(dx)<6||Math.abs(dx)<Math.abs(event.clientY-start.y)))return;
   start.active=true;
   el.classList.add('sliding');
-  el.style.setProperty('--drag',Math.max(-el.clientWidth,Math.min(el.clientWidth,dx))+'px');
+  el.style.setProperty('--press',1-Math.min(.045,Math.abs(dx)/el.clientWidth*.25));
  };
  const finish=event=>{
   const start=drag.current,el=event.currentTarget;
   if(!start||start.id!==event.pointerId)return;
   drag.current=null;
   el.classList.remove('sliding');
-  el.style.removeProperty('--drag');
+  el.style.removeProperty('--press');
   const dx=event.clientX-start.x;
   if(event.type==='pointerup' && start.active && Math.abs(dx)>Math.min(72,el.clientWidth*.12))step(dx<0?1:-1);
  };
  const [typing,setTyping]=useState(true);
  useEffect(()=>{
+  if(previous===null)return;
+  const clear=setTimeout(()=>navigate(state=>({...state,previous:null})),paused?0:950);
+  return()=>clearTimeout(clear);
+ },[landscape,previous,paused]);
+ useEffect(()=>{
   const finish=setTimeout(()=>setTyping(false),typingDuration);
   return()=>clearTimeout(finish);
  },[]);
- const scene=useRef(null);const replayTimer=useRef(null);const [paused,setPaused]=useState(false);const [assembled,setAssembled]=useState(false);
+ const scene=useRef(null);const replayTimer=useRef(null);const [assembled,setAssembled]=useState(false);
  useEffect(()=>{
   const mq=matchMedia('(prefers-reduced-motion: reduce)');
   let timer, observer;
@@ -166,16 +172,14 @@ export default function StudioHero({children}){
    </svg>
    <div className="dawn-view">
    {landscapes.map(({id},index)=>{
-    const half=Math.floor(count/2);
-    const distance=(index-landscape+count+half)%count-half;
-    return <div key={id} className="kyoto-slide" data-distance={distance} data-outgoing={previous===index||undefined}
-     style={{'--offset':distance*100+'%'}}>
+    const active=index===landscape;
+    return <div key={id} className="kyoto-slide" data-active={active||undefined} data-outgoing={previous===index||undefined}>
      <picture>
       <source media="(min-width: 901px), (max-aspect-ratio: 4/5)" srcSet={`/kyoto-${id}-portrait.webp`}/>
       <Image src={`/kyoto-${id}.webp?v=2`} fill unoptimized alt="" draggable={false}
        loading={index===0?'eager':'lazy'} fetchPriority={index===0?'high':'low'}/>
      </picture>
-     {distance===0 && <KyotoFlight view={id} paused={paused}/>}
+     {active && <KyotoFlight view={id} paused={paused}/>}
     </div>
    })}
   </div>

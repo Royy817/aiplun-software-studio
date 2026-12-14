@@ -160,11 +160,9 @@ body:has(.home-page .dawn) .header.is-scrolled {transition:box-shadow .25s}
 .home-page .dawn.sliding {cursor:grabbing}
 .dawn[data-view="spring"] {--accent:#ffdae4}
 .dawn[data-view="autumn"] {--accent:#ffc491}
-.kyoto-slide {
- position:absolute;inset:0;overflow:hidden;
- transform:translate3d(calc(var(--offset) + var(--drag,0px)),0,0);
-}
-.kyoto-slide:is([data-distance="-2"],[data-distance="2"]):not([data-outgoing]) {visibility:hidden}
+.kyoto-slide {position:absolute;inset:0;overflow:hidden;visibility:hidden}
+.kyoto-slide[data-active] {visibility:visible;z-index:1}
+.kyoto-slide[data-outgoing] {visibility:visible}
 .kyoto-flight {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .kyoto-slide img {transform-origin:74% 49%}
 .kyoto-arrows {
@@ -179,10 +177,7 @@ body:has(.home-page .dawn) .header.is-scrolled {transition:box-shadow .25s}
 .kyoto-arrows button:hover {background:var(--accent);color:#151515}
 @keyframes kyoto-forward {from{transform:scale(1)}to{transform:scale(1.105)}}
 @media(prefers-reduced-motion:no-preference) {
- .dawn:not(.sliding,.sx-paused) .kyoto-slide:is([data-outgoing],:not([data-distance="2"],[data-distance="-2"])) {
-  transition:transform .72s cubic-bezier(.22,.72,.18,1);
- }
- .kyoto-slide:is([data-distance="0"],[data-outgoing]) img {animation:kyoto-forward 16s cubic-bezier(.2,.47,.5,1) both}
+ .kyoto-slide:is([data-active],[data-outgoing]) img {animation:kyoto-forward 16s cubic-bezier(.2,.47,.5,1) both}
  .sx-paused .kyoto-slide img {animation-play-state:paused}
 }
 @media(max-width:1100px) {
@@ -203,23 +198,28 @@ body:has(.home-page .dawn) .header.is-scrolled {transition:box-shadow .25s}
  .dawn-foot>button {font-size:10px}
 }
 
-/* Keep the drag tethered to the pointer, then bank into the incoming view. */
-@keyframes kyoto-bank {
- 0% {scale:1.15;filter:brightness(1.45) saturate(.6);rotate:-2deg}
- 100% {scale:1;filter:none;rotate:0deg}
+/* Reveal the new view through the center of the window. */
+@keyframes kyoto-iris {
+ from {clip-path:circle(0% at 50% 48%)}
+ to {clip-path:circle(104% at 50% 48%)}
 }
-@keyframes kyoto-glint {
- from {transform:translateX(-75%) skewX(-16deg)}
- to {transform:translateX(85%) skewX(-16deg)}
+@keyframes kyoto-light {
+ from {opacity:.5}
+ to {opacity:0}
 }
-@media(prefers-reduced-motion:no-preference){
- .dawn:not(.sx-paused,.sliding):has([data-outgoing]) .kyoto-slide[data-distance="0"] {
-  animation:kyoto-bank 1.05s cubic-bezier(.18,.69,.19,1) both;
+@media(prefers-reduced-motion:no-preference) {
+ .dawn:not(.sx-paused) .kyoto-slide picture {
+  display:block;position:absolute;inset:0;scale:var(--press,1);
+  transition:scale .32s ease-out;
  }
- .dawn:not(.sx-paused,.sliding):has([data-outgoing]) .kyoto-slide[data-distance="0"]::after {
-  content:"";position:absolute;inset:-25%;pointer-events:none;
-  background:linear-gradient(90deg,transparent 29%,#ffeac323 46%,#fff2d44a 50%,transparent 58%);
-  animation:kyoto-glint .92s ease-out both;
+ .dawn:not(.sx-paused) .kyoto-slide {background:#111612}
+ .dawn:not(.sx-paused) .dawn-view:has([data-outgoing]) [data-active] {
+  animation:kyoto-iris .88s cubic-bezier(.42,0,.16,1) both;
+ }
+ .dawn:not(.sx-paused) .dawn-view:has([data-outgoing]) [data-active]::after {
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 48%,transparent 8%,var(--accent) 75%);
+  animation:kyoto-light .81s ease-out both;
  }
 }
 
