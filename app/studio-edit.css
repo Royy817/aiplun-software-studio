@@ -87,3 +87,63 @@ body:has(.home-page .dawn) .header .studio-header-brand span {
 @media(max-width:680px) {
   .home-page .dawn .dawn-lead {letter-spacing:0}
 }
+
+/* Separate sections more than the elements within them. */
+.home-page {
+  --studio-space:clamp(64px,7.2vw,112px);
+  --heading-space:clamp(32px,3.6vw,56px);
+  --group-space:clamp(24px,2.4vw,36px);
+}
+.home-page > :is(#works,#services,#strengths,#pricing,#team,#journal,#faq,#contact) {
+  padding-block:var(--studio-space);
+}
+.home-page #your-challenges {padding-block:var(--studio-space) var(--heading-space)}
+.home-page #your-challenges .section-heading {margin:24px 0 var(--group-space)}
+.home-page #your-challenges #audience-title {margin-bottom:18px}
+.home-page .dawn-choices .work-choice-grid {gap:14px}
+.home-page .work-example {margin-top:var(--group-space)}
+.home-page .work-example dl {margin-block:20px 24px}
+.home-page .work-example dl div+div {padding-top:16px;margin-top:16px}
+.home-page :is(#works,#services,#journal) .section-heading {margin:var(--group-space) 0 var(--heading-space)}
+.home-page #works .work-group-heading {margin-bottom:var(--group-space)}
+.home-page #works .project-copy {padding-block:var(--group-space) 24px}
+.home-page #works .project-description {line-height:1.9;margin-block:16px}
+.home-page #services .studio-index article {padding-top:var(--heading-space)}
+.home-page .studio-index dl div+div {margin-top:22px;padding-top:22px}
+.home-page #contact .consult-panel {margin-top:var(--heading-space)}
+.home-page #contact .consult-fields {row-gap:clamp(22px,2vw,30px)}
+.home-page #contact .consult-field label {line-height:1.6}
+@media(min-width:801px) {
+  .home-page #works .work-gallery {column-gap:clamp(28px,3vw,48px)}
+  .home-page #your-challenges .sx-hero-grid {column-gap:clamp(36px,5vw,80px)}
+  .home-page #services+.section,.home-page #strengths+#pricing {padding-top:var(--heading-space)}
+  .home-page #journal+#faq {padding-top:var(--heading-space)}
+}
+@media(min-width:1101px) and (min-height:820px) {
+  .home-page .dawn #dawn-title {margin-block:34px}
+  .home-page .dawn .dawn-actions {margin-top:44px}
+}
+@media(max-width:800px) {
+  .home-page #your-challenges {padding-inline:clamp(20px,6.15vw,36px)}
+  .home-page #services .section-heading h2 br {display:block!important}
+  .home-page #services .section-heading h2 {text-wrap:balance}
+  .home-page > :is(#services,#strengths,#pricing,#journal,#faq),
+  .home-page :is(#works,#team,#contact)>.wrap {
+
+    width:calc(100% - clamp(40px,12.3vw,72px));margin-inline:auto;
+  }
+  .home-page :is(#works,#services,#journal) .section-heading,
+  .home-page :is(.work-group-heading,.pillars-heading,.team-heading,.contact-grid) {gap:18px}
+  .home-page #works .work-group {padding-top:12px}
+  .home-page #works .work-group+.work-group {padding-top:40px}
+  .home-page #services .studio-index h3 {margin-bottom:14px}
+  .home-page #services .studio-index dl {margin-block:28px 18px}
+  .home-page :is(#pricing,#faq) {gap:28px}
+  .home-page #contact .consult-panel {padding-block:30px;gap:32px}
+  .home-page #your-challenges .work-choice-grid {gap:12px}
+}
+@media(max-width:680px) and (min-height:780px) {
+  .home-page .dawn #dawn-title {margin-block:22px 24px}
+  .home-page .dawn .dawn-actions {margin-top:30px}
+  .home-page .dawn-copy {padding-bottom:32px}
+}
