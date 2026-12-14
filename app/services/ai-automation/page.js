@@ -122,7 +122,7 @@ function PartnerImpact() {
 
 function PartnerPhoto({ scene, alt, className }) {
   return <figure className={`ap-photo ${className ?? ''}`} data-reveal="pop">
-    <Image src={`/media/ai-partner-${scene}.webp`} alt={alt} fill unoptimized loading="lazy" decoding="async" fetchPriority="low" />
+    <Image src={`/media/ai-partner-${scene}.webp`} alt={alt} fill sizes="(max-width: 760px) 94vw, 48vw" quality={90} loading="lazy" decoding="async" fetchPriority="low" />
     <figcaption>支援イメージ（AI生成）</figcaption>
   </figure>;
 }

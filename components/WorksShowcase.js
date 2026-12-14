@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import SwipeRail from './SwipeRail';
 const groups=[
  {id:'developed-projects',title:'自社開発のプロダクト',description:'企画から開発・公開・改善まで、自分たちで取り組んでいます。',items:[
@@ -29,7 +30,7 @@ export default function WorksShowcase() {
       <article data-reveal="pop" className="folio-piece" id={item.id} key={item.id}>
        <a className={'folio-stage stage-'+item.style} href={item.id==='quest-ai'?'/quest-ai-dashboard-original.jpg':item.href}
           target="_blank" rel="noopener noreferrer" aria-label={item.name+(item.id==='quest-ai'?'の管理画面を拡大する':'を開く')+'（新しいタブ）'}>
-        <span className="folio-frame"><img src={item.image} alt={item.alt} width={item.width} height={item.height} loading="lazy" decoding="async"/></span>
+        <span className="folio-frame"><Image src={item.image} alt={item.alt} width={item.width} height={item.height} sizes="(max-width: 800px) 90vw, (max-width: 1200px) 50vw, 640px" quality={90} loading="lazy" decoding="async"/></span>
         <span className="folio-expand" aria-hidden="true">↗</span>
        </a>
        <div className="folio-info">
