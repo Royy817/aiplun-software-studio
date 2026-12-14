@@ -1,3 +1,4 @@
+import ProjectConsultLink from "./ProjectConsultLink";
 import Image from 'next/image';
 import SwipeRail from './SwipeRail';
 const groups=[
@@ -42,7 +43,7 @@ export default function WorksShowcase() {
         {item.note&&<small>{item.note}実在施設の受託実績ではありません。</small>}
         <div className="folio-links">
          <a href={item.href} target={item.external?'_blank':undefined} rel={item.external?'noopener noreferrer':undefined}>{item.action} {item.external?'↗':'→'}</a>
-         <a href="#contact">似たものを相談する →</a>
+         <ProjectConsultLink name={item.name} type={item.style}/>
         </div>
        </div>
       </article>

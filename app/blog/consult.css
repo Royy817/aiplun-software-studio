@@ -1,0 +1,30 @@
+.blog-article .article-brief {
+ margin:52px 0 0;padding:clamp(18px,4vw,42px);background:#101e22;
+ border-radius:16px;color:#fcfaf4;scroll-margin-top:108px;
+}
+.article-brief .brief-label {color:#e6cc93;font-size:13px;letter-spacing:.09em;margin:0}
+.article-brief h2 {font-size:clamp(22px,3vw,30px);line-height:1.5;color:inherit;margin:12px 0}
+.article-brief>p:not(.brief-label) {line-height:1.95;color:#e4e8e6;margin:0;font-size:15px}
+.article-brief details {margin:24px 0 8px}
+.article-brief summary {
+ display:flex;justify-content:space-between;gap:8px;align-items:center;
+ list-style:none;cursor:pointer;border-radius:8px;background:#ebcf95;color:#152125;
+ font-size:16px;line-height:1.6;font-weight:700;padding:16px 20px;
+}
+.article-brief summary::-webkit-details-marker {display:none}
+.article-brief summary:after {content:"＋";font-size:20px}
+.article-brief details[open] summary:after {content:"−"}
+.article-brief summary:hover {background:#fae1ac}
+.article-brief .brief-service,.blog-toc .brief-jump {display:inline-flex;align-items:center;min-height:44px;font-size:14px;text-decoration:underline;text-underline-offset:5px}
+.article-brief .consult-panel {display:block;margin:14px 0 0;padding:clamp(14px,3vw,28px)}
+.article-brief .consult-intro {margin-bottom:20px}
+.article-brief .consult-intro h3 {font-size:21px;line-height:1.6}
+.article-brief .consult-form :is(input,textarea,button) {font-size:16px}
+.article-brief .consult-form .consult-direct {overflow-wrap:anywhere}
+.article-brief :is(summary,a,button):focus-visible {outline:3px solid #409cdb;outline-offset:3px}
+@media(max-width:560px){
+ .article-brief summary {padding:14px 12px;font-size:14px}
+ .article-brief details[open] .consult-panel {margin-inline:-10px}
+ .article-brief .consult-fields {grid-template-columns:minmax(0,1fr);gap:16px}
+}
+.article-brief .consult-intro .eyebrow {color:#765926}

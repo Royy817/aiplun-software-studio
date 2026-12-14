@@ -94,7 +94,7 @@ export default function PartnerContact() {
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...payload, requestId: requestId.current }),
+        body: JSON.stringify({ ...payload, form: 'partner', requestId: requestId.current }),
         signal: AbortSignal.timeout(20000),
       });
       const data = await response.json();

@@ -38,6 +38,18 @@ test('contact validation and delivery contract',async t=>{
   assert.equal(calls[0].headers['Idempotency-Key'],calls[1].headers['Idempotency-Key']);
   await POST(req({...base,message:'内容を変更'}));assert.notEqual(calls[1].headers['Idempotency-Key'],calls[2].headers['Idempotency-Key']);
  });
+ await t.test('notifications distinguish articles, partner and home',async()=>{
+  const calls=[];
+  globalThis.fetch=async(url,options)=>{calls.push(JSON.parse(options.body));return Response.json({id:'accepted'})};
+  for(const form of ['article','home','partner']){
+   await POST(req({...base,form,article:'homepage-no-inquiries-three-causes'}));
+  }
+  assert.match(calls[0].subject,/ブログ/);
+  assert.ok(calls[0].text.includes('https://aiplun-studio.jp/blog/homepage-no-inquiries-three-causes'));
+  assert.match(calls[1].subject,/トップページ/);
+  assert.match(calls[2].subject,/AI PARTNER/);
+  assert.ok(!calls[1].text.includes('参考記事'));
+ });
  await t.test('provider rejection or network error never reports success',async()=>{
   for(const mock of [async()=>Response.json({message:'error'},{status:403}),async()=>Response.json({}),async()=>{throw new Error('network')}]){
    globalThis.fetch=mock;const response=await POST(req());assert.equal(response.status,502);assert.notEqual((await response.json()).ok,true);
