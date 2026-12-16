@@ -9,7 +9,7 @@ export const metadata = pageMetadata('services/ai-automation/plans');
 const servicePath = '/services/ai-automation';
 const examples = {
   consult: 'たとえば、転記・問い合わせ・議事録のうち、どれから見直すか決まっていない場合。現在のやり方を伺い、最初の検証候補を整理します。',
-  start: 'たとえば、営業チームで日報やメールの下書きにAIを使い始めたい場合。実際の業務に近い題材で練習し、研修後に使えるプロンプトを用意します。',
+  start: 'たとえば、営業チームで日報やメールの下書きにAIを使い始めたい場合。業界別のAI活用動画を提供し、自社業務で使えるプロンプトを用意します。',
   support: 'たとえば、すでにAIを使い始めたものの、担当者によって使い方や成果物の質に差がある場合。よく使う指示文を見直し、毎月の定例で改善点を確認します。',
   partner: 'たとえば、請求書の転記を対象に、AIが登録候補を作り、担当者が原本を確認する流れを試す場合。確認と修正も含めた処理時間を導入前後で比較します。',
   pro: 'たとえば、営業の商談記録と管理部門の書類処理を並行して見直したい場合。経営者と優先順位を決め、施策の進捗と成果を月次で共有します。',
@@ -22,7 +22,7 @@ export default function PlanComparisonPage() {
       <div className="ap-wrap">
         <a className="ap-text-link" href={servicePath}>AI導入支援トップ</a>
         <h1>AI導入支援の<br/>料金・プラン比較</h1>
-        <p>単発の研修から外部AI・DX部門まで。費用と対応時間、対象となる業務で支援を選べます。</p>
+        <p>動画で学ぶAI導入から外部AI・DX部門まで。費用と対応時間、対象となる業務で支援を選べます。</p>
         <PartnerPlanLink className="ap-button ap-gold" href={servicePath + '?plan=consult#contact-form'}>無料で相談する</PartnerPlanLink>
       </div>
     </header>

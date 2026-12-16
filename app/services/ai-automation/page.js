@@ -47,7 +47,7 @@ const steps = [
 ];
 
 const faqs = [
-  ['AIをほとんど使ったことがなくても相談できますか？', 'はい。無料相談で現状をお聞きし、すぐに試せそうな業務を整理します。AI STARTでは、選定・初期設定・自社の業務に合わせた実践研修まで扱います。'],
+  ['AIをほとんど使ったことがなくても相談できますか？', 'はい。無料相談で現状をお聞きし、すぐに試せそうな業務を整理します。AI STARTでは、ツール選定・初期設定を支援し、業界別のAI活用動画を提供します。'],
   ['AI STARTだけを利用できますか？', 'はい。単発20,000円（税別）のプランです。原則1部署・5名程度で、AIツール1種類を対象とします。'],
   ['京都・大阪以外でも相談できますか？', '全国からオンラインでご相談いただけます。訪問を希望される場合は、場所と条件を相談時にお知らせください。'],
   ['今使っているシステムと連携できますか？', '連携先の提供機能や利用条件を確認し、実現可能な方法をご提案します。個別開発は要件に応じてお見積もりします。'],
@@ -165,7 +165,7 @@ export default function AIPartnerPage() {
     </section>
 
     <PartnerNavigation/>
-    <section className="ap-entry" aria-labelledby="ap-entry-title"><div className="ap-wrap"><header className="ap-entry-heading"><p className="ap-kicker">START WITH YOUR WORK</p><TwoLineTitle id="ap-entry-title" lines={['AIのことより、', 'まずは仕事のことから。']}/><p>何から始めるべきか分からなくても大丈夫です。今の課題に近い入口から、支援内容を確認できます。</p></header><div className="ap-entry-grid">{[['01','AIを使い始めたい','社員研修・ツール選定・利用ルール','#ai-start','AI STARTを見る'],['02','毎日の作業を減らしたい','転記・集計・問い合わせ対応','#workflow','業務改善イメージを見る'],['03','既存システムとつなげたい','業務フロー・システム連携・個別開発','#development-work','開発実績を見る']].map(([num,title,desc,href,label])=><a className="ap-entry-card" key={num} href={href}><span className="ap-entry-num">{num}</span><h3>{title}</h3><p>{desc}</p><span className="ap-entry-link">{label}<span aria-hidden="true">↗</span></span></a>)}</div></div></section>
+    <section className="ap-entry" aria-labelledby="ap-entry-title"><div className="ap-wrap"><header className="ap-entry-heading"><p className="ap-kicker">START WITH YOUR WORK</p><TwoLineTitle id="ap-entry-title" lines={['AIのことより、', 'まずは仕事のことから。']}/><p>何から始めるべきか分からなくても大丈夫です。今の課題に近い入口から、支援内容を確認できます。</p></header><div className="ap-entry-grid">{[['01','AIを使い始めたい','活用動画・ツール選定・利用ルール','#ai-start','AI STARTを見る'],['02','毎日の作業を減らしたい','転記・集計・問い合わせ対応','#workflow','業務改善イメージを見る'],['03','既存システムとつなげたい','業務フロー・システム連携・個別開発','#development-work','開発実績を見る']].map(([num,title,desc,href,label])=><a className="ap-entry-card" key={num} href={href}><span className="ap-entry-num">{num}</span><h3>{title}</h3><p>{desc}</p><span className="ap-entry-link">{label}<span aria-hidden="true">↗</span></span></a>)}</div></div></section>
 
     <section className="ap-section ap-dark ap-flow" id="workflow">
       <div className="ap-wrap">
@@ -238,11 +238,11 @@ export default function AIPartnerPage() {
           <ConsultLink plan={start.id}>相談する</ConsultLink>
         </div>
         <div className="ap-start-side">
-          <PartnerPhoto scene="training" alt="小規模のチームでパソコンを見ながら実践研修を受ける様子" className="ap-photo-training"/>
+          <PartnerPhoto scene="training" alt="パソコンを囲み、AIの活用方法を確認するチームのイメージ" className="ap-photo-training"/>
           <div className="ap-start-content" data-reveal="pop">
             <h3>AI STARTに含まれる内容</h3>
             <ul>{start.details.map(detail => <li key={detail}>{detail}</li>)}</ul>
-            <p className="ap-start-example"><strong>研修の例：</strong>総務の問い合わせ対応を題材に、承認済みのFAQから返信案を作り、送信前の確認手順まで練習します。</p>
+            <p className="ap-start-example"><strong>活用動画で学ぶ内容の例：</strong>営業の提案文作成や、事務の文書作成・要約など、業界の仕事に合わせたAIの使い方を紹介します。</p>
           </div>
         </div>
       </div>

@@ -10,26 +10,26 @@ const timeRows = plans.filter(plan => plan.hours).map(plan => ({
 const scale = Math.max(...timeRows.map(row => row.hours));
 
 const planGroups = [
-  { title: '相談・研修から始める', ids: ['consult', 'start'] },
+  { title: '相談・動画学習から始める', ids: ['consult', 'start'] },
   { title: '今の業務を改善する', ids: ['support', 'partner'] },
   { title: '部門をまたぐ支援・専用開発を頼む', ids: ['pro', 'development'] },
 ];
 
 // A mark denotes a primary service, not every task that could be discussed.
-const focusAreas = ['課題整理', '社員研修', '継続相談', '業務改善', '部門横断', '専用開発'];
+const focusAreas = ['課題整理', '活用学習', '継続相談', '業務改善', '部門横断', '専用開発'];
 const focusByPlan = {
   consult: ['課題整理'],
-  start: ['課題整理', '社員研修'],
+  start: ['課題整理', '活用学習'],
   support: ['継続相談', '業務改善'],
-  partner: ['課題整理', '社員研修', '業務改善'],
-  pro: ['社員研修', '継続相談', '業務改善', '部門横断'],
+  partner: ['課題整理', '活用学習', '業務改善'],
+  pro: ['活用学習', '継続相談', '業務改善', '部門横断'],
   development: ['専用開発'],
 };
 
 export function PlanCharts({ detailPage = false }) {
   return <div className="ap-plan-comparison">
     <table className="ap-focus-map">
-      <caption>どの支援が中心？<small>● は各プランの主な支援です</small></caption>
+      <caption>どの支援が中心？<small>● は各プランの主な支援です。AI STARTの活用学習は動画提供です</small></caption>
       <thead><tr><th scope="col">プラン</th>{focusAreas.map(area => <th key={area} scope="col">{area}</th>)}</tr></thead>
       <tbody>{plans.map(plan => <tr key={plan.id}>
         <th scope="row">{plan.name}</th>

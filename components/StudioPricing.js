@@ -17,7 +17,7 @@ export default function StudioPricing(){
     <a href="/services/ai-automation#ai-start">
      <h3>AI START <span>↗</span></h3>
      <div><strong>2</strong>万円 <small>単発・税別</small></div>
-     <p>AIツール選びと初期設定、実践研修</p>
+     <p>AIツール選び・初期設定と業界別の活用動画</p>
     </a>
     <a href="/plans#light">
      <h3>ライト制作 <span>↗</span></h3>
