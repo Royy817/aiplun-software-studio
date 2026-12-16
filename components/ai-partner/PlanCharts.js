@@ -29,11 +29,11 @@ const focusByPlan = {
 export function PlanCharts({ detailPage = false }) {
   return <div className="ap-plan-comparison">
     <table className="ap-focus-map">
-      <caption>どの支援が中心？<small>● は各プランの主な支援です。AI STARTの活用学習は動画提供です</small></caption>
+      <caption>どの支援が中心？<small>〇 は各プランの主な支援です。AI STARTの活用学習は動画提供です</small></caption>
       <thead><tr><th scope="col">プラン</th>{focusAreas.map(area => <th key={area} scope="col">{area}</th>)}</tr></thead>
       <tbody>{plans.map(plan => <tr key={plan.id}>
         <th scope="row">{plan.name}</th>
-        {focusAreas.map(area => <td key={area} aria-label={focusByPlan[plan.id].includes(area) ? '主な支援' : '主な支援としての掲載なし'}>{focusByPlan[plan.id].includes(area) ? '●' : '—'}</td>)}
+        {focusAreas.map(area => <td key={area} aria-label={focusByPlan[plan.id].includes(area) ? '主な支援' : '主な支援としての掲載なし'}>{focusByPlan[plan.id].includes(area) ? '〇' : '—'}</td>)}
       </tr>)}</tbody>
     </table>
     <section className="ap-focus-list" aria-label="各プランの主な支援">
