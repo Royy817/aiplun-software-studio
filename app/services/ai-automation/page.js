@@ -153,12 +153,12 @@ export default function AIPartnerPage() {
           <p className="ap-stage-label">AIPLUN AI PARTNER</p>
           <TwoLineTitle as="h1" lines={['あなたの会社に、', 'AI専門部門を']} emphasis="AI専門部門"/>
           <p className="ap-stage-lead">専任のIT担当がいない、中小企業・個人事業の方へ。</p>
-          <p className="ap-stage-text">繰り返す仕事を減らし、お客様と向き合う時間を増やす。AI選びから社員研修、業務自動化、システム連携まで、現場に合わせて支援します。</p><div className="ap-stage-tags" aria-label="対応領域"><span>AI導入・研修</span><span>業務自動化</span><span>システム開発</span></div>
+          <p className="ap-stage-text">請求書の転記、問い合わせへの返信、社内資料の検索。AIPLUNが仕事に合うAIを選び、初期設定から業務の自動化、専用システムの開発まで支援します。</p><div className="ap-stage-tags" aria-label="対応領域"><span>初回相談は無料</span><span>AI導入は単発2万円（税別）</span><span>開発は個別相談</span></div>
           <div className="ap-hero-actions"><ConsultLink/><a className="ap-button ap-outline" href="#pricing">サービス・料金を見る <span aria-hidden="true">↓</span></a></div>
           <p className="ap-hero-meta">初回相談20〜30分 <span aria-hidden="true">/</span> 全国オンライン対応</p>
         </div>
         <nav className="ap-guide" aria-label="目的から探す">
-          <a href="#workflow"><small>01 導入イメージ</small>仕事の変化を見る</a>
+          <a href="#services-overview"><small>01 サービス紹介</small>依頼できることを見る</a>
           <a href="#ai-simulator"><small>02 効果シミュレーター</small>削減時間を試算する</a>
           <a href="#ai-diagnosis"><small>03 AI導入診断</small>3問でプランを探す</a>
           <a href="#ai-start"><small>04 AI START</small>単発2万円から（税別）</a>
@@ -168,7 +168,29 @@ export default function AIPartnerPage() {
 
     <PartnerFilm><ConsultLink/></PartnerFilm>
     <PartnerNavigation/>
-    <section className="ap-entry" aria-labelledby="ap-entry-title"><div className="ap-wrap"><header className="ap-entry-heading"><p className="ap-kicker">START WITH YOUR WORK</p><TwoLineTitle id="ap-entry-title" lines={['AIのことより、', 'まずは仕事のことから。']}/><p>何から始めるべきか分からなくても大丈夫です。今の課題に近い入口から、支援内容を確認できます。</p></header><div className="ap-entry-grid">{[['01','AIを使い始めたい','活用動画・ツール選定・利用ルール','#ai-start','AI STARTを見る'],['02','毎日の作業を減らしたい','転記・集計・問い合わせ対応','#workflow','業務改善イメージを見る'],['03','既存システムとつなげたい','業務フロー・システム連携・個別開発','#development-work','開発実績を見る']].map(([num,title,desc,href,label])=><a className="ap-entry-card" key={num} href={href}><span className="ap-entry-num">{num}</span><h3>{title}</h3><p>{desc}</p><span className="ap-entry-link">{label}<span aria-hidden="true">↗</span></span></a>)}</div></div></section>
+    <section className="ap-entry" id="services-overview" aria-labelledby="ap-entry-title">
+      <div className="ap-wrap">
+        <header className="ap-entry-heading">
+          <p className="ap-kicker">サービス紹介</p>
+          <TwoLineTitle id="ap-entry-title" lines={['どんな仕事を、', 'どこまで頼める？']}/>
+          <p>初回の無料相談では、手間のかかる作業を伺い、今のツールでできることと、開発が必要なことを整理します。</p>
+        </header>
+        <div className="ap-entry-grid">
+          {[
+            ['01','AIを使い始めたい','業務に合うAIを選び、初期設定をお手伝いします。業界別の活用動画と、仕事に合わせた指示文を3種類お渡しします。','AI START｜単発2万円（税別）','#ai-start','含まれる内容を見る'],
+            ['02','手作業を減らしたい','たとえば、請求書から金額や日付を読み取り、担当者が確認してから台帳に登録する仕組みを作ります。手順書の作成や効果測定も支援します。','業務改善・自動化｜個別相談','#workflow','導入前後を比べる'],
+            ['03','自社用の仕組みがほしい','社内マニュアルを検索できるAIや、顧客情報と対応履歴をまとめるシステムを開発します。今お使いのシステムとの連携もご相談ください。','システム開発｜個別相談','#development-work','開発実績を見る']
+          ].map(([num,title,desc,fee,href,label])=>
+            <a className="ap-entry-card" key={num} href={href}>
+              <span className="ap-entry-num">{num}</span>
+              <h3>{title}</h3><p>{desc}</p>
+              <strong className="ap-entry-fee">{fee}</strong>
+              <span className="ap-entry-link">{label}<span aria-hidden="true">↓</span></span>
+            </a>
+          )}
+        </div>
+      </div>
+    </section>
 
     <section className="ap-section ap-dark ap-flow" id="workflow">
       <div className="ap-wrap">

@@ -23,7 +23,7 @@ export default function PartnerFilm({children}) {
       <div className="film-intro">
         <p className="film-label" lang="en">AIPLUN AI PARTNER</p>
         <h2 id="film-heading">15秒でわかる、<br/>AI導入支援の流れ</h2>
-        <p>まずは、手間のかかる仕事を一つ選びます。現場の方と一緒にAIを試し、作業時間やミスがどれだけ減ったかを確かめます。</p>
+        <p>たとえば、問い合わせ対応なら、よくある質問と回答を整理し、AIが返信案を作ります。担当者が確認して送信し、返信にかかる時間やミスの変化を一緒に確かめます。</p>
       </div>
       <figure className="film-figure">
         <div className="film-screen">
