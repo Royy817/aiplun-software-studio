@@ -47,7 +47,7 @@ export default function PartnerContact() {
     }
     document.addEventListener('click', selectPlan);
 
-    const targets = [document.querySelector('.ap-hero-actions'), form.current?.closest('section')].filter(Boolean);
+    const targets = [document.querySelector('.ap-hero-actions'), document.getElementById('intro-film'), form.current?.closest('section')].filter(Boolean);
     const visibility = new Map();
     const observer = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
       for (const entry of entries) visibility.set(entry.target, entry.isIntersecting);

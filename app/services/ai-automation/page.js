@@ -1,3 +1,5 @@
+import PartnerFilm from '../../../components/ai-partner/PartnerFilm';
+import './film.css';
 import PartnerNavigation from '../../../components/ai-partner/PartnerNavigation';
 import Image from 'next/image';
 import { PartnerCalculator, PartnerDiagnosis, PartnerIndustries, WorkPreview } from '../../../components/ai-partner/Interactive';
@@ -164,6 +166,7 @@ export default function AIPartnerPage() {
       </div>
     </section>
 
+    <PartnerFilm><ConsultLink/></PartnerFilm>
     <PartnerNavigation/>
     <section className="ap-entry" aria-labelledby="ap-entry-title"><div className="ap-wrap"><header className="ap-entry-heading"><p className="ap-kicker">START WITH YOUR WORK</p><TwoLineTitle id="ap-entry-title" lines={['AIのことより、', 'まずは仕事のことから。']}/><p>何から始めるべきか分からなくても大丈夫です。今の課題に近い入口から、支援内容を確認できます。</p></header><div className="ap-entry-grid">{[['01','AIを使い始めたい','活用動画・ツール選定・利用ルール','#ai-start','AI STARTを見る'],['02','毎日の作業を減らしたい','転記・集計・問い合わせ対応','#workflow','業務改善イメージを見る'],['03','既存システムとつなげたい','業務フロー・システム連携・個別開発','#development-work','開発実績を見る']].map(([num,title,desc,href,label])=><a className="ap-entry-card" key={num} href={href}><span className="ap-entry-num">{num}</span><h3>{title}</h3><p>{desc}</p><span className="ap-entry-link">{label}<span aria-hidden="true">↗</span></span></a>)}</div></div></section>
 
